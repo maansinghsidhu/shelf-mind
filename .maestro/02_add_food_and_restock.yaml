@@ -2,6 +2,14 @@ appId: io.appfactory.shelfmind
 ---
 - launchApp:
     clearState: true
+- runFlow:
+    when:
+      visible: "System UI isn't responding"
+    commands:
+      - tapOn: "Wait"
+- extendedWaitUntil:
+    visible: "Add"
+    timeout: 15000
 - tapOn: "Add"
 - scrollUntilVisible:
     element: "Whole Milk 6463"
