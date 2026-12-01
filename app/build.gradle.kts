@@ -1,4 +1,5 @@
 import com.diffplug.spotless.LineEnding
+import org.gradle.api.tasks.testing.logging.TestExceptionFormat
 import java.util.Properties
 
 plugins {
@@ -117,6 +118,12 @@ android {
                         .asFile
                 testTask.doFirst { testTmpDir.mkdirs() }
                 testTask.systemProperty("java.io.tmpdir", testTmpDir.absolutePath)
+                testTask.testLogging {
+                    exceptionFormat = TestExceptionFormat.FULL
+                    showExceptions = true
+                    showCauses = true
+                    showStackTraces = true
+                }
             }
         }
     }

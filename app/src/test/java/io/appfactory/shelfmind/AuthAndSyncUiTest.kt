@@ -255,11 +255,11 @@ class AuthAndSyncUiTest {
         waitForText("Continue with Google")
         composeRule.onNodeWithText("Continue with Google").assertIsDisplayed()
 
-        composeRule.onNodeWithText("Create account").performClick()
+        composeRule.onNodeWithText("Create account").performScrollTo().performClick()
         waitForText("Display name (optional)")
-        composeRule.onNodeWithText("Display name (optional)").assertIsDisplayed()
+        composeRule.onNodeWithText("Display name (optional)").performScrollTo().assertIsDisplayed()
 
-        composeRule.onNodeWithText("Sign in").performClick()
+        composeRule.onNodeWithText("Sign in").performScrollTo().performClick()
         waitForText("Forgot password?")
         composeRule.onNodeWithText("Forgot password?").performScrollTo().assertIsDisplayed()
 

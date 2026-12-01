@@ -3,6 +3,7 @@ package io.appfactory.shelfmind
 import android.content.Context
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -212,7 +213,8 @@ class SubscriptionAndSettingsUiTest {
                         onSnack = {},
                     )
                     activeSheet?.let { sheet ->
-                        ModalBottomSheet(onDismissRequest = { activeSheet = null }) {
+                        val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+                        ModalBottomSheet(onDismissRequest = { activeSheet = null }, sheetState = sheetState) {
                             SettingsLegalSheetContent(
                                 sheet = sheet,
                                 engineName = "Test Engine",
@@ -243,7 +245,7 @@ class SubscriptionAndSettingsUiTest {
         scrollToText("Privacy Policy")
         composeRule.onNodeWithText("Privacy Policy").performClick()
         waitForText("1. Local-First Pantry Data", substring = true)
-        composeRule.onNodeWithText("Done").performClick()
+        composeRule.onNodeWithText("Done").performScrollTo().performClick()
         composeRule.waitUntil(TIMEOUT_MS) {
             composeRule.onAllNodesWithText("1. Local-First Pantry Data", substring = true)
                 .fetchSemanticsNodes().isEmpty()
@@ -252,7 +254,7 @@ class SubscriptionAndSettingsUiTest {
         scrollToText("Terms of Service")
         composeRule.onNodeWithText("Terms of Service").performClick()
         waitForText("1. Kitchen Guidance & Food Safety", substring = true)
-        composeRule.onNodeWithText("Done").performClick()
+        composeRule.onNodeWithText("Done").performScrollTo().performClick()
         composeRule.waitUntil(TIMEOUT_MS) {
             composeRule.onAllNodesWithText("1. Kitchen Guidance & Food Safety", substring = true)
                 .fetchSemanticsNodes().isEmpty()

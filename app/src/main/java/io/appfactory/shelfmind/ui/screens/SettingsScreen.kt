@@ -38,6 +38,7 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -190,7 +191,8 @@ private fun SettingsScreenOverlays(
     onConfirmClearCache: () -> Unit,
 ) {
     if (showBarcodes) {
-        ModalBottomSheet(onDismissRequest = onDismissBarcodes) {
+        val barcodesSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+        ModalBottomSheet(onDismissRequest = onDismissBarcodes, sheetState = barcodesSheetState) {
             LearnedBarcodesSheet(barcodes = learnedList, onForget = onForgetBarcode)
         }
     }

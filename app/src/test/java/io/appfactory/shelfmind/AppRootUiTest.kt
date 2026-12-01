@@ -117,8 +117,8 @@ class AppRootUiTest {
         launchApp()
 
         clickTab("Settings")
-        waitForText("Developer & Preview")
         scrollToText("Developer & Preview")
+        waitForText("Developer & Preview")
         composeRule.onNodeWithText("Developer & Preview").performClick()
         waitForText("Pro Preview")
         scrollToText("Pro Preview")

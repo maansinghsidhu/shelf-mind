@@ -32,6 +32,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -322,7 +323,8 @@ private fun AppRootSheets(
     onDismissLegal: () -> Unit,
 ) {
     if (showPro) {
-        ModalBottomSheet(onDismissRequest = onDismissPro) {
+        val proSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+        ModalBottomSheet(onDismissRequest = onDismissPro, sheetState = proSheetState) {
             ProPreviewSheet(
                 onEnable = onEnablePro,
                 onComparePlans = onComparePlans,
@@ -331,7 +333,8 @@ private fun AppRootSheets(
         }
     }
     activeLegalSheet?.let { sheet ->
-        ModalBottomSheet(onDismissRequest = onDismissLegal) {
+        val legalSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+        ModalBottomSheet(onDismissRequest = onDismissLegal, sheetState = legalSheetState) {
             SettingsLegalSheetContent(sheet = sheet, engineName = engineName, onDismiss = onDismissLegal)
         }
     }
