@@ -1,6 +1,9 @@
 package io.appfactory.shelfmind
 
 import android.content.Context
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasScrollToIndexAction
@@ -32,17 +35,19 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
 class AppRootUiTest {
     @get:Rule
     val composeRule = createComposeRule()
 
     private lateinit var container: AppContainer
+    private var composeActive by mutableStateOf(true)
 
     @Before
     fun setUp() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         container = AppContainer(context, inMemoryDb = true)
+        composeActive = true
         runBlocking {
             container.entitlements.setPreviewTier(AppTier.FREE)
             container.auth.signOut()
@@ -51,6 +56,8 @@ class AppRootUiTest {
 
     @After
     fun tearDown() {
+        composeActive = false
+        composeRule.waitForIdle()
         runBlocking {
             container.entitlements.setPreviewTier(AppTier.FREE)
             container.auth.signOut()
@@ -185,15 +192,19 @@ class AppRootUiTest {
                 container.auth.accountState.value is AccountState.SignedIn
             }
             waitForText("Log out")
+            scrollToText("Log out")
             composeRule.onNodeWithText("Log out").assertIsDisplayed()
+            scrollToText("Delete account")
             composeRule.onNodeWithText("Delete account").assertIsDisplayed()
         }
     }
 
     private fun launchApp() {
         composeRule.setContent {
-            AppFactoryTheme {
-                AppRoot(container = container)
+            if (composeActive) {
+                AppFactoryTheme {
+                    AppRoot(container = container)
+                }
             }
         }
     }
