@@ -336,9 +336,8 @@ private fun restoreDraft(handle: SavedStateHandle, catalog: io.appfactory.shelfm
     )
 }
 
-private fun Draft.canApplyDefaultZone(defaultZone: StorageZone): Boolean =
-    if (zoneManual || zone == defaultZone) {
-        false
-    } else {
-        name.isBlank() && barcode == null
-    }
+private fun Draft.canApplyDefaultZone(defaultZone: StorageZone): Boolean = if (zoneManual || zone == defaultZone) {
+    false
+} else {
+    name.isBlank() && barcode == null
+}

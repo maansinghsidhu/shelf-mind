@@ -156,9 +156,7 @@ class PlatformAccountAuthRepository internal constructor(
         _accountState.value = AccountState.SignedOut
     }
 
-    override suspend fun deleteAccount(
-        beforeAuthDelete: suspend (uid: String) -> Result<Unit>,
-    ): DeleteAccountResult {
+    override suspend fun deleteAccount(beforeAuthDelete: suspend (uid: String) -> Result<Unit>): DeleteAccountResult {
         val current = _accountState.value as? AccountState.SignedIn
         val usePreview = !gateway.isFirebaseReady() || current?.isPreviewSession == true
         return if (usePreview) {
@@ -305,11 +303,7 @@ private fun FirebaseUserSnapshot.toSignedIn(): AccountState.SignedIn = AccountSt
     isPreviewSession = false,
 )
 
-private fun validateCredentials(
-    email: String,
-    password: String,
-    requireLength: Boolean,
-): String? = when {
+private fun validateCredentials(email: String, password: String, requireLength: Boolean): String? = when {
     !EMAIL_PATTERN.matches(email) -> "Please enter a valid email address."
     password.isBlank() -> "Please enter your password."
     requireLength && password.length < MIN_PASSWORD_LEN -> "Password must be at least 6 characters."

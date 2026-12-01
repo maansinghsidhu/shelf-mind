@@ -27,10 +27,7 @@ import androidx.compose.ui.unit.dp
  * a freshness arc and terracotta harvest dot.
  */
 @Composable
-fun HerbariumPantryEmblem(
-    modifier: Modifier = Modifier,
-    size: Dp = 104.dp,
-) {
+fun HerbariumPantryEmblem(modifier: Modifier = Modifier, size: Dp = 104.dp) {
     val sage = MaterialTheme.colorScheme.primary
     val moss = MaterialTheme.colorScheme.primaryContainer
     val cream = MaterialTheme.colorScheme.surface
@@ -97,12 +94,7 @@ fun HerbariumPantryEmblem(
 }
 
 @Composable
-fun StatusPillBadge(
-    label: String,
-    containerColor: Color,
-    contentColor: Color,
-    modifier: Modifier = Modifier,
-) {
+fun StatusPillBadge(label: String, containerColor: Color, contentColor: Color, modifier: Modifier = Modifier) {
     Surface(
         modifier = modifier,
         shape = RoundedCornerShape(50),

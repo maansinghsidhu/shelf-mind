@@ -30,10 +30,7 @@ internal class FakePlayAuthGateway(
 
     override suspend fun sendPasswordReset(email: String) = Unit
 
-    override suspend fun reauthenticate(
-        activity: Activity?,
-        password: String?,
-    ) = Unit
+    override suspend fun reauthenticate(activity: Activity?, password: String?) = Unit
 
     override suspend fun deleteCurrentUser() {
         deleteException?.let { throw it }
@@ -57,17 +54,9 @@ internal class FakePlayFirestoreGateway : PlayFirestoreGateway {
 
     override suspend fun fetchPreferences(uid: String, docId: String): Map<String, Any>? = null
 
-    override suspend fun writeBackupPayload(
-        uid: String,
-        docId: String,
-        payload: Map<String, Any>,
-    ) = Unit
+    override suspend fun writeBackupPayload(uid: String, docId: String, payload: Map<String, Any>) = Unit
 
-    override suspend fun writePreferences(
-        uid: String,
-        docId: String,
-        prefs: Map<String, Any>,
-    ) = Unit
+    override suspend fun writePreferences(uid: String, docId: String, prefs: Map<String, Any>) = Unit
 
     override suspend fun deleteUserDocuments(uid: String, subcollections: List<String>) {
         deletedRequests += uid to subcollections

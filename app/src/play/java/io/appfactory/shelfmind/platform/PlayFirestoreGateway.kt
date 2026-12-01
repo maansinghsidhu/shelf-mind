@@ -11,17 +11,9 @@ internal interface PlayFirestoreGateway {
 
     suspend fun fetchPreferences(uid: String, docId: String): Map<String, Any>?
 
-    suspend fun writeBackupPayload(
-        uid: String,
-        docId: String,
-        payload: Map<String, Any>,
-    )
+    suspend fun writeBackupPayload(uid: String, docId: String, payload: Map<String, Any>)
 
-    suspend fun writePreferences(
-        uid: String,
-        docId: String,
-        prefs: Map<String, Any>,
-    )
+    suspend fun writePreferences(uid: String, docId: String, prefs: Map<String, Any>)
 
     suspend fun deleteUserDocuments(uid: String, subcollections: List<String>)
 }
@@ -52,20 +44,12 @@ internal class LivePlayFirestoreGateway(context: Context) : PlayFirestoreGateway
         return doc.data
     }
 
-    override suspend fun writeBackupPayload(
-        uid: String,
-        docId: String,
-        payload: Map<String, Any>,
-    ) {
+    override suspend fun writeBackupPayload(uid: String, docId: String, payload: Map<String, Any>) {
         val ref = namedFirestore().collection("users").document(uid).collection("backups").document(docId)
         PlayFirebaseEnv.awaitTask(ref.set(payload))
     }
 
-    override suspend fun writePreferences(
-        uid: String,
-        docId: String,
-        prefs: Map<String, Any>,
-    ) {
+    override suspend fun writePreferences(uid: String, docId: String, prefs: Map<String, Any>) {
         val ref = namedFirestore().collection("users").document(uid).collection("preferences").document(docId)
         PlayFirebaseEnv.awaitTask(ref.set(prefs))
     }

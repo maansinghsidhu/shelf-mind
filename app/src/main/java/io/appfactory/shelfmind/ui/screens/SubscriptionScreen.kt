@@ -58,11 +58,7 @@ import io.appfactory.shelfmind.ui.components.StatusPillBadge
 import io.appfactory.shelfmind.ui.theme.hintItalic
 import io.appfactory.shelfmind.ui.theme.tabular
 
-private data class PlanFeatureRow(
-    val feature: String,
-    val freeLabel: String,
-    val proLabel: String,
-)
+private data class PlanFeatureRow(val feature: String, val freeLabel: String, val proLabel: String)
 
 private val ShelfMindPlanMatrix =
     listOf(
@@ -256,10 +252,7 @@ private fun PlanComparisonCard() {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun PricingSelectorSection(
-    selectedPlan: BillingPlan,
-    onSelectPlan: (BillingPlan) -> Unit,
-) {
+private fun PricingSelectorSection(selectedPlan: BillingPlan, onSelectPlan: (BillingPlan) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text("Choose a plan", style = MaterialTheme.typography.titleLarge)
         BillingPlan.entries.forEach { plan ->

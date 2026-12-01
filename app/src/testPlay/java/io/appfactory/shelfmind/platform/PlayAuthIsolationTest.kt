@@ -140,10 +140,7 @@ class PlayAuthIsolationTest {
         }
     }
 
-    private fun createAuthRepo(
-        gateway: FakePlayAuthGateway,
-        nowMs: () -> Long,
-    ): PlatformAccountAuthRepository {
+    private fun createAuthRepo(gateway: FakePlayAuthGateway, nowMs: () -> Long): PlatformAccountAuthRepository {
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined).also { scopes += it }
         return PlatformAccountAuthRepository(
             context = context,

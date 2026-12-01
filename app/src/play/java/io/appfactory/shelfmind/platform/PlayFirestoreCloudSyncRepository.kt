@@ -281,10 +281,7 @@ private suspend fun applyRemotePrefsIfNewer(
     )
 }
 
-private fun buildCloudPreferencesMap(
-    settings: AppSettings,
-    updatedAtMs: Long,
-): Map<String, Any> = mapOf(
+private fun buildCloudPreferencesMap(settings: AppSettings, updatedAtMs: Long): Map<String, Any> = mapOf(
     "alertsEnabled" to settings.alertsEnabled,
     "alertHour" to settings.alertHour,
     "leadDays" to settings.leadDays,

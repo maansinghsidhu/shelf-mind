@@ -454,11 +454,7 @@ private fun engineName(container: AppContainer, pro: Boolean): String =
     if (pro) container.visionEngine.engineDisplayName else "Barcode only (Free)"
 
 @Composable
-private fun ProPreviewSheet(
-    onEnable: () -> Unit,
-    onComparePlans: () -> Unit,
-    onDismiss: () -> Unit,
-) {
+private fun ProPreviewSheet(onEnable: () -> Unit, onComparePlans: () -> Unit, onDismiss: () -> Unit) {
     Column(
         modifier =
         Modifier

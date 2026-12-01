@@ -64,10 +64,7 @@ internal class LivePlayAuthGateway(context: Context) : PlayAuthGateway {
         PlayFirebaseEnv.awaitTask(tenantAuth().sendPasswordResetEmail(email))
     }
 
-    override suspend fun reauthenticate(
-        activity: Activity?,
-        password: String?,
-    ) {
+    override suspend fun reauthenticate(activity: Activity?, password: String?) {
         val user =
             tenantAuth().currentUser
                 ?: throw IllegalStateException("Please sign in first before verifying your account.")
@@ -113,10 +110,7 @@ private fun tenantAuth(): FirebaseAuth {
     }
 }
 
-private suspend fun requestGoogleCredential(
-    activity: Activity,
-    webClientId: String,
-): GoogleIdTokenCredential {
+private suspend fun requestGoogleCredential(activity: Activity, webClientId: String): GoogleIdTokenCredential {
     val googleIdOption =
         GetGoogleIdOption
             .Builder()

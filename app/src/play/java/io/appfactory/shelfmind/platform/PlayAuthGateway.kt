@@ -30,10 +30,7 @@ internal interface PlayAuthGateway {
 
     suspend fun sendPasswordReset(email: String)
 
-    suspend fun reauthenticate(
-        activity: Activity?,
-        password: String?,
-    )
+    suspend fun reauthenticate(activity: Activity?, password: String?)
 
     suspend fun deleteCurrentUser()
 

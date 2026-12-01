@@ -26,11 +26,7 @@ enum class SettingsLegalSheet {
 }
 
 @Composable
-fun SettingsLegalSheetContent(
-    sheet: SettingsLegalSheet,
-    engineName: String,
-    onDismiss: () -> Unit,
-) {
+fun SettingsLegalSheetContent(sheet: SettingsLegalSheet, engineName: String, onDismiss: () -> Unit) {
     Column(
         modifier =
         Modifier

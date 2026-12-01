@@ -198,10 +198,7 @@ private fun SignedInAccountCard(
 }
 
 @Composable
-private fun SignedInHeaderRow(
-    account: AccountState.SignedIn,
-    syncState: CloudSyncState,
-) {
+private fun SignedInHeaderRow(account: AccountState.SignedIn, syncState: CloudSyncState) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Box(
             modifier =
@@ -244,12 +241,7 @@ private fun SignedInHeaderRow(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun SignedInActionsRow(
-    syncing: Boolean,
-    isDeleting: Boolean,
-    onSyncNow: () -> Unit,
-    onAskLogout: () -> Unit,
-) {
+private fun SignedInActionsRow(syncing: Boolean, isDeleting: Boolean, onSyncNow: () -> Unit, onAskLogout: () -> Unit) {
     FlowRow(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -285,10 +277,7 @@ private fun SignedInActionsRow(
 }
 
 @Composable
-internal fun PlanStatusCard(
-    tier: AppTier,
-    onOpenSubscription: () -> Unit,
-) {
+internal fun PlanStatusCard(tier: AppTier, onOpenSubscription: () -> Unit) {
     val isPro = tier == AppTier.PRO
     SettingsCard("Subscription & Plan") {
         Row(
@@ -450,10 +439,7 @@ internal fun AboutAndGrowthCard(
 }
 
 @Composable
-internal fun DeveloperPreviewSection(
-    tier: AppTier,
-    onToggleTier: (Boolean) -> Unit,
-) {
+internal fun DeveloperPreviewSection(tier: AppTier, onToggleTier: (Boolean) -> Unit) {
     var expanded by rememberSaveable { mutableStateOf(false) }
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -554,12 +540,7 @@ internal fun Stepper(title: String, value: String, onMinus: () -> Unit, onPlus: 
 }
 
 @Composable
-internal fun ActionListRow(
-    icon: ImageVector,
-    title: String,
-    subtitle: String? = null,
-    onClick: () -> Unit,
-) {
+internal fun ActionListRow(icon: ImageVector, title: String, subtitle: String? = null, onClick: () -> Unit) {
     Row(
         modifier =
         Modifier

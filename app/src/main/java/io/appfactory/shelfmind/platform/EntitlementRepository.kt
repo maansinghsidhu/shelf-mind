@@ -13,12 +13,7 @@ enum class EntitlementSource {
     PLAY_BILLING,
 }
 
-enum class BillingPlan(
-    val title: String,
-    val priceLabel: String,
-    val badge: String?,
-    val subtitle: String,
-) {
+enum class BillingPlan(val title: String, val priceLabel: String, val badge: String?, val subtitle: String) {
     MONTHLY(
         title = "Monthly",
         priceLabel = "$2.99 / mo",
