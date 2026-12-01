@@ -1,5 +1,6 @@
 import com.diffplug.spotless.LineEnding
 import org.gradle.api.tasks.testing.logging.TestExceptionFormat
+import java.time.Duration
 import java.util.Properties
 
 plugins {
@@ -118,7 +119,9 @@ android {
                         .asFile
                 testTask.doFirst { testTmpDir.mkdirs() }
                 testTask.systemProperty("java.io.tmpdir", testTmpDir.absolutePath)
+                testTask.timeout.set(Duration.ofMinutes(5))
                 testTask.testLogging {
+                    events("started", "passed", "failed", "skipped")
                     exceptionFormat = TestExceptionFormat.FULL
                     showExceptions = true
                     showCauses = true

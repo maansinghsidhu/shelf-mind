@@ -23,6 +23,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -48,9 +49,10 @@ class PlayFirestoreCloudSyncRepository internal constructor(
     private val backupRepository: BackupRepository,
     private val settingsRepository: SettingsRepository,
     private val gateway: PlayFirestoreGateway,
-    scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO),
+    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO),
     private val nowMs: () -> Long = System::currentTimeMillis,
-) : CloudSyncRepository {
+) : CloudSyncRepository,
+    AutoCloseable {
     constructor(
         context: Context,
         backupRepository: BackupRepository,
@@ -179,6 +181,10 @@ class PlayFirestoreCloudSyncRepository internal constructor(
     }
 
     internal fun encodeBoundedBackupJson(snapshot: BackupSnapshot): String = encodeBoundedJson(snapshot)
+
+    override fun close() {
+        scope.cancel()
+    }
 
     private companion object {
         const val BACKUP_DOC_ID = "latest_pantry"

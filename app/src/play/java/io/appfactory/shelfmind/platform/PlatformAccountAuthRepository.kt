@@ -9,6 +9,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -22,9 +23,10 @@ import kotlinx.coroutines.launch
 class PlatformAccountAuthRepository internal constructor(
     context: Context,
     private val gateway: PlayAuthGateway,
-    scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO),
+    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO),
     private val nowMs: () -> Long = System::currentTimeMillis,
-) : AccountAuthRepository {
+) : AccountAuthRepository,
+    AutoCloseable {
     constructor(context: Context) : this(
         context = context,
         gateway = LivePlayAuthGateway(context.applicationContext),
@@ -169,6 +171,10 @@ class PlatformAccountAuthRepository internal constructor(
         } else {
             deleteLiveSession(gateway, nowMs, { signOut() }, beforeAuthDelete)
         }
+    }
+
+    override fun close() {
+        scope.cancel()
     }
 
     private companion object {

@@ -44,6 +44,7 @@ class AppContainer(context: Context, inMemoryDb: Boolean = false) {
         StaplesCatalog.fromJson(text)
     }
 
+    private var cloudSyncInitialized = false
     private var visionInitialized = false
 
     val groceryRepository: GroceryRepository by lazy {
@@ -66,6 +67,7 @@ class AppContainer(context: Context, inMemoryDb: Boolean = false) {
     val entitlements: EntitlementRepository = LocalPreviewEntitlementRepository(appContext)
     val auth: AccountAuthRepository = FlavorPlatformFactory.createAccountAuthRepository(appContext)
     val cloudSync: CloudSyncRepository by lazy {
+        cloudSyncInitialized = true
         FlavorPlatformFactory.createCloudSyncRepository(appContext, backupRepository, settings)
     }
     val visionEngine: VisionEngine by lazy {
@@ -86,6 +88,10 @@ class AppContainer(context: Context, inMemoryDb: Boolean = false) {
     fun close() {
         scope.cancel()
         (entitlements as? LocalPreviewEntitlementRepository)?.close()
+        (auth as? AutoCloseable)?.let { runCatching { it.close() } }
+        if (cloudSyncInitialized) {
+            (cloudSync as? AutoCloseable)?.let { runCatching { it.close() } }
+        }
         if (visionInitialized) {
             runCatching { visionEngine.close() }
         }

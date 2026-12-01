@@ -25,7 +25,9 @@ import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 
 internal object PlayFirebaseEnv {
-    fun isRobolectricHost(): Boolean = Build.FINGERPRINT.equals("robolectric", ignoreCase = true)
+    fun isRobolectricHost(): Boolean = Build.FINGERPRINT.contains("robolectric", ignoreCase = true) ||
+        Build.HARDWARE.contains("robolectric", ignoreCase = true) ||
+        runCatching { Class.forName("org.robolectric.Robolectric") }.isSuccess
 
     fun configuredTenantId(): String = BuildConfig.FIREBASE_TENANT_ID.trim().ifEmpty { "shelf-mind-vovp2" }
 
