@@ -26,16 +26,13 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -259,22 +256,21 @@ private fun AuthMessageBanners(errorMessage: String?, infoMessage: String?) {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun AuthModeSegmentedToggle(isCreateAccount: Boolean, onSwitch: (Boolean) -> Unit) {
-    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-        SegmentedButton(
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        FilterChip(
             selected = !isCreateAccount,
             onClick = { onSwitch(false) },
-            shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
-            modifier = Modifier.heightIn(min = 48.dp),
-        ) { Text("Sign in", maxLines = 1, overflow = TextOverflow.Ellipsis) }
-        SegmentedButton(
+            label = { Text("Sign in", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+        )
+        FilterChip(
             selected = isCreateAccount,
             onClick = { onSwitch(true) },
-            shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
-            modifier = Modifier.heightIn(min = 48.dp),
-        ) { Text("Create account", maxLines = 1, overflow = TextOverflow.Ellipsis) }
+            label = { Text("Create account", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+        )
     }
 }
 

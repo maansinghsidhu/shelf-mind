@@ -8,6 +8,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasText
@@ -17,6 +18,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.test.core.app.ApplicationProvider
 import io.appfactory.shelfmind.data.AppSettings
@@ -245,7 +247,7 @@ class SubscriptionAndSettingsUiTest {
         scrollToText("Privacy Policy")
         composeRule.onNodeWithText("Privacy Policy").performClick()
         waitForText("1. Local-First Pantry Data", substring = true)
-        composeRule.onNodeWithText("Done").performScrollTo().performClick()
+        composeRule.onNodeWithText("Done").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
         composeRule.waitUntil(TIMEOUT_MS) {
             composeRule.onAllNodesWithText("1. Local-First Pantry Data", substring = true)
                 .fetchSemanticsNodes().isEmpty()
@@ -254,7 +256,7 @@ class SubscriptionAndSettingsUiTest {
         scrollToText("Terms of Service")
         composeRule.onNodeWithText("Terms of Service").performClick()
         waitForText("1. Kitchen Guidance & Food Safety", substring = true)
-        composeRule.onNodeWithText("Done").performScrollTo().performClick()
+        composeRule.onNodeWithText("Done").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
         composeRule.waitUntil(TIMEOUT_MS) {
             composeRule.onAllNodesWithText("1. Kitchen Guidance & Food Safety", substring = true)
                 .fetchSemanticsNodes().isEmpty()
