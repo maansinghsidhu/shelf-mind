@@ -33,6 +33,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowLooper
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
@@ -188,7 +189,7 @@ class AppRootUiTest {
             composeRule.onNodeWithText("Sign in or create account").performClick()
             waitForText("Keep your shelf in sync")
             composeRule.onNodeWithText("Continue with Google").performClick()
-            composeRule.waitUntil(timeoutMillis = TIMEOUT_MS) {
+            awaitUntil {
                 container.auth.accountState.value is AccountState.SignedIn
             }
             waitForText("Log out")
@@ -219,11 +220,23 @@ class AppRootUiTest {
 
     private fun waitForText(text: String) {
         composeRule.waitUntil(timeoutMillis = TIMEOUT_MS) {
+            ShadowLooper.idleMainLooper()
             composeRule.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
         }
     }
 
+    private fun awaitUntil(timeoutMs: Long = TIMEOUT_MS, condition: () -> Boolean) {
+        val deadline = System.currentTimeMillis() + timeoutMs
+        while (!condition() && System.currentTimeMillis() < deadline) {
+            ShadowLooper.idleMainLooper()
+            Thread.sleep(POLL_MS)
+        }
+        ShadowLooper.idleMainLooper()
+        assertTrue("Timed out waiting for condition", condition())
+    }
+
     private companion object {
         const val TIMEOUT_MS = 5_000L
+        const val POLL_MS = 15L
     }
 }
