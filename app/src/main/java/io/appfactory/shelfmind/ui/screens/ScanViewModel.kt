@@ -143,7 +143,7 @@ class ScanViewModel(
                         .getOrDefault(StorageZone.FRIDGE)
                 _state.updateDraft(savedStateHandle) { s ->
                     val d = s.draft
-                    if (d.zoneManual || d.name.isNotBlank() || d.barcode != null || d.zone == defaultZone) {
+                    if (!d.canApplyDefaultZone(defaultZone)) {
                         s
                     } else {
                         val est = FreshnessCalculator.today() + catalog.estimateDays(d.name, defaultZone)
@@ -335,3 +335,10 @@ private fun restoreDraft(handle: SavedStateHandle, catalog: io.appfactory.shelfm
         suggestions = if (name.isBlank()) emptyList() else catalog.suggestMatches(name),
     )
 }
+
+private fun Draft.canApplyDefaultZone(defaultZone: StorageZone): Boolean =
+    if (zoneManual || zone == defaultZone) {
+        false
+    } else {
+        name.isBlank() && barcode == null
+    }

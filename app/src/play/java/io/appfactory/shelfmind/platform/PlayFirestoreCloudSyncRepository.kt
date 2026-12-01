@@ -14,6 +14,7 @@ import com.google.firebase.FirebaseException
 import io.appfactory.shelfmind.data.AppSettings
 import io.appfactory.shelfmind.data.AppThemeMode
 import io.appfactory.shelfmind.data.BackupRepository
+import io.appfactory.shelfmind.data.CloudSettingsPatch
 import io.appfactory.shelfmind.data.SettingsRepository
 import io.appfactory.shelfmind.domain.ExportCodec
 import io.appfactory.shelfmind.domain.model.BackupSnapshot
@@ -268,13 +269,15 @@ private suspend fun applyRemotePrefsIfNewer(
             runCatching { StorageZone.valueOf(raw) }.getOrNull()
         }
     settingsRepository.applyCloudSettings(
-        alertsEnabled = data["alertsEnabled"] as? Boolean,
-        alertHour = (data["alertHour"] as? Number)?.toInt(),
-        leadDays = (data["leadDays"] as? Number)?.toInt(),
-        dynamicColor = data["dynamicColor"] as? Boolean,
-        haptics = data["haptics"] as? Boolean,
-        themeMode = theme,
-        defaultZone = zone,
+        CloudSettingsPatch(
+            alertsEnabled = data["alertsEnabled"] as? Boolean,
+            alertHour = (data["alertHour"] as? Number)?.toInt(),
+            leadDays = (data["leadDays"] as? Number)?.toInt(),
+            dynamicColor = data["dynamicColor"] as? Boolean,
+            haptics = data["haptics"] as? Boolean,
+            themeMode = theme,
+            defaultZone = zone,
+        ),
     )
 }
 

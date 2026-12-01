@@ -39,6 +39,16 @@ data class AppSettings(
     }
 }
 
+data class CloudSettingsPatch(
+    val alertsEnabled: Boolean? = null,
+    val alertHour: Int? = null,
+    val leadDays: Int? = null,
+    val dynamicColor: Boolean? = null,
+    val haptics: Boolean? = null,
+    val themeMode: AppThemeMode? = null,
+    val defaultZone: StorageZone? = null,
+)
+
 class SettingsRepository(private val context: Context) {
     private val alertsKey = booleanPreferencesKey("alerts_enabled")
     private val hourKey = intPreferencesKey("alert_hour")
@@ -93,23 +103,15 @@ class SettingsRepository(private val context: Context) {
         context.settingsStore.edit { it[zoneKey] = zone.name }
     }
 
-    suspend fun applyCloudSettings(
-        alertsEnabled: Boolean?,
-        alertHour: Int?,
-        leadDays: Int?,
-        dynamicColor: Boolean?,
-        haptics: Boolean?,
-        themeMode: AppThemeMode?,
-        defaultZone: StorageZone?,
-    ) {
+    suspend fun applyCloudSettings(patch: CloudSettingsPatch) {
         context.settingsStore.edit { prefs ->
-            alertsEnabled?.let { prefs[alertsKey] = it }
-            alertHour?.let { prefs[hourKey] = it.coerceIn(0, MAX_HOUR) }
-            leadDays?.let { prefs[leadKey] = it.coerceIn(0, MAX_LEAD) }
-            dynamicColor?.let { prefs[dynamicKey] = it }
-            haptics?.let { prefs[hapticsKey] = it }
-            themeMode?.let { prefs[themeKey] = it.name }
-            defaultZone?.let { prefs[zoneKey] = it.name }
+            patch.alertsEnabled?.let { prefs[alertsKey] = it }
+            patch.alertHour?.let { prefs[hourKey] = it.coerceIn(0, MAX_HOUR) }
+            patch.leadDays?.let { prefs[leadKey] = it.coerceIn(0, MAX_LEAD) }
+            patch.dynamicColor?.let { prefs[dynamicKey] = it }
+            patch.haptics?.let { prefs[hapticsKey] = it }
+            patch.themeMode?.let { prefs[themeKey] = it.name }
+            patch.defaultZone?.let { prefs[zoneKey] = it.name }
         }
     }
 
