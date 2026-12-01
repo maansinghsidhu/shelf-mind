@@ -42,6 +42,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.appfactory.shelfmind.domain.model.GroceryEntry
@@ -202,7 +203,13 @@ private fun GroceryRowCard(
         ) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(entry.checked, onToggle)
-                Text(entry.name, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+                Text(
+                    text = entry.name,
+                    modifier = Modifier.weight(1f),
+                    style = MaterialTheme.typography.bodyLarge,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
                 IconButton(
                     onClick = onDelete,
                     modifier = Modifier.size(48.dp).semantics { contentDescription = "Remove ${entry.name}" },

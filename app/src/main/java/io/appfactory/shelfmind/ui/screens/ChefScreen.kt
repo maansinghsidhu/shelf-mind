@@ -25,6 +25,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.appfactory.shelfmind.domain.ChefPlan
@@ -143,10 +144,20 @@ private fun ChefPlanCard(plan: ChefPlan, onCooked: () -> Unit) {
     ) {
         Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(plan.title, Modifier.weight(1f), style = MaterialTheme.typography.headlineSmall)
+                Text(
+                    text = plan.title,
+                    modifier = Modifier.weight(1f).padding(end = 8.dp),
+                    style = MaterialTheme.typography.headlineSmall,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
                 Text("${plan.prepMinutes} min", style = MaterialTheme.typography.labelLarge.tabular())
             }
-            Text(plan.summary, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.tertiary)
+            Text(
+                text = plan.summary,
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+            )
             Text("Uses: ${plan.usedItems.joinToString(", ")}", style = MaterialTheme.typography.bodyMedium)
             plan.steps.forEachIndexed { idx, step ->
                 Text("${idx + 1}. $step", style = MaterialTheme.typography.bodyMedium)

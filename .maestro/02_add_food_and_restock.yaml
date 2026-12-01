@@ -1,0 +1,15 @@
+appId: io.appfactory.shelfmind
+---
+- launchApp:
+    clearState: true
+- tapOn: "Add"
+- scrollUntilVisible:
+    element: "Whole Milk 6463"
+    direction: DOWN
+- tapOn: "Whole Milk 6463"
+- scrollUntilVisible:
+    element: "Save to shelf"
+    direction: UP
+- tapOn: "Save to shelf"
+- tapOn: "Shelf"
+- assertVisible: "Whole Milk"

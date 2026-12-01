@@ -71,6 +71,11 @@ class LocalPreviewEntitlementRepository(
         }
     }
 
+    override suspend fun restorePurchases(): Result<AppTier> {
+        refreshEntitlements()
+        return Result.success(_tier.value)
+    }
+
     fun close() {
         scope.cancel()
     }

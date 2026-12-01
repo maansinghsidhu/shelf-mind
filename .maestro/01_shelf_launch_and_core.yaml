@@ -1,0 +1,13 @@
+appId: io.appfactory.shelfmind
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Your shelf"
+- assertNotVisible: "Sign in with Google"
+- scrollUntilVisible:
+    element: "Load sample kitchen"
+    direction: DOWN
+- tapOn: "Load sample kitchen"
+- assertVisible: "Baby Spinach"
+- tapOn: "Settings"
+- assertVisible: "100% Offline & Private (FOSS)"

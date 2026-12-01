@@ -1,6 +1,7 @@
-ShelfMind v1.0.0 — Initial Release:
+ShelfMind v1.0.0:
 • Unlimited offline Fridge, Freezer & Pantry expiry tracking (zero item caps)
 • Offline barcode scanner with local product memory & 144-item staple database
 • FIFO timeline, restock list, JSON/CSV export & resizable Use Today Glance widget
 • Actionable expiry notifications (Mark Consumed, Move to Freezer +30d, Re-add to List)
-• Pro Preview in Settings: Dual-Target Vision HUD, Batch/Photo scan, Rescue Chef & Receipt Importer
+• Dual-Target Vision HUD, Batch/Photo scan, Rescue Chef & Receipt Importer (Pro + Developer Preview)
+• Optional Google/Email Cloud Sync & Account Deletion (Play)

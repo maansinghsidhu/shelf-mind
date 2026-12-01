@@ -17,6 +17,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -61,6 +63,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import io.appfactory.shelfmind.domain.ExpiryDateParser
@@ -81,7 +84,9 @@ fun ProLockedCard(title: String, body: String, onUnlock: () -> Unit, modifier: M
                 Text(title, style = MaterialTheme.typography.titleLarge)
             }
             Text(body, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            OutlinedButton(onClick = onUnlock, modifier = Modifier.height(48.dp)) { Text("Preview Pro") }
+            OutlinedButton(onClick = onUnlock, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text("Preview Pro", maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
         }
     }
 }
@@ -169,6 +174,7 @@ fun LiveScannerCard(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ScannerActionButtons(
     cameraActive: Boolean,
@@ -176,18 +182,23 @@ private fun ScannerActionButtons(
     onCloseCamera: () -> Unit,
     onPickPhoto: () -> Unit,
 ) {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
         if (cameraActive) {
-            OutlinedButton(onClick = onCloseCamera, Modifier.height(48.dp)) { Text("Close camera") }
+            OutlinedButton(onClick = onCloseCamera, Modifier.heightIn(min = 48.dp)) {
+                Text("Close camera", maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
         } else {
-            Button(onClick = onOpenCamera, Modifier.height(48.dp)) {
+            Button(onClick = onOpenCamera, Modifier.heightIn(min = 48.dp)) {
                 Icon(Icons.Filled.CameraAlt, null)
-                Text("  Live camera")
+                Text("  Live camera", maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
         OutlinedButton(onClick = onPickPhoto, Modifier.heightIn(min = 48.dp)) {
             Icon(Icons.Filled.PhotoLibrary, null)
-            Text("  Photo")
+            Text("  Photo", maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -363,6 +374,7 @@ private fun HudChip(label: String, value: String, hit: Boolean) {
             style = MaterialTheme.typography.labelSmall,
             color = fg,
             maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
         )
     }

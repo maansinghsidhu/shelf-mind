@@ -1,18 +1,22 @@
 package io.appfactory.shelfmind
 
 import android.content.Intent
+import android.graphics.Color
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import io.appfactory.shelfmind.data.AppSettings
+import io.appfactory.shelfmind.data.AppThemeMode
 import io.appfactory.shelfmind.ui.AppRoot
 import io.appfactory.shelfmind.ui.ShelfTab
 import io.appfactory.shelfmind.ui.theme.AppFactoryTheme
@@ -36,8 +40,32 @@ class MainActivity : ComponentActivity() {
         val container = (application as ShelfMindApplication).container
         setContent {
             val settings by container.settings.settings.collectAsState(AppSettings())
+            val systemDark = isSystemInDarkTheme()
+            val darkTheme =
+                when (settings.themeMode) {
+                    AppThemeMode.SYSTEM -> systemDark
+                    AppThemeMode.LIGHT -> false
+                    AppThemeMode.DARK -> true
+                }
+            DisposableEffect(darkTheme) {
+                enableEdgeToEdge(
+                    statusBarStyle =
+                    if (darkTheme) {
+                        SystemBarStyle.dark(Color.TRANSPARENT)
+                    } else {
+                        SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+                    },
+                    navigationBarStyle =
+                    if (darkTheme) {
+                        SystemBarStyle.dark(Color.TRANSPARENT)
+                    } else {
+                        SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+                    },
+                )
+                onDispose {}
+            }
             AppFactoryTheme(
-                darkTheme = isSystemInDarkTheme(),
+                darkTheme = darkTheme,
                 dynamicColor = settings.dynamicColor,
                 haptics = settings.haptics,
             ) {

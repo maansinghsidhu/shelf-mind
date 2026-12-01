@@ -6,8 +6,11 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import io.appfactory.shelfmind.domain.model.StorageZone
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
 private val Context.settingsStore by preferencesDataStore(
@@ -15,12 +18,20 @@ private val Context.settingsStore by preferencesDataStore(
     corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
 )
 
+enum class AppThemeMode(val label: String) {
+    SYSTEM("System"),
+    LIGHT("Light"),
+    DARK("Dark"),
+}
+
 data class AppSettings(
     val alertsEnabled: Boolean = true,
     val alertHour: Int = DEFAULT_ALERT_HOUR,
     val leadDays: Int = DEFAULT_LEAD_DAYS,
     val dynamicColor: Boolean = false,
     val haptics: Boolean = true,
+    val themeMode: AppThemeMode = AppThemeMode.SYSTEM,
+    val defaultZone: StorageZone = StorageZone.FRIDGE,
 ) {
     companion object {
         const val DEFAULT_ALERT_HOUR = 9
@@ -34,6 +45,8 @@ class SettingsRepository(private val context: Context) {
     private val leadKey = intPreferencesKey("lead_days")
     private val dynamicKey = booleanPreferencesKey("dynamic_color")
     private val hapticsKey = booleanPreferencesKey("haptics")
+    private val themeKey = stringPreferencesKey("theme_mode")
+    private val zoneKey = stringPreferencesKey("default_zone")
 
     val settings: Flow<AppSettings> =
         context.settingsStore.data.map { p ->
@@ -43,8 +56,14 @@ class SettingsRepository(private val context: Context) {
                 leadDays = p[leadKey] ?: AppSettings.DEFAULT_LEAD_DAYS,
                 dynamicColor = p[dynamicKey] ?: false,
                 haptics = p[hapticsKey] ?: true,
+                themeMode = p[themeKey]?.let { raw -> runCatching { AppThemeMode.valueOf(raw) }.getOrNull() }
+                    ?: AppThemeMode.SYSTEM,
+                defaultZone = p[zoneKey]?.let { raw -> runCatching { StorageZone.valueOf(raw) }.getOrNull() }
+                    ?: StorageZone.FRIDGE,
             )
         }
+
+    suspend fun snapshot(): AppSettings = settings.first()
 
     suspend fun setAlertsEnabled(value: Boolean) {
         context.settingsStore.edit { it[alertsKey] = value }
@@ -64,6 +83,34 @@ class SettingsRepository(private val context: Context) {
 
     suspend fun setHaptics(value: Boolean) {
         context.settingsStore.edit { it[hapticsKey] = value }
+    }
+
+    suspend fun setThemeMode(mode: AppThemeMode) {
+        context.settingsStore.edit { it[themeKey] = mode.name }
+    }
+
+    suspend fun setDefaultZone(zone: StorageZone) {
+        context.settingsStore.edit { it[zoneKey] = zone.name }
+    }
+
+    suspend fun applyCloudSettings(
+        alertsEnabled: Boolean?,
+        alertHour: Int?,
+        leadDays: Int?,
+        dynamicColor: Boolean?,
+        haptics: Boolean?,
+        themeMode: AppThemeMode?,
+        defaultZone: StorageZone?,
+    ) {
+        context.settingsStore.edit { prefs ->
+            alertsEnabled?.let { prefs[alertsKey] = it }
+            alertHour?.let { prefs[hourKey] = it.coerceIn(0, MAX_HOUR) }
+            leadDays?.let { prefs[leadKey] = it.coerceIn(0, MAX_LEAD) }
+            dynamicColor?.let { prefs[dynamicKey] = it }
+            haptics?.let { prefs[hapticsKey] = it }
+            themeMode?.let { prefs[themeKey] = it.name }
+            defaultZone?.let { prefs[zoneKey] = it.name }
+        }
     }
 
     private companion object {

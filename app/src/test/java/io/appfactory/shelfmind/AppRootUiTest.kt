@@ -6,7 +6,6 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelectable
-import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
@@ -19,6 +18,7 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.core.app.ApplicationProvider
 import io.appfactory.shelfmind.platform.AccountState
 import io.appfactory.shelfmind.platform.AppTier
+import io.appfactory.shelfmind.platform.DistributionInfo
 import io.appfactory.shelfmind.ui.AppRoot
 import io.appfactory.shelfmind.ui.theme.AppFactoryTheme
 import kotlinx.coroutines.runBlocking
@@ -117,8 +117,12 @@ class AppRootUiTest {
         launchApp()
 
         clickTab("Settings")
+        waitForText("Developer & Preview")
+        scrollToText("Developer & Preview")
+        composeRule.onNodeWithText("Developer & Preview").performClick()
         waitForText("Pro Preview")
-        composeRule.onAllNodes(isToggleable()).onFirst().performClick()
+        scrollToText("Pro Preview")
+        composeRule.onNodeWithText("Pro Preview").performClick()
         composeRule.waitUntil(timeoutMillis = TIMEOUT_MS) {
             container.entitlements.tier.value == AppTier.PRO
         }
@@ -158,7 +162,7 @@ class AppRootUiTest {
     }
 
     @Test
-    fun freeTier_chefLockedAndSettingsOptionalGoogleSignIn() {
+    fun freeTier_chefLockedAndSettingsOptionalAccountFlow() {
         launchApp()
 
         clickTab("Chef")
@@ -167,22 +171,23 @@ class AppRootUiTest {
         composeRule.onNodeWithText("Preview Pro").assertIsDisplayed()
 
         clickTab("Settings")
-        scrollToText("Account (optional)")
-        val signInLabel =
-            if (composeRule.onAllNodesWithText("Save local profile").fetchSemanticsNodes().isNotEmpty()) {
-                "Save local profile"
-            } else if (composeRule.onAllNodesWithText("Sign in with Google").fetchSemanticsNodes().isNotEmpty()) {
-                "Sign in with Google"
-            } else {
-                "Sign in with Google (Preview)"
+        if (DistributionInfo.IS_FOSS) {
+            waitForText("100% Offline & Private (FOSS)")
+            composeRule.onNodeWithText("100% Offline & Private (FOSS)").assertIsDisplayed()
+            assertTrue(composeRule.onAllNodesWithText("Continue with Google").fetchSemanticsNodes().isEmpty())
+        } else {
+            waitForText("Sign in or create account")
+            scrollToText("Sign in or create account")
+            composeRule.onNodeWithText("Sign in or create account").performClick()
+            waitForText("Keep your shelf in sync")
+            composeRule.onNodeWithText("Continue with Google").performClick()
+            composeRule.waitUntil(timeoutMillis = TIMEOUT_MS) {
+                container.auth.accountState.value is AccountState.SignedIn
             }
-        composeRule.onNodeWithText(signInLabel).performScrollTo().assertIsDisplayed().performClick()
-        composeRule.waitUntil(timeoutMillis = TIMEOUT_MS) {
-            container.auth.accountState.value is AccountState.SignedIn
+            waitForText("Log out")
+            composeRule.onNodeWithText("Log out").assertIsDisplayed()
+            composeRule.onNodeWithText("Delete account").assertIsDisplayed()
         }
-        waitForText("Sign out")
-        scrollToText("Sign out")
-        composeRule.onNodeWithText("Sign out").performScrollTo().assertIsDisplayed()
     }
 
     private fun launchApp() {

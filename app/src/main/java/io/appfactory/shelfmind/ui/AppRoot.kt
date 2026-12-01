@@ -1,5 +1,6 @@
 package io.appfactory.shelfmind.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -30,6 +31,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -40,7 +42,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -48,22 +52,34 @@ import io.appfactory.shelfmind.AppContainer
 import io.appfactory.shelfmind.LaunchDirective
 import io.appfactory.shelfmind.data.AppSettings
 import io.appfactory.shelfmind.platform.AppTier
+import io.appfactory.shelfmind.platform.AuthProvider
 import io.appfactory.shelfmind.platform.ExpiryScheduler
+import io.appfactory.shelfmind.ui.screens.AuthMode
+import io.appfactory.shelfmind.ui.screens.AuthScreen
+import io.appfactory.shelfmind.ui.screens.AuthViewModel
 import io.appfactory.shelfmind.ui.screens.ChefScreen
 import io.appfactory.shelfmind.ui.screens.GroceryScreen
 import io.appfactory.shelfmind.ui.screens.GroceryViewModel
 import io.appfactory.shelfmind.ui.screens.ProToolsViewModel
 import io.appfactory.shelfmind.ui.screens.ScanScreen
 import io.appfactory.shelfmind.ui.screens.ScanViewModel
+import io.appfactory.shelfmind.ui.screens.SettingsLegalSheet
+import io.appfactory.shelfmind.ui.screens.SettingsLegalSheetContent
 import io.appfactory.shelfmind.ui.screens.SettingsScreen
 import io.appfactory.shelfmind.ui.screens.SettingsViewModel
 import io.appfactory.shelfmind.ui.screens.ShelfMindViewModelFactory
 import io.appfactory.shelfmind.ui.screens.ShelfScreen
 import io.appfactory.shelfmind.ui.screens.ShelfViewModel
+import io.appfactory.shelfmind.ui.screens.SubscriptionScreen
+import io.appfactory.shelfmind.ui.screens.SubscriptionViewModel
 import io.appfactory.shelfmind.ui.theme.hintItalic
 import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalMaterial3Api::class)
+private enum class AppOverlayRoute {
+    AUTH,
+    SUBSCRIPTION,
+}
+
 @Composable
 fun AppRoot(
     container: AppContainer,
@@ -77,11 +93,15 @@ fun AppRoot(
     val tools: ProToolsViewModel = viewModel(factory = factory)
     val grocery: GroceryViewModel = viewModel(factory = factory)
     val settingsVm: SettingsViewModel = viewModel(factory = factory)
+    val authVm: AuthViewModel = viewModel(factory = factory)
+    val subscriptionVm: SubscriptionViewModel = viewModel(factory = factory)
 
     val tier by container.entitlements.tier.collectAsStateWithLifecycle()
     val settings by container.settings.settings.collectAsStateWithLifecycle(AppSettings())
     val pro = tier == AppTier.PRO
     var tab by rememberSaveable { mutableIntStateOf(launchDirective.tab.ordinal) }
+    var overlayRoute by rememberSaveable { mutableStateOf<AppOverlayRoute?>(null) }
+    var activeLegalSheet by rememberSaveable { mutableStateOf<SettingsLegalSheet?>(null) }
     var showPro by rememberSaveable { mutableStateOf(false) }
     val snack = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -94,50 +114,225 @@ fun AppRoot(
         }
     }
 
-    HandleLaunchDirective(launchDirective, scan, tools, pro) { target -> tab = target.ordinal }
+    BackHandler(enabled = overlayRoute != null) { overlayRoute = null }
+    HandleLaunchDirective(launchDirective, scan, tools, pro) { target ->
+        overlayRoute = null
+        tab = target.ordinal
+    }
     LaunchedEffect(settings.alertsEnabled, settings.alertHour) {
         ExpiryScheduler.apply(container.appContext, settings.alertsEnabled, settings.alertHour)
         onSettingsLoaded(settings)
     }
 
     val safeTab = ShelfTab.entries.getOrElse(tab) { ShelfTab.SHELF }
+    AppRootScaffoldHost(
+        modifier = modifier,
+        snack = snack,
+        overlayRoute = overlayRoute,
+        safeTab = safeTab,
+        container = container,
+        tier = tier,
+        shelf = shelf,
+        scan = scan,
+        tools = tools,
+        grocery = grocery,
+        settingsVm = settingsVm,
+        authVm = authVm,
+        subscriptionVm = subscriptionVm,
+        onSelectTab = { tab = it.ordinal },
+        onSetOverlay = { overlayRoute = it },
+        onOpenLegalSheet = { activeLegalSheet = it },
+        onUnlockPro = { showPro = true },
+        onSnack = showSnack,
+    )
+
+    AppRootSheets(
+        showPro = showPro,
+        activeLegalSheet = activeLegalSheet,
+        engineName = engineName(container, pro),
+        onDismissPro = { showPro = false },
+        onEnablePro = {
+            settingsVm.setTier(true)
+            showPro = false
+        },
+        onComparePlans = {
+            showPro = false
+            overlayRoute = AppOverlayRoute.SUBSCRIPTION
+        },
+        onDismissLegal = { activeLegalSheet = null },
+    )
+}
+
+@Composable
+private fun AppRootScaffoldHost(
+    modifier: Modifier,
+    snack: SnackbarHostState,
+    overlayRoute: AppOverlayRoute?,
+    safeTab: ShelfTab,
+    container: AppContainer,
+    tier: AppTier,
+    shelf: ShelfViewModel,
+    scan: ScanViewModel,
+    tools: ProToolsViewModel,
+    grocery: GroceryViewModel,
+    settingsVm: SettingsViewModel,
+    authVm: AuthViewModel,
+    subscriptionVm: SubscriptionViewModel,
+    onSelectTab: (ShelfTab) -> Unit,
+    onSetOverlay: (AppOverlayRoute?) -> Unit,
+    onOpenLegalSheet: (SettingsLegalSheet) -> Unit,
+    onUnlockPro: () -> Unit,
+    onSnack: (String, String?, (() -> Unit)?) -> Unit,
+) {
+    AppRootLayout(
+        modifier = modifier,
+        snack = snack,
+        wideChrome = overlayRoute == null,
+        selectedTab = safeTab,
+        onSelectTab = onSelectTab,
+    ) {
+        AppRootScreenContent(
+            overlayRoute = overlayRoute,
+            safeTab = safeTab,
+            container = container,
+            tier = tier,
+            shelf = shelf,
+            scan = scan,
+            tools = tools,
+            grocery = grocery,
+            settingsVm = settingsVm,
+            authVm = authVm,
+            subscriptionVm = subscriptionVm,
+            onSelectTab = onSelectTab,
+            onSetOverlay = onSetOverlay,
+            onOpenLegalSheet = onOpenLegalSheet,
+            onUnlockPro = onUnlockPro,
+            onSnack = onSnack,
+        )
+    }
+}
+
+@Composable
+private fun AppRootLayout(
+    modifier: Modifier,
+    snack: SnackbarHostState,
+    wideChrome: Boolean,
+    selectedTab: ShelfTab,
+    onSelectTab: (ShelfTab) -> Unit,
+    content: @Composable () -> Unit,
+) {
     BoxWithConstraints(modifier.fillMaxSize()) {
         val wide = maxWidth >= 600.dp
         Scaffold(
             contentWindowInsets = WindowInsets.safeDrawing,
             snackbarHost = { SnackbarHost(snack) },
-            bottomBar = { if (!wide) ShelfBottomBar(selected = safeTab.ordinal, onSelect = { tab = it }) },
+            bottomBar = {
+                if (wideChrome && !wide) {
+                    ShelfBottomBar(selected = selectedTab.ordinal, onSelect = { onSelectTab(ShelfTab.entries[it]) })
+                }
+            },
         ) { inner ->
             Row(Modifier.fillMaxSize().padding(inner)) {
-                if (wide) ShelfNavRail(selected = safeTab.ordinal, onSelect = { tab = it })
-                Box(Modifier.weight(1f)) {
-                    ActiveTabHost(
-                        tab = safeTab,
-                        container = container,
-                        tier = tier,
-                        shelf = shelf,
-                        scan = scan,
-                        tools = tools,
-                        grocery = grocery,
-                        settingsVm = settingsVm,
-                        onSelectTab = { tab = it.ordinal },
-                        onSnack = showSnack,
-                        onUnlockPro = { showPro = true },
-                    )
+                if (wideChrome && wide) {
+                    ShelfNavRail(selected = selectedTab.ordinal, onSelect = { onSelectTab(ShelfTab.entries[it]) })
                 }
+                Box(Modifier.weight(1f)) { content() }
             }
         }
     }
+}
 
-    if (showPro) {
-        ModalBottomSheet(onDismissRequest = { showPro = false }) {
-            ProPreviewSheet(
-                onEnable = {
-                    settingsVm.setTier(true)
-                    showPro = false
+@Composable
+private fun AppRootScreenContent(
+    overlayRoute: AppOverlayRoute?,
+    safeTab: ShelfTab,
+    container: AppContainer,
+    tier: AppTier,
+    shelf: ShelfViewModel,
+    scan: ScanViewModel,
+    tools: ProToolsViewModel,
+    grocery: GroceryViewModel,
+    settingsVm: SettingsViewModel,
+    authVm: AuthViewModel,
+    subscriptionVm: SubscriptionViewModel,
+    onSelectTab: (ShelfTab) -> Unit,
+    onSetOverlay: (AppOverlayRoute?) -> Unit,
+    onOpenLegalSheet: (SettingsLegalSheet) -> Unit,
+    onUnlockPro: () -> Unit,
+    onSnack: (String, String?, (() -> Unit)?) -> Unit,
+) {
+    when (overlayRoute) {
+        AppOverlayRoute.AUTH ->
+            AuthScreen(
+                viewModel = authVm,
+                onBackOffline = { onSetOverlay(null) },
+                onAuthCompleted = { notice ->
+                    onSetOverlay(null)
+                    onSnack(notice, null, null)
                 },
-                onDismiss = { showPro = false },
+                onAccountDeleted = {
+                    onSetOverlay(null)
+                    onSnack("Account and cloud data permanently deleted. Local pantry stays offline.", null, null)
+                },
             )
+        AppOverlayRoute.SUBSCRIPTION ->
+            SubscriptionScreen(
+                viewModel = subscriptionVm,
+                onBack = { onSetOverlay(null) },
+                onOpenPrivacy = { onOpenLegalSheet(SettingsLegalSheet.PRIVACY_POLICY) },
+                onOpenTerms = { onOpenLegalSheet(SettingsLegalSheet.TERMS_OF_SERVICE) },
+                onSnack = { onSnack(it, null, null) },
+            )
+        null ->
+            ActiveTabHost(
+                tab = safeTab,
+                container = container,
+                tier = tier,
+                shelf = shelf,
+                scan = scan,
+                tools = tools,
+                grocery = grocery,
+                settingsVm = settingsVm,
+                onSelectTab = onSelectTab,
+                onOpenAuth = {
+                    authVm.configureMode(AuthMode.SIGN_IN)
+                    onSetOverlay(AppOverlayRoute.AUTH)
+                },
+                onOpenReauth = { provider, email ->
+                    authVm.configureMode(AuthMode.REAUTH, prefilledEmail = email, reauthProvider = provider)
+                    onSetOverlay(AppOverlayRoute.AUTH)
+                },
+                onOpenSubscription = { onSetOverlay(AppOverlayRoute.SUBSCRIPTION) },
+                onOpenLegalSheet = onOpenLegalSheet,
+                onSnack = onSnack,
+                onUnlockPro = onUnlockPro,
+            )
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun AppRootSheets(
+    showPro: Boolean,
+    activeLegalSheet: SettingsLegalSheet?,
+    engineName: String,
+    onDismissPro: () -> Unit,
+    onEnablePro: () -> Unit,
+    onComparePlans: () -> Unit,
+    onDismissLegal: () -> Unit,
+) {
+    if (showPro) {
+        ModalBottomSheet(onDismissRequest = onDismissPro) {
+            ProPreviewSheet(
+                onEnable = onEnablePro,
+                onComparePlans = onComparePlans,
+                onDismiss = onDismissPro,
+            )
+        }
+    }
+    activeLegalSheet?.let { sheet ->
+        ModalBottomSheet(onDismissRequest = onDismissLegal) {
+            SettingsLegalSheetContent(sheet = sheet, engineName = engineName, onDismiss = onDismissLegal)
         }
     }
 }
@@ -176,6 +371,10 @@ private fun ActiveTabHost(
     grocery: GroceryViewModel,
     settingsVm: SettingsViewModel,
     onSelectTab: (ShelfTab) -> Unit,
+    onOpenAuth: () -> Unit,
+    onOpenReauth: (AuthProvider, String) -> Unit,
+    onOpenSubscription: () -> Unit,
+    onOpenLegalSheet: (SettingsLegalSheet) -> Unit,
     onSnack: (String, String?, (() -> Unit)?) -> Unit,
     onUnlockPro: () -> Unit,
 ) {
@@ -212,8 +411,11 @@ private fun ActiveTabHost(
             SettingsScreen(
                 viewModel = settingsVm,
                 tier = tier,
-                auth = container.auth,
                 engineName = engineName(container, pro),
+                onOpenAuth = onOpenAuth,
+                onOpenReauth = onOpenReauth,
+                onOpenSubscription = onOpenSubscription,
+                onOpenLegalSheet = onOpenLegalSheet,
                 onSnack = { onSnack(it, null, null) },
             )
     }
@@ -227,7 +429,7 @@ private fun ShelfBottomBar(selected: Int, onSelect: (Int) -> Unit) {
                 selected = selected == t.ordinal,
                 onClick = { onSelect(t.ordinal) },
                 icon = { Icon(t.icon, null) },
-                label = { Text(t.label) },
+                label = { Text(t.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 modifier = Modifier.heightIn(min = 48.dp),
             )
         }
@@ -242,7 +444,7 @@ private fun ShelfNavRail(selected: Int, onSelect: (Int) -> Unit) {
                 selected = selected == t.ordinal,
                 onClick = { onSelect(t.ordinal) },
                 icon = { Icon(t.icon, null) },
-                label = { Text(t.label) },
+                label = { Text(t.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
             )
         }
     }
@@ -252,7 +454,11 @@ private fun engineName(container: AppContainer, pro: Boolean): String =
     if (pro) container.visionEngine.engineDisplayName else "Barcode only (Free)"
 
 @Composable
-private fun ProPreviewSheet(onEnable: () -> Unit, onDismiss: () -> Unit) {
+private fun ProPreviewSheet(
+    onEnable: () -> Unit,
+    onComparePlans: () -> Unit,
+    onDismiss: () -> Unit,
+) {
     Column(
         modifier =
         Modifier
@@ -277,6 +483,12 @@ private fun ProPreviewSheet(onEnable: () -> Unit, onDismiss: () -> Unit) {
         }
         OutlinedButton(onClick = onDismiss, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
             Text("Not now")
+        }
+        TextButton(
+            onClick = onComparePlans,
+            modifier = Modifier.align(Alignment.CenterHorizontally).heightIn(min = 48.dp),
+        ) {
+            Text("Compare plans & pricing")
         }
     }
 }

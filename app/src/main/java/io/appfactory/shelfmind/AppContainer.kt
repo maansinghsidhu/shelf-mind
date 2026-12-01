@@ -11,6 +11,7 @@ import io.appfactory.shelfmind.data.SettingsRepository
 import io.appfactory.shelfmind.data.ShelfMindDatabase
 import io.appfactory.shelfmind.domain.StaplesCatalog
 import io.appfactory.shelfmind.platform.AccountAuthRepository
+import io.appfactory.shelfmind.platform.CloudSyncRepository
 import io.appfactory.shelfmind.platform.EntitlementRepository
 import io.appfactory.shelfmind.platform.FlavorPlatformFactory
 import io.appfactory.shelfmind.platform.LocalPreviewEntitlementRepository
@@ -21,6 +22,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
 
 /** Lightweight manual DI: zero annotation processing, instant cold start. */
 class AppContainer(context: Context, inMemoryDb: Boolean = false) {
@@ -62,6 +65,9 @@ class AppContainer(context: Context, inMemoryDb: Boolean = false) {
     val settings = SettingsRepository(appContext)
     val entitlements: EntitlementRepository = LocalPreviewEntitlementRepository(appContext)
     val auth: AccountAuthRepository = FlavorPlatformFactory.createAccountAuthRepository(appContext)
+    val cloudSync: CloudSyncRepository by lazy {
+        FlavorPlatformFactory.createCloudSyncRepository(appContext, backupRepository, settings)
+    }
     val visionEngine: VisionEngine by lazy {
         visionInitialized = true
         FlavorPlatformFactory.createVisionEngine(appContext)
@@ -71,6 +77,12 @@ class AppContainer(context: Context, inMemoryDb: Boolean = false) {
         scope.launch { catalog }
     }
 
+    suspend fun clearTemporaryCache(): Long = withContext(Dispatchers.IO) {
+        val root = appContext.cacheDir
+        val removed = deleteChildren(root)
+        removed
+    }
+
     fun close() {
         scope.cancel()
         (entitlements as? LocalPreviewEntitlementRepository)?.close()
@@ -78,6 +90,23 @@ class AppContainer(context: Context, inMemoryDb: Boolean = false) {
             runCatching { visionEngine.close() }
         }
         runCatching { database.close() }
+    }
+
+    private fun deleteChildren(dir: File): Long {
+        if (!dir.exists()) return 0L
+        var freed = 0L
+        dir.listFiles()?.forEach { child ->
+            if (child.isDirectory) {
+                freed += deleteChildren(child)
+                runCatching { child.delete() }
+            } else {
+                val len = child.length()
+                if (runCatching { child.delete() }.getOrDefault(false)) {
+                    freed += len
+                }
+            }
+        }
+        return freed
     }
 
     private fun refreshWidget() {
