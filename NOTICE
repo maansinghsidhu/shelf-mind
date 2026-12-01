@@ -1,0 +1,11 @@
+ShelfMind Third-Party Licenses & Attributions
+=============================================
+
+- Application Source Code: Apache License, Version 2.0 (see LICENSE)
+- Tesseract English Traineddata (app/src/foss/assets/tessdata/eng.traineddata):
+  Apache License, Version 2.0 — tesseract-ocr/tessdata_fast
+- Tesseract4Android (cz.adaptech.tesseract4android): Apache License, Version 2.0
+- ZXing Core (com.google.zxing:core): Apache License, Version 2.0
+- Newsreader Font (app/src/main/res/font/newsreader_*.ttf): SIL Open Font License 1.1
+- Atkinson Hyperlegible Font (app/src/main/res/font/atkinson_hyperlegible_*.ttf):
+  SIL Open Font License 1.1 (Braille Institute)

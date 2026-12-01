@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="scan"
+        android:enabled="true"
+        android:icon="@drawable/ic_stat_leaf"
+        android:shortcutShortLabel="@string/shortcut_scan">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="io.appfactory.shelfmind.MainActivity"
+            android:targetPackage="io.appfactory.shelfmind">
+            <extra android:name="tab" android:value="scan" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="chef"
+        android:enabled="true"
+        android:icon="@drawable/ic_stat_leaf"
+        android:shortcutShortLabel="@string/shortcut_chef">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="io.appfactory.shelfmind.MainActivity"
+            android:targetPackage="io.appfactory.shelfmind">
+            <extra android:name="tab" android:value="chef" />
+        </intent>
+    </shortcut>
+</shortcuts>

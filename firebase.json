@@ -1,0 +1,13 @@
+{
+  "auth": {
+    "providers": {
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "ShelfMind",
+        "supportEmail": "maanindersinghsidhu@gmail.com",
+        "authorizedRedirectUris": [
+          "https://app9-shelfmind.firebaseapp.com/__/auth/handler"
+        ]
+      }
+    }
+  }
+}

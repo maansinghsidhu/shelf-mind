@@ -1,0 +1,25 @@
+Stop throwing away forgotten groceries. ShelfMind is a fast, 100% offline pantry, fridge, and freezer expiry tracker built to help you eat what you buy before it spoils.
+
+Whether you are tracking fresh produce in the fridge, bulk cuts in the freezer, or staples in the pantry, ShelfMind organizes your kitchen in calm First-In, First-Out (FIFO) urgency order so nothing gets lost in the back.
+
+FREE FOREVER — ZERO ITEM CAPS
+• Unlimited Items & Zones: Track unlimited groceries across Fridge, Freezer, and Pantry with zero paywalls or item limits.
+• Offline Barcode & Personal Memory: Scan EAN/UPC barcodes with instant local product recall plus a bundled 144-item staple shelf-life database.
+• FIFO Urgency Timeline & Restock List: View Use Today, 48h, and This Week priorities and auto-populate your grocery restock list.
+• Full Data Ownership: Export and restore your entire inventory anytime in clean JSON or CSV format.
+
+PRO PREVIEW (TESTABLE IN SETTINGS)
+• Dual-Target Live Vision HUD: Scan both the product barcode and stamped BEST BY, EXP, MHD, or BB expiry dates simultaneously with live AR highlights.
+• Photo & Batch Quick-Add Scanner: Extract dates from product photos or log an entire grocery haul in seconds.
+• On-Device Rescue Chef: Get practical meal ideas built around your 48h soon-to-expire ingredients, computed locally on your phone.
+• Receipt-to-Pantry Importer: Parse grocery receipts on-device to stock your kitchen inventory effortlessly.
+
+NATIVE ANDROID SUPERPOWERS
+• Resizable Glance Widget: Check your Use Today and 48h items right from your home screen.
+• Interactive Notification Actions: Tap Mark Consumed, Move to Freezer (+30d), or Re-add to Grocery List straight from expiry alerts.
+• App Shortcuts & Share Target: Long-press the app icon for Scan food or Rescue Chef, or share photos and text directly into ShelfMind.
+
+PRIVACY & OPEN SOURCE FIRST
+• No Account Required: Start tracking immediately with zero sign-up walls.
+• Zero Trackers or Ads: No analytics SDKs, no telemetry, and no cloud lock-in.
+• 100% FOSS Build: Fully open-source under Apache 2.0 and built for F-Droid.

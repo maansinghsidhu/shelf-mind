@@ -1,0 +1,145 @@
+package io.appfactory.shelfmind.ui.screens
+
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import io.appfactory.shelfmind.AppContainer
+import io.appfactory.shelfmind.domain.DemoBench
+import io.appfactory.shelfmind.domain.FreshnessCalculator
+import io.appfactory.shelfmind.domain.model.FreshnessBucket
+import io.appfactory.shelfmind.domain.model.PantryItem
+import io.appfactory.shelfmind.domain.model.StorageZone
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+
+data class ShelfUiState(
+    val items: List<PantryItem> = emptyList(),
+    val recentlyConsumed: List<PantryItem> = emptyList(),
+    val totalCount: Int = 0,
+    val useToday: Int = 0,
+    val use48h: Int = 0,
+    val thisWeek: Int = 0,
+    val zoneFilter: StorageZone? = null,
+    val bucketFilter: FreshnessBucket? = null,
+    val query: String = "",
+)
+
+data class ShelfSnackEvent(val text: String, val undoItemId: Long? = null)
+
+enum class ShelfItemAction { READD_GROCERY, DELETE }
+
+class ShelfViewModel(container: AppContainer, private val savedStateHandle: SavedStateHandle = SavedStateHandle()) :
+    ViewModel() {
+    private val repo = container.repository
+    private val grocery = container.groceryRepository
+    private val zoneFilterName = savedStateHandle.getStateFlow<String?>(KEY_ZONE, null)
+    private val bucketFilterName = savedStateHandle.getStateFlow<String?>(KEY_BUCKET, null)
+    private val query = savedStateHandle.getStateFlow(KEY_QUERY, "")
+    val snackEvent = MutableStateFlow<ShelfSnackEvent?>(null)
+
+    val state: StateFlow<ShelfUiState> =
+        combine(
+            repo.activeItems,
+            repo.recentlyConsumed,
+            zoneFilterName,
+            bucketFilterName,
+            query,
+        ) { all, consumed, zoneName, bucketName, q ->
+            val zone = zoneName?.let { raw -> StorageZone.entries.firstOrNull { it.name == raw } }
+            val bucket = bucketName?.let { raw -> FreshnessBucket.entries.firstOrNull { it.name == raw } }
+            val today = FreshnessCalculator.today()
+            val trimmed = q.trim()
+            val visible =
+                FreshnessCalculator.fifo(
+                    all.filter { item ->
+                        val zoneOk = zone == null || item.zone == zone
+                        val dayLeft = FreshnessCalculator.daysLeft(item, today)
+                        val bucketOk = bucket == null || FreshnessCalculator.bucket(dayLeft) == bucket
+                        val queryOk =
+                            trimmed.isBlank() ||
+                                item.name.contains(trimmed, ignoreCase = true) ||
+                                item.category.contains(trimmed, ignoreCase = true)
+                        zoneOk && bucketOk && queryOk
+                    },
+                )
+            val buckets = all.map { FreshnessCalculator.bucket(FreshnessCalculator.daysLeft(it, today)) }
+            ShelfUiState(
+                items = visible,
+                recentlyConsumed = consumed,
+                totalCount = all.size,
+                useToday = buckets.count { it == FreshnessBucket.USE_TODAY },
+                use48h = buckets.count { it == FreshnessBucket.NEXT_48H },
+                thisWeek = buckets.count { it == FreshnessBucket.THIS_WEEK },
+                zoneFilter = zone,
+                bucketFilter = bucket,
+                query = q,
+            )
+        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), ShelfUiState())
+
+    fun setZone(zone: StorageZone?) {
+        savedStateHandle[KEY_ZONE] = zone?.name
+    }
+
+    fun toggleBucketFilter(bucket: FreshnessBucket?) {
+        val next = if (bucket == null || bucketFilterName.value == bucket.name) null else bucket.name
+        savedStateHandle[KEY_BUCKET] = next
+    }
+
+    fun setQuery(value: String) {
+        savedStateHandle[KEY_QUERY] = value
+    }
+
+    fun consume(id: Long) = viewModelScope.launch {
+        repo.consume(id)?.let {
+            snackEvent.value = ShelfSnackEvent("${it.name} consumed · added to restock list", undoItemId = it.id)
+        }
+    }
+
+    fun restore(id: Long) = viewModelScope.launch {
+        repo.restore(id)?.let {
+            snackEvent.value = ShelfSnackEvent("Restored ${it.name} to ${it.zone.label}")
+        }
+    }
+
+    fun moveToFreezer(id: Long) = viewModelScope.launch {
+        repo.moveToFreezer(id)?.let {
+            snackEvent.value = ShelfSnackEvent("${it.name} moved to freezer (+30d)")
+        }
+    }
+
+    fun saveItemEdit(updated: PantryItem) = viewModelScope.launch {
+        repo.updateItem(updated)
+        snackEvent.value = ShelfSnackEvent("Updated ${updated.name}")
+    }
+
+    fun performAction(id: Long, action: ShelfItemAction) = viewModelScope.launch {
+        when (action) {
+            ShelfItemAction.READD_GROCERY ->
+                if (grocery.readdFromPantry(id)) {
+                    snackEvent.value = ShelfSnackEvent("Added to restock list")
+                }
+            ShelfItemAction.DELETE -> repo.deleteItem(id)
+        }
+    }
+
+    fun loadSampleKitchen() = viewModelScope.launch {
+        val samples = DemoBench.sampleKitchen()
+        repo.addAll(samples)
+        snackEvent.value = ShelfSnackEvent("Loaded ${samples.size} sample kitchen items")
+    }
+
+    fun consumeSnack() {
+        snackEvent.value = null
+    }
+
+    private companion object {
+        const val STOP_TIMEOUT_MS = 5_000L
+        const val KEY_ZONE = "shelf_zone"
+        const val KEY_BUCKET = "shelf_bucket"
+        const val KEY_QUERY = "shelf_query"
+    }
+}
