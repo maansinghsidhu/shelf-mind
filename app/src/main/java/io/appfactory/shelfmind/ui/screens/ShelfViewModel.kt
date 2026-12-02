@@ -53,20 +53,23 @@ class ShelfViewModel(container: AppContainer, private val savedStateHandle: Save
             val bucket = bucketName?.let { raw -> FreshnessBucket.entries.firstOrNull { it.name == raw } }
             val today = FreshnessCalculator.today()
             val trimmed = q.trim()
+            val baseFiltered =
+                all.filter { item ->
+                    val zoneOk = zone == null || item.zone == zone
+                    val queryOk =
+                        trimmed.isBlank() ||
+                            item.name.contains(trimmed, ignoreCase = true) ||
+                            item.category.contains(trimmed, ignoreCase = true)
+                    zoneOk && queryOk
+                }
             val visible =
                 FreshnessCalculator.fifo(
-                    all.filter { item ->
-                        val zoneOk = zone == null || item.zone == zone
+                    baseFiltered.filter { item ->
                         val dayLeft = FreshnessCalculator.daysLeft(item, today)
-                        val bucketOk = bucket == null || FreshnessCalculator.bucket(dayLeft) == bucket
-                        val queryOk =
-                            trimmed.isBlank() ||
-                                item.name.contains(trimmed, ignoreCase = true) ||
-                                item.category.contains(trimmed, ignoreCase = true)
-                        zoneOk && bucketOk && queryOk
+                        bucket == null || FreshnessCalculator.bucket(dayLeft) == bucket
                     },
                 )
-            val buckets = all.map { FreshnessCalculator.bucket(FreshnessCalculator.daysLeft(it, today)) }
+            val buckets = baseFiltered.map { FreshnessCalculator.bucket(FreshnessCalculator.daysLeft(it, today)) }
             ShelfUiState(
                 items = visible,
                 recentlyConsumed = consumed,

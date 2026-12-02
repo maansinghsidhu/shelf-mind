@@ -1,0 +1,20 @@
+appId: io.appfactory.shelfmind
+---
+- launchApp:
+    clearState: true
+- runFlow:
+    when:
+      visible: "System UI isn't responding"
+    commands:
+      - tapOn: "Wait"
+- extendedWaitUntil:
+    visible: "Your shelf"
+    timeout: 15000
+- assertNotVisible: "Sign in with Google"
+- scrollUntilVisible:
+    element: "Load sample kitchen"
+    direction: DOWN
+- tapOn: "Load sample kitchen"
+- assertVisible: "Baby Spinach"
+- tapOn: "Settings"
+- assertVisible: "100% Offline & Private (FOSS)"

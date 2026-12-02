@@ -180,6 +180,7 @@ class ExtendedFlowsUiTest {
             .performScrollTo()
             .performTextReplacement("9990001112223")
         composeRule.onNodeWithText("Look up").performScrollTo().performClick()
+        scrollToText("New barcode - name it once and ShelfMind will remember it")
         waitForText("New barcode - name it once and ShelfMind will remember it")
 
         scrollToText("Save to shelf")
@@ -191,8 +192,8 @@ class ExtendedFlowsUiTest {
         }
 
         clickTab("Settings")
-        waitForText("1 barcodes")
         scrollToText("1 barcodes")
+        waitForText("1 barcodes")
         composeRule.onNodeWithText("1 barcodes").performSemanticsAction(SemanticsActions.OnClick)
         waitForText("Personal barcode memory")
         composeRule.onNodeWithText("Matcha").assertIsDisplayed()

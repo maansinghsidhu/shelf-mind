@@ -10,14 +10,14 @@ private object DatePatternMatcher {
     private const val MONTHS = "JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC"
     private val monthIndex = MONTHS.split("|").withIndex().associate { it.value to it.index + 1 }
 
-    private val iso = Regex("""(\d{4})[-/. ](\d{1,2})[-/. ](\d{1,2})""")
+    private val iso = Regex("""(?<![\d.$€£])(\d{4})[-/. ](\d{1,2})[-/. ](\d{1,2})(?![.\d])""")
     private val dayMonthName = Regex("""(\d{1,2})\s*[-/. ]?\s*($MONTHS)[A-Z]*\s*[-/., ]?\s*(\d{4}|\d{2})""")
     private val monthNameDay = Regex("""($MONTHS)[A-Z]*\s*(\d{1,2})\s*[,\-/ ]\s*(\d{4}|\d{2})""")
     private val monthNameYear = Regex("""($MONTHS)[A-Z]*[\s/.\-]*(\d{4}|\d{2})""")
-    private val numeric = Regex("""(\d{1,2})([/.\-])(\d{1,2})[/.\-](\d{4}|\d{2})""")
+    private val numeric = Regex("""(?<![\d.$€£])(\d{1,2})([/.\-])(\d{1,2})[/.\-](\d{4}|\d{2})(?![.\d])""")
     private val spacedNumeric = Regex("""\b(\d{1,2})\s+(\d{1,2})\s+(\d{4}|\d{2})\b""")
-    private val monthYearSlashDash = Regex("""(?<![\d.$])(\d{1,2})[/\-](\d{4}|\d{2})(?![.\d])""")
-    private val monthYearDot = Regex("""(?<![\d.$])(\d{1,2})\.(\d{4})(?!\d)""")
+    private val monthYearSlashDash = Regex("""(?<![\d.$€£])(\d{1,2})[/\-](\d{4}|\d{2})(?![.\d])""")
+    private val monthYearDot = Regex("""(?<![\d.$€£])(\d{1,2})\.(\d{4})(?!\d)""")
     private val zeroNoise = Regex("""(?<=[\d/.\-\s])O(?=[\d/.\-])|(?<=[\d/.\-])O(?=[\d/.\-\s])|(?<=\d)O(?=\d)""")
 
     fun normalize(text: String): String = text.uppercase().replace(zeroNoise, "0")

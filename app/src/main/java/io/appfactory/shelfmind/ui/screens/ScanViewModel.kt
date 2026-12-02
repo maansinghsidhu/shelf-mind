@@ -31,6 +31,7 @@ data class Draft(
     val quantity: Int = 1,
     val category: String = "General",
     val expiryManual: Boolean = false,
+    val zoneManual: Boolean = false,
     val note: String? = null,
     val suggestions: List<StapleEntry> = emptyList(),
 )
@@ -128,9 +129,35 @@ class ScanViewModel(
             draft =
             d.copy(
                 zone = zone,
+                zoneManual = true,
                 expiresDay = if (d.expiryManual) d.expiresDay else estimated,
             ),
         )
+    }
+
+    init {
+        if (savedStateHandle.get<String>(KEY_DRAFT_ZONE) == null) {
+            viewModelScope.launch {
+                val defaultZone =
+                    runCatching { container.settings.snapshot().defaultZone }
+                        .getOrDefault(StorageZone.FRIDGE)
+                _state.updateDraft(savedStateHandle) { s ->
+                    val d = s.draft
+                    if (!d.canApplyDefaultZone(defaultZone)) {
+                        s
+                    } else {
+                        val est = FreshnessCalculator.today() + catalog.estimateDays(d.name, defaultZone)
+                        s.copy(
+                            draft =
+                            d.copy(
+                                zone = defaultZone,
+                                expiresDay = if (d.expiryManual) d.expiresDay else est,
+                            ),
+                        )
+                    }
+                }
+            }
+        }
     }
 
     fun setExpiryDay(epochDay: Long) = _state.updateDraft(savedStateHandle) { s ->
@@ -231,9 +258,16 @@ class ScanViewModel(
                         barcodeRepo.learn(BarcodeMemory(code, cleanName, d.zone, shelfDays, d.category))
                     }
                 }
+                val resetZone =
+                    runCatching { container.settings.snapshot().defaultZone }
+                        .getOrDefault(StorageZone.FRIDGE)
                 _state.updateDraft(savedStateHandle) { s ->
                     s.copy(
-                        draft = Draft(),
+                        draft =
+                        Draft(
+                            zone = resetZone,
+                            expiresDay = today + resetZone.defaultShelfLifeDays,
+                        ),
                         hud = HudState(engineName = s.hud.engineName),
                         message = "Saved $cleanName to ${d.zone.label}",
                         savedCount = s.savedCount + 1,
@@ -260,6 +294,7 @@ private const val KEY_DRAFT_EXPIRES = "draft_expires"
 private const val KEY_DRAFT_QTY = "draft_qty"
 private const val KEY_DRAFT_CAT = "draft_category"
 private const val KEY_DRAFT_MANUAL = "draft_manual"
+private const val KEY_DRAFT_ZONE_MANUAL = "draft_zone_manual"
 private const val KEY_DRAFT_NOTE = "draft_note"
 
 private inline fun MutableStateFlow<ScanUiState>.updateDraft(
@@ -276,6 +311,7 @@ private inline fun MutableStateFlow<ScanUiState>.updateDraft(
         handle[KEY_DRAFT_QTY] = d.quantity
         handle[KEY_DRAFT_CAT] = d.category
         handle[KEY_DRAFT_MANUAL] = d.expiryManual
+        handle[KEY_DRAFT_ZONE_MANUAL] = d.zoneManual
         handle[KEY_DRAFT_NOTE] = d.note
         next
     }
@@ -294,7 +330,14 @@ private fun restoreDraft(handle: SavedStateHandle, catalog: io.appfactory.shelfm
         quantity = (handle.get<Int>(KEY_DRAFT_QTY) ?: 1).coerceIn(1, 99),
         category = handle.get<String>(KEY_DRAFT_CAT) ?: "General",
         expiryManual = handle.get<Boolean>(KEY_DRAFT_MANUAL) ?: false,
+        zoneManual = handle.get<Boolean>(KEY_DRAFT_ZONE_MANUAL) ?: false,
         note = handle.get<String?>(KEY_DRAFT_NOTE),
         suggestions = if (name.isBlank()) emptyList() else catalog.suggestMatches(name),
     )
+}
+
+private fun Draft.canApplyDefaultZone(defaultZone: StorageZone): Boolean = if (zoneManual || zone == defaultZone) {
+    false
+} else {
+    name.isBlank() && barcode == null
 }

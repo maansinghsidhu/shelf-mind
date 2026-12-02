@@ -1,0 +1,30 @@
+appId: io.appfactory.shelfmind
+---
+- launchApp:
+    clearState: true
+- runFlow:
+    when:
+      visible: "System UI isn't responding"
+    commands:
+      - tapOn: "Wait"
+- extendedWaitUntil:
+    visible: "Settings"
+    timeout: 15000
+- tapOn: "Settings"
+- scrollUntilVisible:
+    element: "Manage plan & compare features"
+    direction: DOWN
+- tapOn: "Manage plan & compare features"
+- assertVisible: "Plans & ShelfMind Pro"
+- assertVisible: "Free vs. Pro"
+- tapOn: "Back"
+- scrollUntilVisible:
+    element: "Developer & Preview"
+    direction: DOWN
+- tapOn: "Developer & Preview"
+- scrollUntilVisible:
+    element: "Pro Preview"
+    direction: DOWN
+- tapOn: "Pro Preview"
+- tapOn: "Chef"
+- assertVisible: "Compose rescue recipes"

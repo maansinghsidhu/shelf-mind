@@ -100,10 +100,11 @@ fun ScanScreen(
             )
         }
         item { DraftCard(state.draft, state.isSaving, viewModel) }
-        item { SectionTitle("Demo & batch tools") }
-        item { DemoBenchCard(viewModel) }
+        item { SectionTitle("Batch & receipt tools") }
         item { BatchCard(pro, tools, toolState, onUnlockPro) }
         item { ReceiptCard(pro, tools, toolState, onUnlockPro) }
+        item { SectionTitle("Try without a camera") }
+        item { DemoBenchCard(viewModel) }
     }
 }
 

@@ -65,6 +65,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.appfactory.shelfmind.domain.FreshnessCalculator
@@ -283,8 +284,18 @@ private fun StatCard(
         border = border,
     ) {
         Column(Modifier.padding(14.dp)) {
-            Text("$value", style = MaterialTheme.typography.headlineLarge.tabular())
-            Text(label, style = MaterialTheme.typography.labelMedium)
+            Text(
+                text = "$value",
+                style = MaterialTheme.typography.headlineLarge.tabular(),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelMedium,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 }
@@ -374,16 +385,25 @@ private fun ItemCard(
                 label = arcLabel,
             )
             Column(Modifier.weight(1f)) {
-                Text(item.name, style = MaterialTheme.typography.titleMedium)
                 Text(
-                    "${FreshnessCalculator.describe(left)} · ${item.zone.label}$qtySuffix",
-                    style = MaterialTheme.typography.bodySmall.tabular(),
-                    color = freshnessColor(freshness),
+                    text = item.name,
+                    style = MaterialTheme.typography.titleMedium,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    item.category,
+                    text = "${FreshnessCalculator.describe(left)} · ${item.zone.label}$qtySuffix",
+                    style = MaterialTheme.typography.bodySmall.tabular(),
+                    color = freshnessColor(freshness),
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    text = item.category,
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
             IconButton(

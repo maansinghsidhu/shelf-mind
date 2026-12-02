@@ -1,9 +1,9 @@
 package io.appfactory.shelfmind.ui.screens
 
 import android.Manifest
-import android.app.Activity
+import android.content.ActivityNotFoundException
 import android.content.Context
-import android.content.ContextWrapper
+import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -21,26 +21,28 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.CleaningServices
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Remove
+import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.PrivacyTip
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -48,7 +50,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -57,11 +58,12 @@ import io.appfactory.shelfmind.BuildConfig
 import io.appfactory.shelfmind.data.AppSettings
 import io.appfactory.shelfmind.domain.ExportCodec
 import io.appfactory.shelfmind.domain.model.BarcodeMemory
-import io.appfactory.shelfmind.platform.AccountAuthRepository
 import io.appfactory.shelfmind.platform.AccountState
 import io.appfactory.shelfmind.platform.AppTier
+import io.appfactory.shelfmind.platform.AuthCapabilities
+import io.appfactory.shelfmind.platform.AuthProvider
+import io.appfactory.shelfmind.platform.CloudSyncState
 import io.appfactory.shelfmind.platform.DistributionInfo
-import io.appfactory.shelfmind.ui.components.SectionTitle
 import io.appfactory.shelfmind.ui.theme.hintItalic
 import io.appfactory.shelfmind.ui.theme.tabular
 import kotlinx.coroutines.Dispatchers
@@ -72,155 +74,346 @@ import java.io.IOException
 
 private const val MAX_IMPORT_BYTES = 8 * 1024 * 1024
 
-private tailrec fun Context.findActivity(): Activity? = when (this) {
-    is Activity -> this
-    is ContextWrapper -> baseContext.findActivity()
-    else -> null
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
     viewModel: SettingsViewModel,
     tier: AppTier,
-    auth: AccountAuthRepository,
     engineName: String,
+    onOpenAuth: () -> Unit,
+    onOpenReauth: (AuthProvider, String) -> Unit,
+    onOpenSubscription: () -> Unit,
+    onOpenLegalSheet: (SettingsLegalSheet) -> Unit,
     onSnack: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val settings by viewModel.settings.collectAsStateWithLifecycle(AppSettings())
     val learnedCount by viewModel.learnedCount.collectAsStateWithLifecycle(0)
     val learnedList by viewModel.learnedBarcodes.collectAsStateWithLifecycle(emptyList())
-    val account by auth.accountState.collectAsStateWithLifecycle()
-    val message by viewModel.message.collectAsStateWithLifecycle()
+    val account by viewModel.accountState.collectAsStateWithLifecycle()
+    val syncState by viewModel.syncState.collectAsStateWithLifecycle()
+    val isDeleting by viewModel.isDeletingAccount.collectAsStateWithLifecycle()
     var showBarcodes by rememberSaveable { mutableStateOf(false) }
+    var showLogoutDialog by rememberSaveable { mutableStateOf(false) }
+    var deleteStep by rememberSaveable { mutableIntStateOf(0) }
+    var showClearCacheDialog by rememberSaveable { mutableStateOf(false) }
+    val notifPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
 
+    SettingsEffects(viewModel = viewModel, onSnack = onSnack, onOpenReauth = onOpenReauth)
+    SettingsBodyList(
+        modifier = modifier,
+        tier = tier,
+        engineName = engineName,
+        settings = settings,
+        learnedCount = learnedCount,
+        account = account,
+        syncState = syncState,
+        isDeleting = isDeleting,
+        authCapabilities = viewModel.authCapabilities,
+        viewModel = viewModel,
+        onOpenAuth = onOpenAuth,
+        onOpenSubscription = onOpenSubscription,
+        onRequestNotifications = {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                notifPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+            }
+        },
+        onOpenBarcodes = { showBarcodes = true },
+        onAskLogout = { showLogoutDialog = true },
+        onAskDeleteAccount = { deleteStep = 1 },
+        onAskClearCache = { showClearCacheDialog = true },
+        onOpenLegalSheet = onOpenLegalSheet,
+        onSnack = onSnack,
+    )
+    SettingsScreenOverlays(
+        showBarcodes = showBarcodes,
+        learnedList = learnedList,
+        showLogoutDialog = showLogoutDialog,
+        deleteStep = deleteStep,
+        showClearCacheDialog = showClearCacheDialog,
+        onDismissBarcodes = { showBarcodes = false },
+        onForgetBarcode = viewModel::forgetBarcode,
+        onDismissLogout = { showLogoutDialog = false },
+        onConfirmLogout = {
+            showLogoutDialog = false
+            viewModel.performAccountAction(SettingsAccountAction.SIGN_OUT)
+        },
+        onSetDeleteStep = { deleteStep = it },
+        onConfirmDeleteAccount = {
+            deleteStep = 0
+            viewModel.performAccountAction(SettingsAccountAction.DELETE_ACCOUNT)
+        },
+        onDismissClearCache = { showClearCacheDialog = false },
+        onConfirmClearCache = {
+            showClearCacheDialog = false
+            viewModel.performAccountAction(SettingsAccountAction.CLEAR_CACHE)
+        },
+    )
+}
+
+@Composable
+private fun SettingsEffects(
+    viewModel: SettingsViewModel,
+    onSnack: (String) -> Unit,
+    onOpenReauth: (AuthProvider, String) -> Unit,
+) {
+    val message by viewModel.message.collectAsStateWithLifecycle()
+    val reauthRequired by viewModel.reauthRequired.collectAsStateWithLifecycle()
     LaunchedEffect(message) {
         message?.let {
             onSnack(it)
             viewModel.consumeMessage()
         }
     }
+    LaunchedEffect(reauthRequired) {
+        reauthRequired?.let { req ->
+            viewModel.consumeMessage(clearReauth = true)
+            onSnack(req.message)
+            onOpenReauth(req.provider, req.email)
+        }
+    }
+}
 
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun SettingsScreenOverlays(
+    showBarcodes: Boolean,
+    learnedList: List<BarcodeMemory>,
+    showLogoutDialog: Boolean,
+    deleteStep: Int,
+    showClearCacheDialog: Boolean,
+    onDismissBarcodes: () -> Unit,
+    onForgetBarcode: (String) -> Unit,
+    onDismissLogout: () -> Unit,
+    onConfirmLogout: () -> Unit,
+    onSetDeleteStep: (Int) -> Unit,
+    onConfirmDeleteAccount: () -> Unit,
+    onDismissClearCache: () -> Unit,
+    onConfirmClearCache: () -> Unit,
+) {
+    if (showBarcodes) {
+        val barcodesSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+        ModalBottomSheet(onDismissRequest = onDismissBarcodes, sheetState = barcodesSheetState) {
+            LearnedBarcodesSheet(barcodes = learnedList, onForget = onForgetBarcode)
+        }
+    }
+    SettingsDialogs(
+        showLogoutDialog = showLogoutDialog,
+        deleteStep = deleteStep,
+        showClearCacheDialog = showClearCacheDialog,
+        onDismissLogout = onDismissLogout,
+        onConfirmLogout = onConfirmLogout,
+        onSetDeleteStep = onSetDeleteStep,
+        onConfirmDeleteAccount = onConfirmDeleteAccount,
+        onDismissClearCache = onDismissClearCache,
+        onConfirmClearCache = onConfirmClearCache,
+    )
+}
+
+@Composable
+private fun SettingsBodyList(
+    modifier: Modifier,
+    tier: AppTier,
+    engineName: String,
+    settings: AppSettings,
+    learnedCount: Int,
+    account: AccountState,
+    syncState: CloudSyncState,
+    isDeleting: Boolean,
+    authCapabilities: AuthCapabilities,
+    viewModel: SettingsViewModel,
+    onOpenAuth: () -> Unit,
+    onOpenSubscription: () -> Unit,
+    onRequestNotifications: () -> Unit,
+    onOpenBarcodes: () -> Unit,
+    onAskLogout: () -> Unit,
+    onAskDeleteAccount: () -> Unit,
+    onAskClearCache: () -> Unit,
+    onOpenLegalSheet: (SettingsLegalSheet) -> Unit,
+    onSnack: (String) -> Unit,
+) {
+    val context = LocalContext.current
     LazyColumn(
         modifier = modifier.fillMaxSize(),
         contentPadding = PaddingValues(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 88.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         item { Text("Settings", style = MaterialTheme.typography.displaySmall) }
-        item { PlanCard(tier = tier, onToggleTier = viewModel::setTier) }
         item {
-            ExpiryAlertsCard(
+            AccountAndCloudCard(
+                account = account,
+                capabilities = authCapabilities,
+                syncState = syncState,
+                isDeleting = isDeleting,
+                onOpenAuth = onOpenAuth,
+                onSyncNow = { viewModel.performAccountAction(SettingsAccountAction.SYNC_NOW) },
+                onAskLogout = onAskLogout,
+                onAskDeleteAccount = onAskDeleteAccount,
+            )
+        }
+        item { PlanStatusCard(tier = tier, onOpenSubscription = onOpenSubscription) }
+        item {
+            AppPreferencesCard(
                 settings = settings,
                 onPreference = viewModel::onPreference,
+                onRequestNotifications = onRequestNotifications,
                 onTestAlert = viewModel::sendTestAlert,
             )
         }
-        item { AppearanceCard(settings = settings, onPreference = viewModel::onPreference) }
         item {
-            DataOwnershipCard(
+            DataAndPrivacyCard(
                 learnedCount = learnedCount,
                 viewModel = viewModel,
-                onOpenBarcodes = { showBarcodes = true },
+                onOpenBarcodes = onOpenBarcodes,
+                onAskClearCache = onAskClearCache,
+                onOpenPrivacy = { onOpenLegalSheet(SettingsLegalSheet.PRIVACY_POLICY) },
+                onOpenTerms = { onOpenLegalSheet(SettingsLegalSheet.TERMS_OF_SERVICE) },
                 onSnack = onSnack,
             )
         }
-        item { OptionalAccountCard(account = account, auth = auth, viewModel = viewModel) }
-        item { SectionTitle("About") }
         item {
-            Text(
-                "ShelfMind ${BuildConfig.VERSION_NAME} · ${DistributionInfo.CHANNEL}\nVision engine: $engineName",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            AboutAndGrowthCard(
+                engineName = engineName,
+                onRateApp = { openRateShelfMind(context, onSnack) },
+                onShareApp = { shareShelfMind(context, onSnack) },
+                onSendFeedback = { sendShelfMindFeedback(context, onSnack) },
+                onOpenLicenses = { onOpenLegalSheet(SettingsLegalSheet.OPEN_SOURCE_LICENSES) },
             )
         }
-    }
-
-    if (showBarcodes) {
-        ModalBottomSheet(onDismissRequest = { showBarcodes = false }) {
-            LearnedBarcodesSheet(
-                barcodes = learnedList,
-                onForget = viewModel::forgetBarcode,
-            )
-        }
+        item { DeveloperPreviewSection(tier = tier, onToggleTier = viewModel::setTier) }
     }
 }
 
 @Composable
-private fun PlanCard(tier: AppTier, onToggleTier: (Boolean) -> Unit) {
-    SettingsCard("Plan") {
-        ToggleRow(
-            title = "Pro Preview",
-            subtitle = "Unlock Dual-Target Vision HUD, Batch Scanner, Rescue Chef & Receipt Import",
-            checked = tier == AppTier.PRO,
-            onChange = onToggleTier,
+private fun SettingsDialogs(
+    showLogoutDialog: Boolean,
+    deleteStep: Int,
+    showClearCacheDialog: Boolean,
+    onDismissLogout: () -> Unit,
+    onConfirmLogout: () -> Unit,
+    onSetDeleteStep: (Int) -> Unit,
+    onConfirmDeleteAccount: () -> Unit,
+    onDismissClearCache: () -> Unit,
+    onConfirmClearCache: () -> Unit,
+) {
+    if (showLogoutDialog) {
+        AlertDialog(
+            onDismissRequest = onDismissLogout,
+            title = { Text("Log out of ShelfMind?") },
+            text = {
+                Text(
+                    "Cloud sync will pause until you sign back in. All pantry items, restock entries, and " +
+                        "learned barcodes saved on this device stay safe.",
+                )
+            },
+            confirmButton = { Button(onClick = onConfirmLogout) { Text("Log out") } },
+            dismissButton = { TextButton(onClick = onDismissLogout) { Text("Stay signed in") } },
         )
+    }
+    DeleteAccountConfirmDialogs(deleteStep, onSetDeleteStep, onConfirmDeleteAccount)
+    if (showClearCacheDialog) {
+        AlertDialog(
+            onDismissRequest = onDismissClearCache,
+            title = { Text("Clear temporary cache?") },
+            text = {
+                Text("Clears temporary files without touching your saved pantry items, grocery list, or barcodes.")
+            },
+            confirmButton = { Button(onClick = onConfirmClearCache) { Text("Clear cache") } },
+            dismissButton = { TextButton(onClick = onDismissClearCache) { Text("Cancel") } },
+        )
+    }
+}
+
+@Composable
+private fun DeleteAccountConfirmDialogs(
+    deleteStep: Int,
+    onSetDeleteStep: (Int) -> Unit,
+    onConfirmDeleteAccount: () -> Unit,
+) {
+    if (deleteStep == 1) {
+        AlertDialog(
+            onDismissRequest = { onSetDeleteStep(0) },
+            title = { Text("Delete cloud account?") },
+            text = {
+                Text(
+                    "Deleting your account permanently erases your ShelfMind login and synced cloud backups. " +
+                        "Your local on-device pantry stays available offline.",
+                )
+            },
+            confirmButton = {
+                Button(
+                    onClick = { onSetDeleteStep(2) },
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.tertiary),
+                ) { Text("Continue") }
+            },
+            dismissButton = { TextButton(onClick = { onSetDeleteStep(0) }) { Text("Keep account") } },
+        )
+    }
+    if (deleteStep == 2) {
+        AlertDialog(
+            onDismissRequest = { onSetDeleteStep(0) },
+            title = { Text("Confirm permanent deletion") },
+            text = {
+                Text(
+                    "This action cannot be undone. All cloud backup snapshots and preferences tied to your " +
+                        "account will be permanently deleted.",
+                )
+            },
+            confirmButton = {
+                Button(
+                    onClick = onConfirmDeleteAccount,
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.tertiary),
+                ) { Text("Permanently delete") }
+            },
+            dismissButton = { TextButton(onClick = { onSetDeleteStep(0) }) { Text("Cancel") } },
+        )
+    }
+}
+
+@Composable
+private fun DataAndPrivacyCard(
+    learnedCount: Int,
+    viewModel: SettingsViewModel,
+    onOpenBarcodes: () -> Unit,
+    onAskClearCache: () -> Unit,
+    onOpenPrivacy: () -> Unit,
+    onOpenTerms: () -> Unit,
+    onSnack: (String) -> Unit,
+) {
+    SettingsCard("Data & Privacy") {
         Text(
-            "Billing live: ${BuildConfig.BILLING_ENABLED} · preview tier is free to test.",
+            "Everything stays on this device. Export and import freely.",
             style = MaterialTheme.typography.hintItalic,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-    }
-}
-
-@Composable
-private fun ExpiryAlertsCard(
-    settings: AppSettings,
-    onPreference: (PreferenceChange) -> Unit,
-    onTestAlert: () -> Unit,
-) {
-    val notifPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
-    SettingsCard("Expiry alerts") {
-        ToggleRow(
-            title = "Daily alerts",
-            subtitle = "Actions: Mark Consumed, Move to Freezer +30d, Re-add to Grocery List",
-            checked = settings.alertsEnabled,
-            onChange = { enabled ->
-                onPreference(PreferenceChange.Alerts(enabled))
-                if (enabled && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                    notifPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
-                }
-            },
+        DataBackupButtonsRow(
+            learnedCount = learnedCount,
+            viewModel = viewModel,
+            onOpenBarcodes = onOpenBarcodes,
+            onSnack = onSnack,
         )
-        Stepper(
-            title = "Alert hour",
-            value = "${settings.alertHour}:00",
-            onMinus = { onPreference(PreferenceChange.AlertHour((settings.alertHour + 23) % 24)) },
-            onPlus = { onPreference(PreferenceChange.AlertHour((settings.alertHour + 1) % 24)) },
+        HorizontalDivider(Modifier.padding(vertical = 4.dp))
+        ActionListRow(
+            icon = Icons.Filled.CleaningServices,
+            title = "Clear temporary cache",
+            subtitle = "Frees cached files; keeps your pantry safe",
+            onClick = onAskClearCache,
         )
-        Stepper(
-            title = "Warn ahead",
-            value = "${settings.leadDays} days",
-            onMinus = { onPreference(PreferenceChange.LeadDays(settings.leadDays - 1)) },
-            onPlus = { onPreference(PreferenceChange.LeadDays(settings.leadDays + 1)) },
+        ActionListRow(
+            icon = Icons.Filled.PrivacyTip,
+            title = "Privacy Policy",
+            onClick = onOpenPrivacy,
         )
-        OutlinedButton(onClick = onTestAlert, Modifier.heightIn(min = 48.dp)) {
-            Text("Send preview notification")
-        }
-    }
-}
-
-@Composable
-private fun AppearanceCard(settings: AppSettings, onPreference: (PreferenceChange) -> Unit) {
-    SettingsCard("Appearance & feel") {
-        ToggleRow(
-            title = "Dynamic color",
-            subtitle = "Use your wallpaper palette instead of Organic Calm",
-            checked = settings.dynamicColor,
-            onChange = { onPreference(PreferenceChange.DynamicColor(it)) },
-        )
-        ToggleRow(
-            title = "Haptics",
-            subtitle = "Spring swipe ticks and scanner lock confirmations",
-            checked = settings.haptics,
-            onChange = { onPreference(PreferenceChange.Haptics(it)) },
+        ActionListRow(
+            icon = Icons.Filled.Description,
+            title = "Terms of Service",
+            onClick = onOpenTerms,
         )
     }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun DataOwnershipCard(
+private fun DataBackupButtonsRow(
     learnedCount: Int,
     viewModel: SettingsViewModel,
     onOpenBarcodes: () -> Unit,
@@ -262,56 +455,23 @@ private fun DataOwnershipCard(
                 }
             }
         }
-
-    SettingsCard("Your data") {
-        Text(
-            "Everything stays on this device. Export and import freely.",
-            style = MaterialTheme.typography.hintItalic,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            OutlinedButton(
-                onClick = { exportJson.launch("shelfmind-backup.json") },
-                modifier = Modifier.heightIn(min = 48.dp),
-            ) { Text("Export JSON") }
-            OutlinedButton(
-                onClick = { exportCsv.launch("shelfmind-items.csv") },
-                modifier = Modifier.heightIn(min = 48.dp),
-            ) { Text("Export CSV") }
-            Button(
-                onClick = {
-                    val mimeTypes =
-                        arrayOf("application/json", "text/csv", "text/comma-separated-values", "text/plain")
-                    importDoc.launch(mimeTypes)
-                },
-                modifier = Modifier.heightIn(min = 48.dp),
-            ) { Text("Import JSON / CSV") }
-            OutlinedButton(onClick = onOpenBarcodes, Modifier.heightIn(min = 48.dp)) {
-                Text("$learnedCount barcodes")
-            }
-        }
-    }
-}
-
-@Composable
-private fun OptionalAccountCard(account: AccountState, auth: AccountAuthRepository, viewModel: SettingsViewModel) {
-    val context = LocalContext.current
-    SettingsCard("Account (optional)") {
-        when (account) {
-            AccountState.SignedOut -> {
-                Text(auth.accountDescription, style = MaterialTheme.typography.bodySmall)
-                Button(
-                    onClick = { viewModel.signIn(context.findActivity()) },
-                    modifier = Modifier.heightIn(min = 48.dp),
-                ) { Text(auth.accountActionLabel) }
-            }
-            is AccountState.SignedIn -> {
-                Text("${account.displayName} · ${account.provider}", style = MaterialTheme.typography.bodyMedium)
-                OutlinedButton(onClick = viewModel::signOut, Modifier.heightIn(min = 48.dp)) { Text("Sign out") }
-            }
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedButton(
+            onClick = { exportJson.launch("shelfmind-backup.json") },
+            modifier = Modifier.heightIn(min = 48.dp),
+        ) { Text("Export JSON") }
+        OutlinedButton(
+            onClick = { exportCsv.launch("shelfmind-items.csv") },
+            modifier = Modifier.heightIn(min = 48.dp),
+        ) { Text("Export CSV") }
+        Button(
+            onClick = {
+                importDoc.launch(arrayOf("application/json", "text/csv", "text/comma-separated-values", "text/plain"))
+            },
+            modifier = Modifier.heightIn(min = 48.dp),
+        ) { Text("Import JSON / CSV") }
+        OutlinedButton(onClick = onOpenBarcodes, Modifier.heightIn(min = 48.dp)) {
+            Text("$learnedCount barcodes")
         }
     }
 }
@@ -386,54 +546,45 @@ private suspend fun readTextOnIo(context: Context, uri: Uri): Result<String> = w
     }
 }
 
-@Composable
-private fun SettingsCard(title: String, content: @Composable () -> Unit) {
-    Card(
-        Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(28.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-    ) {
-        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(title, style = MaterialTheme.typography.titleLarge)
-            content()
+private fun openRateShelfMind(context: Context, onSnack: (String) -> Unit) {
+    val storeUrl =
+        if (DistributionInfo.IS_FOSS) {
+            "https://f-droid.org/packages/${BuildConfig.APPLICATION_ID}/"
+        } else {
+            "https://play.google.com/store/apps/details?id=${BuildConfig.APPLICATION_ID}"
         }
+    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(storeUrl)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    try {
+        context.startActivity(intent)
+    } catch (_: ActivityNotFoundException) {
+        onSnack("No browser or store app available on this device")
     }
 }
 
-@Composable
-private fun ToggleRow(title: String, subtitle: String, checked: Boolean, onChange: (Boolean) -> Unit) {
-    Row(
-        modifier =
-        Modifier
-            .fillMaxWidth()
-            .toggleable(value = checked, role = Role.Switch, onValueChange = onChange)
-            .heightIn(min = 48.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.titleSmall)
-            Text(
-                subtitle,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+private fun shareShelfMind(context: Context, onSnack: (String) -> Unit) {
+    val send =
+        Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(
+                Intent.EXTRA_TEXT,
+                "Track groceries, scan expiry dates offline, and waste less food with ShelfMind: " +
+                    "https://github.com/maansinghsidhu/shelf-mind",
             )
         }
-        Switch(checked = checked, onCheckedChange = null)
+    try {
+        context.startActivity(Intent.createChooser(send, "Share ShelfMind").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    } catch (_: ActivityNotFoundException) {
+        onSnack("No app available to share ShelfMind")
     }
 }
 
-@Composable
-private fun Stepper(title: String, value: String, onMinus: () -> Unit, onPlus: () -> Unit) {
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
-        IconButton(
-            onClick = onMinus,
-            modifier = Modifier.size(48.dp).semantics { contentDescription = "Decrease $title" },
-        ) { Icon(Icons.Filled.Remove, contentDescription = null) }
-        Text(value, style = MaterialTheme.typography.bodyLarge.tabular())
-        IconButton(
-            onClick = onPlus,
-            modifier = Modifier.size(48.dp).semantics { contentDescription = "Increase $title" },
-        ) { Icon(Icons.Filled.Add, contentDescription = null) }
+private fun sendShelfMindFeedback(context: Context, onSnack: (String) -> Unit) {
+    val subject = Uri.encode("ShelfMind Feedback (v${BuildConfig.VERSION_NAME})")
+    val uri = Uri.parse("mailto:maanindersinghsidhu@gmail.com?subject=$subject")
+    val intent = Intent(Intent.ACTION_SENDTO, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    try {
+        context.startActivity(intent)
+    } catch (_: ActivityNotFoundException) {
+        onSnack("No email app found — reach us via github.com/maansinghsidhu/shelf-mind")
     }
 }

@@ -1,4 +1,6 @@
 import com.diffplug.spotless.LineEnding
+import org.gradle.api.tasks.testing.logging.TestExceptionFormat
+import java.time.Duration
 import java.util.Properties
 
 plugins {
@@ -24,12 +26,6 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("boolean", "BILLING_ENABLED", "false")
-        val webClientId = (project.findProperty("GOOGLE_WEB_CLIENT_ID") as String?) ?: ""
-        buildConfigField(
-            "String",
-            "GOOGLE_WEB_CLIENT_ID",
-            "\"$webClientId\"",
-        )
     }
 
     // Reproducible F-Droid builds: omit encrypted Google dependency block
@@ -49,10 +45,16 @@ android {
         }
         create("play") {
             dimension = "distribution"
+            val googleWebClientId = (project.findProperty("GOOGLE_WEB_CLIENT_ID") as String?) ?: ""
+            buildConfigField(
+                "String",
+                "GOOGLE_WEB_CLIENT_ID",
+                "\"$googleWebClientId\"",
+            )
             buildConfigField(
                 "String",
                 "FIREBASE_TENANT_ID",
-                "\"${project.findProperty("FIREBASE_TENANT_ID") ?: ""}\"",
+                "\"${project.findProperty("FIREBASE_TENANT_ID") ?: "shelf-mind-vovp2"}\"",
             )
             buildConfigField(
                 "String",
@@ -109,6 +111,23 @@ android {
         unitTests {
             isIncludeAndroidResources = true
             isReturnDefaultValues = true
+            all { testTask ->
+                val testTmpDir =
+                    layout.buildDirectory
+                        .dir("tmp/test-tmp")
+                        .get()
+                        .asFile
+                testTask.doFirst { testTmpDir.mkdirs() }
+                testTask.systemProperty("java.io.tmpdir", testTmpDir.absolutePath)
+                testTask.timeout.set(Duration.ofMinutes(5))
+                testTask.testLogging {
+                    events("started", "passed", "failed", "skipped")
+                    exceptionFormat = TestExceptionFormat.FULL
+                    showExceptions = true
+                    showCauses = true
+                    showStackTraces = true
+                }
+            }
         }
     }
 
@@ -181,12 +200,13 @@ dependencies {
     "playImplementation"(libs.mlkit.barcode.scanning)
     "playImplementation"(libs.guava.android)
 
-    // Strictly Play-flavor Google OAuth (Credential Manager) + Firebase Auth
+    // Strictly Play-flavor Google OAuth (Credential Manager) + Firebase Auth & Named Firestore
     "playImplementation"(libs.androidx.credentials)
     "playImplementation"(libs.androidx.credentials.play.services.auth)
     "playImplementation"(libs.google.identity.googleid)
     "playImplementation"(platform(libs.firebase.bom))
     "playImplementation"(libs.firebase.auth)
+    "playImplementation"(libs.firebase.firestore)
     "playImplementation"(libs.kotlinx.coroutines.play.services)
 
     debugImplementation(libs.androidx.compose.ui.tooling)
@@ -201,10 +221,19 @@ dependencies {
     testImplementation(libs.androidx.compose.ui.test.junit4)
 }
 
-val hasPlayTask =
-    gradle.startParameter.taskNames.isEmpty() ||
-        gradle.startParameter.taskNames.any { it.contains("Play", ignoreCase = true) }
-if (hasPlayTask && file("src/play/google-services.json").exists()) {
+val requestedTasks = gradle.startParameter.taskNames
+val wantsPlayPlugins =
+    requestedTasks.isEmpty() ||
+        requestedTasks.any {
+            it.contains("Play", ignoreCase = true) ||
+                it.equals("check", ignoreCase = true) ||
+                it.endsWith(":check", ignoreCase = true) ||
+                it.equals("assemble", ignoreCase = true) ||
+                it.endsWith(":assemble", ignoreCase = true) ||
+                it.equals("lint", ignoreCase = true) ||
+                it.endsWith(":lint", ignoreCase = true)
+        }
+if (wantsPlayPlugins && file("src/play/google-services.json").exists()) {
     apply(plugin = "com.google.gms.google-services")
     tasks.configureEach {
         if (name.contains("Foss", ignoreCase = true) && name.contains("GoogleServices", ignoreCase = true)) {
