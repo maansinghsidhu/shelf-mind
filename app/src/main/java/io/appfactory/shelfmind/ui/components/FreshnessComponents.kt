@@ -8,10 +8,12 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
@@ -36,10 +38,15 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import io.appfactory.shelfmind.R
 import io.appfactory.shelfmind.domain.model.Freshness
 import io.appfactory.shelfmind.ui.theme.freshnessColor
 import io.appfactory.shelfmind.ui.theme.tabular
@@ -57,8 +64,11 @@ fun FreshnessArc(fraction: Float, freshness: Freshness, label: String, modifier:
     val urgent = freshness == Freshness.URGENT || freshness == Freshness.EXPIRED
     val color = freshnessColor(freshness)
     val track = MaterialTheme.colorScheme.outlineVariant
-    val displayLabel = remember(label) { formatArcLabel(label) }
-    val semanticsLabel = remember(displayLabel, freshness) { arcSemantics(displayLabel, freshness) }
+    val context = LocalContext.current
+    val displayLabel = remember(label, context) { formatArcLabel(context, label) }
+    val semanticsLabel = remember(displayLabel, freshness, context) {
+        arcSemantics(context, displayLabel, freshness)
+    }
     Box(
         modifier = modifier.size(62.dp).semantics(mergeDescendants = true) { contentDescription = semanticsLabel },
         contentAlignment = Alignment.Center,
@@ -84,20 +94,20 @@ fun FreshnessArc(fraction: Float, freshness: Freshness, label: String, modifier:
     }
 }
 
-private fun formatArcLabel(raw: String): String {
+private fun formatArcLabel(context: android.content.Context, raw: String): String {
     val days = raw.removeSuffix("d").toLongOrNull()
     return when {
         days == null -> raw
         days < 0L -> "!"
-        days > MAX_ARC_DAYS -> "99+d"
-        else -> "${days}d"
+        days > MAX_ARC_DAYS -> context.getString(R.string.freshness_arc_days_max)
+        else -> context.getString(R.string.freshness_arc_days_format, days)
     }
 }
 
-private fun arcSemantics(displayLabel: String, freshness: Freshness): String = when {
-    displayLabel == "!" || freshness == Freshness.EXPIRED -> "Expired"
-    displayLabel.endsWith("d") -> "Freshness: $displayLabel remaining"
-    else -> "Freshness: $displayLabel"
+private fun arcSemantics(context: android.content.Context, displayLabel: String, freshness: Freshness): String = when {
+    displayLabel == "!" || freshness == Freshness.EXPIRED -> context.getString(R.string.freshness_arc_cd_expired)
+    displayLabel.endsWith("d") -> context.getString(R.string.freshness_arc_cd_remaining_format, displayLabel)
+    else -> context.getString(R.string.freshness_arc_cd_format, displayLabel)
 }
 
 private const val START_ANGLE = 135f
@@ -106,12 +116,14 @@ private const val MIN_VISIBLE = 0.04f
 private const val COMMIT_FRACTION = 0.35f
 private const val MAX_ARC_DAYS = 99L
 
-/** Drag right to consume; rubber-bands with a spring, ticks at the commit threshold, thuds on release. */
+/** Drag toward end to consume; rubber-bands with a spring, ticks at the commit threshold, thuds on release. */
 @Composable
 fun SwipeToConsume(onConsume: () -> Unit, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     val offset = remember { Animatable(0f) }
     val scope = rememberCoroutineScope()
     val haptics = rememberHaptics()
+    val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val dragSign = if (isRtl) -1f else 1f
     var widthPx by remember { mutableFloatStateOf(1f) }
     var armed by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(24.dp)
@@ -130,8 +142,12 @@ fun SwipeToConsume(onConsume: () -> Unit, modifier: Modifier = Modifier, content
                 .padding(start = 20.dp)
         Row(trackModifier, verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Filled.Check, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+            Spacer(Modifier.width(8.dp))
             Text(
-                text = if (armed) "  Release to consume" else "  Swipe to consume",
+                text =
+                stringResource(
+                    if (armed) R.string.swipe_release_to_consume else R.string.swipe_to_consume,
+                ),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.primary,
             )
@@ -139,7 +155,7 @@ fun SwipeToConsume(onConsume: () -> Unit, modifier: Modifier = Modifier, content
         Box(
             Modifier
                 .offset { IntOffset(offset.value.roundToInt(), 0) }
-                .pointerInput(Unit) {
+                .pointerInput(dragSign) {
                     detectHorizontalDragGestures(
                         onDragEnd = {
                             scope.launch {
@@ -159,7 +175,8 @@ fun SwipeToConsume(onConsume: () -> Unit, modifier: Modifier = Modifier, content
                     ) { change, dragAmount ->
                         change.consume()
                         scope.launch {
-                            offset.snapTo((offset.value + dragAmount * RUBBER).coerceIn(0f, widthPx * MAX_PULL))
+                            val next = (offset.value + dragAmount * dragSign * RUBBER).coerceIn(0f, widthPx * MAX_PULL)
+                            offset.snapTo(next)
                             val past = offset.value > widthPx * COMMIT_FRACTION
                             if (past && !armed) haptics.tick()
                             armed = past

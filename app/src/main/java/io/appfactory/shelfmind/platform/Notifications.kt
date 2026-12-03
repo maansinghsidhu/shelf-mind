@@ -42,9 +42,14 @@ object NotificationHelper {
     fun ensureChannel(context: Context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val manager = context.getSystemService(NotificationManager::class.java) ?: return
+        val localized = LocalizedStrings.localizedContext(context)
         val channel =
-            NotificationChannel(CHANNEL_ID, "Expiry alerts", NotificationManager.IMPORTANCE_DEFAULT).apply {
-                description = "Daily nudges for food that needs to be used soon"
+            NotificationChannel(
+                CHANNEL_ID,
+                localized.getString(R.string.notif_channel_name),
+                NotificationManager.IMPORTANCE_DEFAULT,
+            ).apply {
+                description = localized.getString(R.string.notif_channel_desc)
             }
         manager.createNotificationChannel(channel)
     }
@@ -77,18 +82,33 @@ object NotificationHelper {
                 Intent(context, MainActivity::class.java),
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
             )
+        val localized = LocalizedStrings.localizedContext(context)
         val left = FreshnessCalculator.daysLeft(item, today)
+        val freshnessText = LocalizedStrings.describeFreshness(localized, left)
+        val zoneLabel = localized.getString(item.zone.labelRes)
         val notification =
             NotificationCompat
                 .Builder(context, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_stat_leaf)
                 .setContentTitle(item.name)
-                .setContentText("${FreshnessCalculator.describe(left)} · ${item.zone.label}")
+                .setContentText(localized.getString(R.string.notif_content_format, freshnessText, zoneLabel))
                 .setContentIntent(open)
                 .setAutoCancel(true)
-                .addAction(0, "Mark Consumed", actionIntent(context, ACTION_CONSUMED, item.id))
-                .addAction(0, "Move to Freezer +30d", actionIntent(context, ACTION_FREEZE, item.id))
-                .addAction(0, "Re-add to Grocery List", actionIntent(context, ACTION_READD, item.id))
+                .addAction(
+                    0,
+                    localized.getString(R.string.notif_action_consumed),
+                    actionIntent(context, ACTION_CONSUMED, item.id),
+                )
+                .addAction(
+                    0,
+                    localized.getString(R.string.notif_action_freeze),
+                    actionIntent(context, ACTION_FREEZE, item.id),
+                )
+                .addAction(
+                    0,
+                    localized.getString(R.string.notif_action_readd),
+                    actionIntent(context, ACTION_READD, item.id),
+                )
                 .build()
         NotificationManagerCompat.from(context).notify(notificationId(item.id), notification)
         return true
@@ -99,11 +119,12 @@ object NotificationHelper {
         activeItems: List<PantryItem>,
         today: Long = FreshnessCalculator.today(),
     ): Boolean {
+        val localized = LocalizedStrings.localizedContext(context)
         val target =
             FreshnessCalculator.fifo(activeItems).firstOrNull()
                 ?: PantryItem(
                     id = 99_999L,
-                    name = "Baby Spinach (Preview)",
+                    name = localized.getString(R.string.notif_preview_item_name),
                     zone = StorageZone.FRIDGE,
                     addedDay = today - 4,
                     expiresDay = today + 1,

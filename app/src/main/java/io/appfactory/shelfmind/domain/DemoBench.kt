@@ -1,11 +1,33 @@
 package io.appfactory.shelfmind.domain
 
+import android.content.Context
+import androidx.annotation.StringRes
+import io.appfactory.shelfmind.R
 import io.appfactory.shelfmind.domain.model.PantryItem
 import io.appfactory.shelfmind.domain.model.StorageZone
 
 /** Demo Barcode/Expiry Bench fixtures and sample kitchen items so every flow works without a camera. */
 object DemoBench {
-    data class DemoBarcode(val code: String, val name: String)
+    data class DemoBarcode(val code: String, val name: String) {
+        @get:StringRes
+        val nameRes: Int
+            get() = when (code) {
+                "0041220576463" -> R.string.demo_barcode_whole_milk
+                "0070470003764" -> R.string.demo_barcode_greek_yogurt
+                "0021130126026" -> R.string.demo_barcode_large_eggs
+                "0073731001394" -> R.string.demo_barcode_sourdough_bread
+                "0016000275683" -> R.string.demo_barcode_rolled_oats
+                else -> R.string.demo_barcode_whole_milk
+            }
+    }
+
+    @StringRes
+    fun haulPresetLabelRes(label: String): Int? = when (label) {
+        "Dairy Run" -> R.string.haul_preset_dairy_run
+        "Produce Bag" -> R.string.haul_preset_produce_bag
+        "Freezer Restock" -> R.string.haul_preset_freezer_restock
+        else -> null
+    }
 
     val barcodes =
         listOf(
@@ -100,4 +122,19 @@ object DemoBench {
             category = "Grains",
         ),
     )
+
+    fun sampleKitchen(context: Context, today: Long = FreshnessCalculator.today()): List<PantryItem> {
+        val sampleNameRes =
+            listOf(
+                R.string.sample_item_baby_spinach,
+                R.string.sample_item_whole_milk,
+                R.string.sample_item_large_eggs,
+                R.string.sample_item_sourdough_loaf,
+                R.string.sample_item_frozen_blueberries,
+                R.string.sample_item_rolled_oats,
+            )
+        return sampleKitchen(today).zip(sampleNameRes) { item, resId ->
+            item.copy(name = context.getString(resId))
+        }
+    }
 }

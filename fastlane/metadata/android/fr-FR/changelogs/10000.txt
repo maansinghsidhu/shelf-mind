@@ -1,0 +1,7 @@
+ShelfMind v1.0.0 :
+• Suivi hors ligne illimité : Réfrigérateur, Congélateur et Garde-manger
+• Scan code-barres hors ligne avec mémoire locale et 144 aliments de base
+• Chronologie FIFO, liste de courses, export JSON/CSV et widget Glance
+• Actions de notification (Consommé, Congeler +30j, Ajouter à la liste)
+• HUD double cible, lot/photo, Chef Anti-Gaspi et import ticket (Pro + Aperçu)
+• Sauvegarde cloud optionnelle Google/E-mail et suppression de compte (Play)

@@ -1,0 +1,25 @@
+Berhenti membuang bahan makanan yang terlupakan. ShelfMind adalah pelacak kedaluwarsa kulkas, freezer, dan dapur yang tenang dan offline-first agar Anda memakai apa yang dibeli sebelum basi.
+
+Baik sayur segar di kulkas, stok beku di freezer, maupun bahan pokok di lemari dapur, ShelfMind menyusunnya dalam urutan prioritas FIFO (First-In, First-Out) yang jelas.
+
+GRATIS SELAMANYA — TANPA BATAS ITEM
+• Item & Zona Tanpa Batas: Catat belanjaan di Kulkas, Freezer, dan Dapur tanpa paywall atau batas jumlah.
+• Barcode Offline & Memori Lokal: Pindai barcode EAN/UPC secara instan dengan ingatan produk lokal dan basis data bawaan 144 bahan pokok.
+• Linimasa FIFO & Daftar Belanja: Lihat prioritas Pakai Hari Ini, 48j, dan Minggu Ini, serta isi ulang daftar belanja otomatis saat barang habis.
+• Kepemilikan Data Penuh: Ekspor dan pulihkan seluruh inventaris kapan saja dalam format JSON atau CSV yang portabel.
+
+SHELFMIND PRO (UPGRADE OPSIONAL & PRATINJAU DI APP)
+• HUD Visi Ganda Langsung: Pindai barcode sekaligus tanggal cetak BEST BY, EXP, MHD, atau BB dengan sorotan AR real-time.
+• Pemindai Foto & Tambah Massal: Ekstrak tanggal dari foto kemasan atau catat satu keranjang belanja dalam hitungan detik.
+• Koki Penyelamat Lokal: Ide menu praktis berbahan stok yang akan kedaluwarsa dalam 48 jam, dihitung langsung di ponsel Anda.
+• Pengimpor Struk ke Dapur: Urai struk belanja di perangkat untuk mengisi inventaris dapur tanpa repot.
+
+FITUR ASLI ANDROID
+• Widget Glance Dapat Diubah Ukuran: Cek barang Pakai Hari Ini dan 48j langsung dari layar utama.
+• Aksi Notifikasi Interaktif: Ketuk Tandai Habis, Pindah ke Freezer (+30h), atau Tambah ke Daftar langsung dari notifikasi.
+• Pintasan Aplikasi & Target Berbagi: Tekan lama ikon untuk Pindai makanan atau Koki Penyelamat, atau bagikan foto dan teks ke ShelfMind.
+
+PRIVASI & AKUN OPSIONAL
+• Tanpa Wajib Login: Mulai mencatat dalam hitungan detik tanpa membuat akun.
+• Sinkronisasi Cloud Opsional (Google Play): Masuk dengan Google atau email jika ingin cadangan lintas perangkat, dan hapus akun kapan saja di Pengaturan.
+• Bebas Iklan & Opsi 100% FOSS: Tanpa SDK iklan, tanpa telemetri, dengan build offline khusus untuk F-Droid.

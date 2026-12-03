@@ -1,6 +1,7 @@
 package io.appfactory.shelfmind.data
 
 import android.content.Context
+import androidx.annotation.StringRes
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
@@ -8,6 +9,7 @@ import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import io.appfactory.shelfmind.R
 import io.appfactory.shelfmind.domain.model.StorageZone
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
@@ -22,6 +24,15 @@ enum class AppThemeMode(val label: String) {
     SYSTEM("System"),
     LIGHT("Light"),
     DARK("Dark"),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() = when (this) {
+            SYSTEM -> R.string.theme_system
+            LIGHT -> R.string.theme_light
+            DARK -> R.string.theme_dark
+        }
 }
 
 data class AppSettings(

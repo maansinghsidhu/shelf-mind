@@ -3,10 +3,12 @@ package io.appfactory.shelfmind.ui.screens
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.appfactory.shelfmind.AppContainer
+import io.appfactory.shelfmind.R
 import io.appfactory.shelfmind.platform.AppTier
 import io.appfactory.shelfmind.platform.BillingPlan
 import io.appfactory.shelfmind.platform.DistributionInfo
 import io.appfactory.shelfmind.platform.EntitlementSource
+import io.appfactory.shelfmind.platform.LocalizedStrings
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -53,23 +55,27 @@ class SubscriptionViewModel(private val container: AppContainer) : ViewModel() {
 
     fun requestUpgrade() {
         val state = _uiState.value
+        val localized = LocalizedStrings.localizedContext(container.appContext)
         val msg =
             when {
                 state.tier == AppTier.PRO ->
-                    "ShelfMind Pro is already active on this device."
+                    localized.getString(R.string.sub_msg_already_pro)
                 state.isFoss ->
-                    "FOSS builds include zero Play Billing. " +
-                        "You can try all Pro tools in Settings → Developer & Preview."
+                    localized.getString(R.string.sub_msg_foss_preview)
                 state.isBillingLive ->
-                    "Starting Play Store checkout for ${state.selectedPlan.title}..."
+                    localized.getString(
+                        R.string.sub_msg_checkout_starting_format,
+                        localized.getString(state.selectedPlan.titleRes),
+                    )
                 else ->
-                    "Google Play checkout opens soon. Test every Pro tool anytime in Settings → Developer & Preview."
+                    localized.getString(R.string.sub_msg_checkout_soon)
             }
         _uiState.update { it.copy(statusMessage = msg) }
     }
 
     fun restorePurchases() {
         if (_uiState.value.isProcessing) return
+        val localized = LocalizedStrings.localizedContext(container.appContext)
         viewModelScope.launch {
             _uiState.update { it.copy(isProcessing = true) }
             val result = container.entitlements.restorePurchases()
@@ -77,12 +83,12 @@ class SubscriptionViewModel(private val container: AppContainer) : ViewModel() {
                 result.fold(
                     onSuccess = { restoredTier ->
                         if (restoredTier == AppTier.PRO) {
-                            "ShelfMind Pro access restored."
+                            localized.getString(R.string.sub_msg_restored_pro)
                         } else {
-                            "Checked saved purchases — currently on the Free Plan."
+                            localized.getString(R.string.sub_msg_restored_free)
                         }
                     },
-                    onFailure = { "Unable to verify purchases right now. Please try again." },
+                    onFailure = { localized.getString(R.string.sub_msg_restore_failed) },
                 )
             _uiState.update { it.copy(isProcessing = false, statusMessage = msg) }
         }

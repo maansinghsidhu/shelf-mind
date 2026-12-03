@@ -1,5 +1,7 @@
 package io.appfactory.shelfmind.platform
 
+import androidx.annotation.StringRes
+import io.appfactory.shelfmind.R
 import kotlinx.coroutines.flow.StateFlow
 
 enum class AppTier {
@@ -32,6 +34,39 @@ enum class BillingPlan(val title: String, val priceLabel: String, val badge: Str
         badge = "One-time",
         subtitle = "Pay once, keep ShelfMind Pro forever",
     ),
+    ;
+
+    @get:StringRes
+    val titleRes: Int
+        get() = when (this) {
+            MONTHLY -> R.string.plan_monthly_title
+            YEARLY -> R.string.plan_yearly_title
+            LIFETIME -> R.string.plan_lifetime_title
+        }
+
+    @get:StringRes
+    val priceLabelRes: Int
+        get() = when (this) {
+            MONTHLY -> R.string.plan_monthly_price
+            YEARLY -> R.string.plan_yearly_price
+            LIFETIME -> R.string.plan_lifetime_price
+        }
+
+    @get:StringRes
+    val badgeRes: Int?
+        get() = when (this) {
+            MONTHLY -> null
+            YEARLY -> R.string.plan_yearly_badge
+            LIFETIME -> R.string.plan_lifetime_badge
+        }
+
+    @get:StringRes
+    val subtitleRes: Int
+        get() = when (this) {
+            MONTHLY -> R.string.plan_monthly_subtitle
+            YEARLY -> R.string.plan_yearly_subtitle
+            LIFETIME -> R.string.plan_lifetime_subtitle
+        }
 }
 
 /**

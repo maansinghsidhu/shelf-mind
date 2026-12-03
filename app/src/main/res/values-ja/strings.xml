@@ -1,0 +1,495 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">シェルフマインド</string>
+    <string name="widget_description">今日または48時間以内に使い切る食材</string>
+    <string name="shortcut_scan">食材スキャン</string>
+    <string name="shortcut_chef">レスキューシェフ</string>
+
+    <!-- Navigation Tabs -->
+    <string name="nav_shelf">在庫</string>
+    <string name="nav_add">追加</string>
+    <string name="nav_chef">シェフ</string>
+    <string name="nav_restock">買い物</string>
+    <string name="nav_settings">設定</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="action_back">戻る</string>
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_continue">続ける</string>
+    <string name="action_delete">削除</string>
+    <string name="action_done">完了</string>
+    <string name="action_not_now">今はしない</string>
+    <string name="action_restore">元に戻す</string>
+    <string name="action_undo">取り消す</string>
+    <string name="zone_all">すべて</string>
+
+    <!-- Storage Zones -->
+    <string name="zone_fridge">冷蔵</string>
+    <string name="zone_freezer">冷凍</string>
+    <string name="zone_pantry">常温</string>
+
+    <!-- Freshness Buckets -->
+    <string name="bucket_use_today">今日使う・期限切れ</string>
+    <string name="bucket_next_48h">48時間以内</string>
+    <string name="bucket_this_week">今週中</string>
+    <string name="bucket_fresh">新鮮・余裕あり</string>
+
+    <!-- Freshness Labels & Arc -->
+    <string name="freshness_expired_days_ago_format">%1$d日前に期限切れ</string>
+    <string name="freshness_expired_yesterday">昨日期限切れ</string>
+    <string name="freshness_use_today">今日使う</string>
+    <string name="freshness_tomorrow">明日</string>
+    <string name="freshness_days_left_format">あと%1$d日</string>
+    <string name="freshness_arc_days_format">%1$d日</string>
+    <string name="freshness_arc_days_max">99+日</string>
+    <string name="freshness_arc_cd_expired">期限切れ</string>
+    <string name="freshness_arc_cd_remaining_format">鮮度: 残り%1$s</string>
+    <string name="freshness_arc_cd_format">鮮度: %1$s</string>
+    <string name="swipe_release_to_consume">離して消費済みにする</string>
+    <string name="swipe_to_consume">スワイプして消費</string>
+
+    <!-- Categories -->
+    <string name="category_general">一般</string>
+    <string name="category_produce">青果</string>
+    <string name="category_dairy">乳製品</string>
+    <string name="category_eggs">卵</string>
+    <string name="category_bakery">パン類</string>
+    <string name="category_frozen">冷凍食品</string>
+    <string name="category_grains">穀物</string>
+    <string name="category_meat">肉類</string>
+    <string name="category_seafood">魚介類</string>
+    <string name="category_canned">缶詰</string>
+    <string name="category_condiments">調味料</string>
+    <string name="category_snacks">お菓子</string>
+    <string name="category_spices">スパイス</string>
+    <string name="category_beverages">飲料</string>
+    <string name="category_leftovers">残り物</string>
+
+    <!-- Sample Pantry & Demo Bench Items -->
+    <string name="demo_barcode_whole_milk">牛乳</string>
+    <string name="demo_barcode_greek_yogurt">ギリシャヨーグルト</string>
+    <string name="demo_barcode_large_eggs">Lサイズ卵</string>
+    <string name="demo_barcode_sourdough_bread">サワードウブレッド</string>
+    <string name="demo_barcode_rolled_oats">オートミール</string>
+    <string name="sample_item_baby_spinach">ベビーほうれん草</string>
+    <string name="sample_item_whole_milk">牛乳</string>
+    <string name="sample_item_large_eggs">Lサイズ卵</string>
+    <string name="sample_item_sourdough_loaf">サワードウパン</string>
+    <string name="sample_item_frozen_blueberries">冷凍ブルーベリー</string>
+    <string name="sample_item_rolled_oats">オートミール</string>
+    <string name="haul_preset_dairy_run">乳製品の買い出し</string>
+    <string name="haul_preset_produce_bag">野菜パック</string>
+    <string name="haul_preset_freezer_restock">冷凍庫ストック</string>
+
+    <!-- Chef Filters -->
+    <string name="chef_filter_all">すべて</string>
+    <string name="chef_filter_quick">時短 &lt;=15分</string>
+    <string name="chef_filter_vegetarian">ベジタリアン</string>
+    <string name="chef_filter_one_pan">ワンパン</string>
+
+    <!-- Theme Modes -->
+    <string name="theme_system">システム</string>
+    <string name="theme_light">ライト</string>
+    <string name="theme_dark">ダーク</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">システムのデフォルト</string>
+    <string name="settings_language_title">言語</string>
+    <string name="settings_language_change">変更</string>
+    <string name="settings_language_dialog_title">言語を選択</string>
+
+    <!-- Auth Providers & Cloud Sync Status -->
+    <string name="auth_provider_offline">オフライン</string>
+    <string name="auth_provider_preview">プレビューセッション</string>
+    <string name="auth_provider_google">Google</string>
+    <string name="auth_provider_email">メール</string>
+    <string name="sync_status_ready">準備完了</string>
+    <string name="sync_status_syncing">同期中</string>
+    <string name="sync_status_synced">同期済み</string>
+    <string name="sync_status_error">要確認</string>
+    <string name="sync_status_offline_only">オフライン専用</string>
+
+    <!-- Billing Plans -->
+    <string name="plan_monthly_title">月額プラン</string>
+    <string name="plan_monthly_price">$2.99 / 月</string>
+    <string name="plan_monthly_subtitle">いつでも解約できる月額プラン</string>
+    <string name="plan_yearly_title">年額プラン</string>
+    <string name="plan_yearly_price">$19.99 / 年</string>
+    <string name="plan_yearly_badge" formatted="false">44%お得</string>
+    <string name="plan_yearly_subtitle">年払いで月あたりわずか $1.67</string>
+    <string name="plan_lifetime_title">買い切り</string>
+    <string name="plan_lifetime_price">$39.99 一括</string>
+    <string name="plan_lifetime_badge">一回払い</string>
+    <string name="plan_lifetime_subtitle">一度の購入でShelfMind Proをずっと利用可能</string>
+
+    <!-- AppRoot & Pro Preview Sheet -->
+    <string name="app_engine_free">バーコードのみ（無料）</string>
+    <string name="pro_sheet_title">ShelfMind Pro</string>
+    <string name="pro_sheet_bullet_hud">• デュアルライブHUD：バーコードと賞味期限（BEST BY / EXP / MHD / BB）を同時読み取り</string>
+    <string name="pro_sheet_bullet_batch">• 買い物袋＆写真一括スキャナー（保管場所ごとの目安期限付き）</string>
+    <string name="pro_sheet_bullet_chef">• 端末内レスキューシェフ：48時間以内の優先レシピ＆代用案を提案</string>
+    <string name="pro_sheet_bullet_receipt">• レシート写真＆テキストからの一括在庫インポート</string>
+    <string name="pro_sheet_free_note">無料プランはずっと無制限：登録数の上限なし。</string>
+    <string name="pro_sheet_btn_enable">Proプレビューに切り替え</string>
+    <string name="pro_sheet_btn_compare">プランと料金を比較</string>
+    <string name="pro_locked_btn_preview">Proをプレビュー</string>
+
+    <!-- Shelf Screen -->
+    <string name="shelf_title">あなたの棚</string>
+    <string name="shelf_subtitle_format">%1$d件管理中 · 無制限 · 先入れ先出し順</string>
+    <string name="shelf_search_placeholder">食材名やカテゴリを検索</string>
+    <string name="shelf_stat_use_today">今日使う</string>
+    <string name="shelf_stat_within_48h">48時間以内</string>
+    <string name="shelf_stat_this_week">今週</string>
+    <string name="shelf_bucket_header_format">%1$s (%2$d)</string>
+    <string name="shelf_empty_first_title">すっきり空の棚です</string>
+    <string name="shelf_empty_filtered_title">条件に合う食材がありません</string>
+    <string name="shelf_empty_first_body">バーコード、写真、または手入力で最初の食材を追加しましょう。アカウント登録も上限も不要です。</string>
+    <string name="shelf_empty_filtered_body">検索をクリアするか保管場所を切り替えてみてください。</string>
+    <string name="shelf_btn_add_food">食材を追加</string>
+    <string name="shelf_btn_load_sample">サンプル在庫を読み込む</string>
+    <string name="shelf_btn_clear_filters">フィルターを解除</string>
+    <string name="shelf_item_meta_format">%1$s · %2$s</string>
+    <string name="shelf_item_meta_qty_format">%1$s · %2$s · x%3$d</string>
+    <string name="shelf_cd_consume_format">%1$sを消費済みにする</string>
+    <string name="shelf_cd_more_format">%1$sのメニュー</string>
+    <string name="shelf_menu_edit">詳細を編集</string>
+    <string name="shelf_menu_freeze">冷凍庫へ移動 +30日</string>
+    <string name="shelf_menu_readd">買い物リストに追加</string>
+    <string name="shelf_recently_finished">最近使い切ったもの</string>
+    <string name="shelf_edit_title">食材を編集</string>
+    <string name="shelf_field_name">名前</string>
+    <string name="shelf_field_name_error">食材名を入力してください</string>
+    <string name="shelf_btn_save_changes">変更を保存</string>
+    <string name="shelf_btn_freezer_30d">冷凍 +30日</string>
+    <string name="shelf_btn_consume">消費済み</string>
+    <string name="shelf_btn_delete_item">食材を削除</string>
+    <string name="shelf_expires_format">期限 %1$s</string>
+    <string name="shelf_delta_minus_1d">-1日</string>
+    <string name="shelf_delta_plus_days_format">+%1$d日</string>
+    <string name="shelf_quantity_format">数量 %1$d</string>
+    <string name="shelf_cd_decrease_qty">数量を減らす</string>
+    <string name="shelf_cd_increase_qty">数量を増やす</string>
+
+    <!-- Shelf ViewModel Messages -->
+    <string name="shelf_snack_consumed_format">%1$sを消費済みにし、買い物リストに追加しました</string>
+    <string name="shelf_snack_restored_format">%1$sを%2$sに戻しました</string>
+    <string name="shelf_snack_frozen_format">%1$sを冷凍庫へ移動しました（+30日）</string>
+    <string name="shelf_snack_updated_format">%1$sを更新しました</string>
+    <string name="shelf_snack_readded">買い物リストに追加しました</string>
+    <string name="shelf_snack_loaded_samples_format">%1$d件のサンプル食材を読み込みました</string>
+
+    <!-- Scan / Add Screen & Scanner Components -->
+    <string name="scan_title">食材を追加</string>
+    <string name="scan_section_batch_receipt">一括スキャン＆レシート</string>
+    <string name="scan_section_demo_bench">カメラなしで試す</string>
+    <string name="scan_hud_title_pro">デュアルターゲット Vision HUD</string>
+    <string name="scan_hud_title_free">バーコードスキャナー</string>
+    <string name="scan_hud_subtitle_pro">商品バーコードと印字された BEST BY / EXP / MHD / BB の日付を同時に読み取ります。</string>
+    <string name="scan_hud_subtitle_free" formatted="false">バーコードを映すかラベル写真を選択してください。100%オフラインで動作します。</string>
+    <string name="scan_camera_unavailable">カメラを使用できません — ギャラリー写真または下のデモベンチをお使いください。</string>
+    <string name="scan_btn_close_camera">カメラを閉じる</string>
+    <string name="scan_btn_live_camera">ライブカメラ</string>
+    <string name="scan_btn_photo">写真</string>
+    <string name="scan_engine_footer_format">エンジン: %1$s · %2$dフレーム</string>
+    <string name="scan_engine_footer_locked_format">エンジン: %1$s · %2$dフレーム · デュアルロック!</string>
+    <string name="scan_chip_barcode_label">バーコード</string>
+    <string name="scan_chip_barcode_scanning">読取中…</string>
+    <string name="scan_chip_date_label">日付</string>
+    <string name="scan_chip_date_hunting">探索中…</string>
+    <string name="scan_chip_format">%1$s: %2$s</string>
+    <string name="scan_cd_resume_camera">カメラを再開</string>
+    <string name="scan_cd_pause_camera">カメラを一時停止</string>
+    <string name="scan_cd_torch">ライト</string>
+    <string name="scan_demo_title">デモ用バーコード・期限ベンチ</string>
+    <string name="scan_demo_subtitle">カメラなしでバーコードと印字日付の認識を試せます。</string>
+    <string name="scan_demo_barcode_chip_format">%1$s %2$s</string>
+    <string name="scan_field_barcode_number">バーコード番号</string>
+    <string name="scan_btn_lookup">検索</string>
+    <string name="scan_draft_title">新しい食材</string>
+    <string name="scan_draft_staple_chip_format">%1$s · %2$s</string>
+    <string name="scan_cd_decrease_expiry">期限を1日減らす</string>
+    <string name="scan_cd_increase_expiry">期限を1日増やす</string>
+    <string name="scan_btn_save_shelf">棚に保存</string>
+    <string name="scan_batch_title">買い物袋＆棚の一括スキャナー</string>
+    <string name="scan_batch_locked_body">買い出しの写真やリストを入力すると、保管場所に応じた目安期限を自動で設定します。</string>
+    <string name="scan_batch_field_items">食材（カンマまたは改行区切り）</string>
+    <string name="scan_batch_chip_format">%1$s · %2$d日</string>
+    <string name="scan_btn_scan_photo">写真をスキャン</string>
+    <string name="scan_btn_add_items_format">%1$d件を追加</string>
+    <string name="scan_receipt_locked_title">レシート取り込み</string>
+    <string name="scan_receipt_locked_body">レシートの写真やテキストを解析して、買い物全体をワンタップで登録します。</string>
+    <string name="scan_receipt_title">レシートから在庫登録</string>
+    <string name="scan_receipt_field_text">レシートのテキスト</string>
+    <string name="scan_btn_demo_receipt">デモレシート</string>
+    <string name="scan_btn_import_items_format">%1$d件を取り込む</string>
+    <string name="scan_receipt_line_format">%1$s (%2$d日)</string>
+    <string name="scan_cd_remove_item_format">%1$sを削除</string>
+
+    <!-- Scan & ProTools ViewModel Messages -->
+    <string name="scan_note_personal_memory">登録済みバーコードメモリから認識しました</string>
+    <string name="scan_note_staples_dict">内蔵の定番食材データベースから認識しました</string>
+    <string name="scan_note_unknown_barcode">新しいバーコード — 一度名前を付けると次回から自動認識します</string>
+    <string name="scan_note_parsed_date_format">ラベルから「%1$s」%2$s を読み取りました</string>
+    <string name="scan_note_parsed_date_default_keyword">日付</string>
+    <string name="scan_msg_open_image_failed">画像を開けませんでした</string>
+    <string name="scan_msg_no_barcode_or_date">写真からバーコードや日付が検出されませんでした</string>
+    <string name="scan_msg_name_required">先に名前を入力してください</string>
+    <string name="scan_msg_saved_format">%1$sを%2$sに保存しました</string>
+    <string name="pro_msg_open_photo_failed">写真を開けませんでした</string>
+    <string name="pro_msg_batch_added_format">%1$d件の食材を棚に追加しました</string>
+    <string name="pro_msg_receipt_imported_format">レシートから%1$d件を取り込みました</string>
+    <string name="pro_msg_chef_empty">先に食材を追加するとシェフがレシピを提案します</string>
+    <string name="pro_msg_chef_rescued_format">%2$sで%1$d件の食材をレスキューしました！</string>
+    <string name="pro_msg_batch_no_staples">写真内に既知の食材が見つかりませんでした — 手入力するかプリセットを選んでください</string>
+    <string name="pro_msg_batch_spotted_format">写真から%1$d件の食材を検出しました</string>
+    <string name="pro_msg_receipt_no_lines">価格付きの行が見つかりませんでした — テキストを調整してください</string>
+    <string name="pro_msg_receipt_parsed_format">レシート写真から%1$d件を解析しました</string>
+
+    <!-- Chef Screen -->
+    <string name="chef_title">レスキューシェフ</string>
+    <string name="chef_subtitle_format">48時間以内に使うべき食材が%1$d件あります。レシピは端末内で生成（通信ゼロ）。</string>
+    <string name="chef_locked_title">端末内AIレスキューシェフ</string>
+    <string name="chef_locked_body">48時間以内に期限が来る食材を優先した無駄なしレシピと代用案を提案します。</string>
+    <string name="chef_btn_compose">レスキューレシピを作成</string>
+    <string name="chef_empty_hint">上のボタンを押して、期限間近の食材で夕飯メニューを作りましょう。</string>
+    <string name="chef_prep_minutes_format">%1$d分</string>
+    <string name="chef_uses_format">使用食材: %1$s</string>
+    <string name="chef_step_format">%1$d. %2$s</string>
+    <string name="chef_substitutions_title">オフライン代用アイデア</string>
+    <string name="chef_substitution_bullet_format">• %1$s</string>
+    <string name="chef_btn_cooked">作った！使用した食材を消費済みにする</string>
+
+    <!-- Grocery / Restock Screen -->
+    <string name="grocery_title">買い物リスト</string>
+    <string name="grocery_subtitle">消費した食材は自動でここに入ります。「補充」で棚に戻せます。</string>
+    <string name="grocery_share_title">買い物リストを共有</string>
+    <string name="grocery_share_failed">共有できるアプリが見つかりません</string>
+    <string name="grocery_restocked_format">%1$sを%2$sに補充しました</string>
+    <string name="grocery_btn_clear_checked">チェック済みを削除</string>
+    <string name="grocery_empty_title">静かで空の買い物リスト</string>
+    <string name="grocery_empty_body">棚で消費した食材が自動的にここへ追加されます。</string>
+    <string name="grocery_field_add">リストに追加</string>
+    <string name="grocery_btn_add">追加</string>
+    <string name="grocery_cd_restock_format">%1$sを補充</string>
+    <string name="grocery_btn_restock">補充</string>
+
+    <!-- Auth Screen & ViewModel -->
+    <string name="auth_btn_continue_offline">オフラインで続ける</string>
+    <string name="auth_hero_sign_in_title">棚の在庫を同期</string>
+    <string name="auth_hero_create_title">パントリーアカウント作成</string>
+    <string name="auth_hero_reauth_title">本人確認</string>
+    <string name="auth_hero_sign_in_subtitle">任意でサインインすると、在庫・買い物リスト・学習済みバーコードを複数端末でバックアップできます。</string>
+    <string name="auth_hero_create_subtitle">ShelfMindはオフライン・無制限で使えます。クラウドアカウントはいつでも追加できます。</string>
+    <string name="auth_hero_reauth_subtitle">クラウドバックアップとアカウントを削除する前に本人確認を行ってください。</string>
+    <string name="auth_tab_sign_in">サインイン</string>
+    <string name="auth_tab_create_account">アカウント作成</string>
+    <string name="auth_btn_google">Googleで続行</string>
+    <string name="auth_btn_google_reauth">Googleで確認</string>
+    <string name="auth_divider_or_email">またはメールで</string>
+    <string name="auth_field_display_name">表示名（任意）</string>
+    <string name="auth_field_email">メールアドレス</string>
+    <string name="auth_confirm_password_for_format">%1$s のパスワードを確認</string>
+    <string name="auth_field_password">パスワード</string>
+    <string name="auth_password_hint">6文字以上</string>
+    <string name="auth_cd_show_password">パスワードを表示</string>
+    <string name="auth_cd_hide_password">パスワードを非表示</string>
+    <string name="auth_btn_forgot_password">パスワードをお忘れですか？</string>
+    <string name="auth_btn_sign_in_email">メールでサインイン</string>
+    <string name="auth_btn_create_account">アカウント作成</string>
+    <string name="auth_btn_verify_delete">確認してアカウント削除</string>
+    <string name="auth_btn_continue_without">アカウントなしで続行</string>
+    <string name="auth_btn_cancel_deletion">削除をキャンセル</string>
+    <string name="auth_msg_signed_in_synced">サインインしてクラウドバックアップを同期しました</string>
+    <string name="auth_msg_signed_in_retry">サインイン完了；オンライン時に再同期します</string>
+    <string name="auth_msg_account_deleted">アカウントとクラウドデータを削除しました。端末内の在庫は残ります。</string>
+    <string name="auth_err_invalid_email">有効なメールアドレスを入力してください。</string>
+    <string name="auth_err_empty_password">パスワードを入力してください。</string>
+    <string name="auth_err_short_password">パスワードは6文字以上にしてください。</string>
+    <string name="auth_err_google_signin">Googleサインインを完了できませんでした。</string>
+    <string name="auth_err_email_signin">メールでサインインできませんでした。</string>
+    <string name="auth_err_create_account">アカウントを作成できませんでした。</string>
+    <string name="auth_err_reset_enter_email">再設定リンクを送るため上にメールアドレスを入力してください。</string>
+    <string name="auth_info_reset_sent_format">%1$s に再設定案内を送信しました。</string>
+    <string name="auth_err_reset_failed">再設定メールを送信できませんでした。</string>
+    <string name="auth_err_reauth_failed">確認に失敗しました。入力内容を確認してやり直してください。</string>
+
+    <!-- Subscription Screen & ViewModel -->
+    <string name="sub_title">プランと ShelfMind Pro</string>
+    <string name="sub_badge_pro">ShelfMind Pro</string>
+    <string name="sub_badge_free">無料プラン</string>
+    <string name="sub_hero_pro_title">すべてのキッチン機能を解放済み</string>
+    <string name="sub_hero_free_title">無料プランはずっと無制限</string>
+    <string name="sub_hero_pro_body">デュアルHUD、一括スキャン、レスキューシェフ、レシート取込が端末内で利用可能です。</string>
+    <string name="sub_hero_free_body">登録上限ゼロ・広告ゼロ。期限OCRやレスキューシェフ用にいつでもアップグレード可能です。</string>
+    <string name="sub_matrix_title">無料 vs. Pro</string>
+    <string name="sub_matrix_col_capability">機能</string>
+    <string name="sub_matrix_col_free">無料</string>
+    <string name="sub_matrix_col_pro">Pro</string>
+    <string name="sub_matrix_val_unlimited">無制限</string>
+    <string name="sub_matrix_val_included">含む</string>
+    <string name="sub_matrix_val_barcode_only">バーコードのみ</string>
+    <string name="sub_matrix_val_full_hud">フルHUD</string>
+    <string name="sub_matrix_val_none">—</string>
+    <string name="sub_row_items">常温・冷蔵・冷凍の食材管理</string>
+    <string name="sub_row_barcodes">オフラインバーコード + 144定番食材</string>
+    <string name="sub_row_fifo">FIFOタイムライン、通知＆Glanceウィジェット</string>
+    <string name="sub_row_backup">ポータブルJSON＆CSVバックアップ</string>
+    <string name="sub_row_hud">デュアルVision HUD（バーコード＋期限）</string>
+    <string name="sub_row_batch">買い物袋＆写真一括スキャナー</string>
+    <string name="sub_row_chef">端末内レスキューシェフ（48h献立）</string>
+    <string name="sub_row_receipt">レシート写真＆テキスト一括インポート</string>
+    <string name="sub_choose_plan">プランを選択</string>
+    <string name="sub_cta_pro_active">ShelfMind Pro が有効です</string>
+    <string name="sub_cta_preview_settings">設定でProをプレビュー</string>
+    <string name="sub_cta_continue_format">%1$s で続行 · %2$s</string>
+    <string name="sub_btn_restore">購入を復元</string>
+    <string name="sub_btn_manage_play">Playで管理</string>
+    <string name="sub_footer_note">Google Playでいつでも解約できます。すべての記録はオフラインで手元に残ります。</string>
+    <string name="sub_msg_already_pro">この端末ではすでに ShelfMind Pro が有効です。</string>
+    <string name="sub_msg_foss_preview">FOSS版にはPlay課金が含まれません。設定 → 開発者＆プレビューで全Pro機能を試せます。</string>
+    <string name="sub_msg_checkout_starting_format">%1$s のPlayストア決済を開始しています…</string>
+    <string name="sub_msg_checkout_soon">Google Play決済は近日公開予定です。設定 → 開発者＆プレビューで全Pro機能を試せます。</string>
+    <string name="sub_msg_restored_pro">ShelfMind Pro へのアクセスを復元しました。</string>
+    <string name="sub_msg_restored_free">購入履歴を確認しました — 現在は無料プランです。</string>
+    <string name="sub_msg_restore_failed">現在購入を確認できません。もう一度お試しください。</string>
+    <string name="sub_msg_no_play_store">Google Play ストア → お支払いと定期購入からプランを管理してください。</string>
+
+    <!-- Settings Screen, Sections & ViewModel -->
+    <string name="settings_title">設定</string>
+    <string name="settings_foss_card_title" formatted="false">100% オフライン＆プライベート (FOSS)</string>
+    <string name="settings_foss_vault_title">端末内キッチン金庫</string>
+    <string name="settings_foss_vault_body">通信権限ゼロ、Googleサービスゼロ、追跡ゼロ。下のJSONまたはCSVバックアップをいつでも利用できます。</string>
+    <string name="settings_account_card_title">アカウント＆クラウドバックアップ</string>
+    <string name="settings_account_signed_out_title">無料の任意クラウドバックアップ</string>
+    <string name="settings_account_signed_out_body" formatted="false">ShelfMindは100%オフラインで動作します。Googleまたはメールでサインインすると端末間で同期できます。</string>
+    <string name="settings_btn_sign_in_create">サインインまたはアカウント作成</string>
+    <string name="settings_sync_details_format">最終同期 %1$s · %2$d件 · %3$s</string>
+    <string name="settings_sync_ready_format">%1$s でサインイン中 · 今すぐ同期でバックアップ</string>
+    <string name="settings_btn_sync_now">今すぐ同期</string>
+    <string name="settings_btn_log_out">ログアウト</string>
+    <string name="settings_btn_delete_account">アカウントを削除</string>
+    <string name="settings_deleting_account">アカウントを削除中…</string>
+    <string name="settings_plan_card_title">サブスクリプション＆プラン</string>
+    <string name="settings_plan_pro_title">ShelfMind Pro 有効</string>
+    <string name="settings_plan_free_title">無料プラン（登録無制限）</string>
+    <string name="settings_plan_pro_body">デュアルHUD、一括スキャン、レスキューシェフ、レシート取込が利用可能です。</string>
+    <string name="settings_plan_free_body">デュアルVision HUDやレスキューシェフ用にいつでもアップグレードできます。</string>
+    <string name="settings_tier_pro">PRO</string>
+    <string name="settings_tier_free">無料</string>
+    <string name="settings_btn_manage_plan">プランを管理・機能を比較</string>
+    <string name="settings_prefs_card_title">アプリ設定</string>
+    <string name="settings_theme_label">テーマ</string>
+    <string name="settings_default_zone_label">デフォルト保管場所</string>
+    <string name="settings_alerts_title">毎日の期限通知</string>
+    <string name="settings_alerts_subtitle">通知アクション：消費済み、冷凍+30日、買い物リスト追加</string>
+    <string name="settings_alert_hour_title">通知時刻</string>
+    <string name="settings_alert_hour_format">%1$d:00</string>
+    <string name="settings_warn_ahead_title">事前通知日数</string>
+    <string name="settings_warn_ahead_format">%1$d日</string>
+    <string name="settings_btn_test_alert">テスト通知を送信</string>
+    <string name="settings_dynamic_color_title">ダイナミックカラー</string>
+    <string name="settings_dynamic_color_subtitle">Organic Calmの代わりに壁紙の配色を使用</string>
+    <string name="settings_haptics_title">触覚フィードバック</string>
+    <string name="settings_haptics_subtitle">スワイプやスキャン確定時の振動フィードバック</string>
+    <string name="settings_cd_decrease_format">%1$sを減らす</string>
+    <string name="settings_cd_increase_format">%1$sを増やす</string>
+    <string name="settings_data_card_title">データとプライバシー</string>
+    <string name="settings_data_card_subtitle">すべて端末内に保存されます。自由に書き出し・読み込みが可能です。</string>
+    <string name="settings_btn_export_json">JSON書き出し</string>
+    <string name="settings_btn_export_csv">CSV書き出し</string>
+    <string name="settings_btn_import_backup">JSON / CSV読み込み</string>
+    <string name="settings_btn_barcodes_count_format">%1$d件のバーコード</string>
+    <string name="settings_row_clear_cache_title">一時キャッシュを削除</string>
+    <string name="settings_row_clear_cache_subtitle">食材データを消さずに一時ファイルを削除</string>
+    <string name="settings_row_privacy_policy">プライバシーポリシー</string>
+    <string name="settings_row_terms_of_service">利用規約</string>
+    <string name="settings_barcodes_title">個人バーコードメモリ</string>
+    <string name="settings_barcodes_empty">学習済みバーコードはありません。未知の商品を一度スキャンして保存してください。</string>
+    <string name="settings_barcode_meta_format">%1$s · %2$s · %3$d日</string>
+    <string name="settings_cd_forget_format">%1$sを忘れる</string>
+    <string name="settings_about_card_title">アプリについて＆共有</string>
+    <string name="settings_row_rate_title">ShelfMindを評価</string>
+    <string name="settings_row_rate_subtitle">広告なしの食材管理を他の人にも広める</string>
+    <string name="settings_row_share_title">ShelfMindを共有</string>
+    <string name="settings_row_share_subtitle">家族や同居人を誘って食品ロスを削減</string>
+    <string name="settings_row_feedback_title">フィードバックを送信</string>
+    <string name="settings_row_feedback_subtitle">不具合の報告や定番食材のリクエスト</string>
+    <string name="settings_row_licenses_title">バージョン＆オープンソースライセンス</string>
+    <string name="settings_row_licenses_subtitle_format">v%1$s · %2$s · %3$s</string>
+    <string name="settings_dev_title">開発者＆プレビュー</string>
+    <string name="settings_dev_pro_active">プレビューモード：Pro有効</string>
+    <string name="settings_dev_free_active">プレビューモード：無料プラン</string>
+    <string name="settings_dev_cd_collapse">開発者プレビューを閉じる</string>
+    <string name="settings_dev_cd_expand">開発者プレビューを開く</string>
+    <string name="settings_dev_toggle_title">Proプレビュー</string>
+    <string name="settings_dev_toggle_subtitle">デュアルHUD、一括スキャン、レスキューシェフ、レシート取込をテスト</string>
+    <string name="settings_dev_note">Play課金の開始前にFreeとProを自由に切り替えられます。</string>
+
+    <!-- Settings Dialogs & External Actions -->
+    <string name="settings_dialog_logout_title">ShelfMindからログアウトしますか？</string>
+    <string name="settings_dialog_logout_body">再ログインするまでクラウド同期は停止します。端末内の在庫、買い物リスト、バーコードは安全に保持されます。</string>
+    <string name="settings_dialog_logout_confirm">ログアウト</string>
+    <string name="settings_dialog_logout_dismiss">ログインを続ける</string>
+    <string name="settings_dialog_clear_cache_title">一時キャッシュを削除しますか？</string>
+    <string name="settings_dialog_clear_cache_body">保存された在庫、買い物リスト、バーコードには触れずに一時ファイルのみを削除します。</string>
+    <string name="settings_dialog_clear_cache_confirm">キャッシュ削除</string>
+    <string name="settings_dialog_delete_step1_title">クラウドアカウントを削除しますか？</string>
+    <string name="settings_dialog_delete_step1_body">アカウントを削除するとShelfMindのログイン情報とクラウドバックアップが完全に消去されます。端末内の在庫はオフラインのまま残ります。</string>
+    <string name="settings_dialog_delete_step1_dismiss">アカウントを残す</string>
+    <string name="settings_dialog_delete_step2_title">完全削除の確認</string>
+    <string name="settings_dialog_delete_step2_body">この操作は取り消せません。アカウントに紐づくクラウドバックアップと設定はすべて永久に削除されます。</string>
+    <string name="settings_dialog_delete_step2_confirm">完全に削除</string>
+    <string name="settings_msg_exported_json">JSONバックアップを書き出しました</string>
+    <string name="settings_msg_exported_csv">CSVを書き出しました</string>
+    <string name="settings_msg_export_failed">書き出しファイルを保存できませんでした</string>
+    <string name="settings_msg_read_backup_failed">このバックアップファイルを読み込めませんでした</string>
+    <string name="settings_msg_imported_format">%1$d件を取り込みました</string>
+    <string name="settings_msg_no_browser">この端末にブラウザまたはストアアプリがありません</string>
+    <string name="settings_share_text">オフラインで期限管理して食品ロスを減らそう — ShelfMind: https://github.com/maansinghsidhu/shelf-mind</string>
+    <string name="settings_share_chooser">ShelfMindを共有</string>
+    <string name="settings_msg_no_share_app">ShelfMindを共有できるアプリが見つかりません</string>
+    <string name="settings_feedback_subject_format">ShelfMind フィードバック (v%1$s)</string>
+    <string name="settings_msg_no_email_app">メールアプリが見つかりません — github.com/maansinghsidhu/shelf-mind からご連絡ください</string>
+    <string name="settings_msg_test_alert_sent">テスト通知を送信しました — 通知パネルをご確認ください</string>
+    <string name="settings_msg_test_alert_permission">通知をテストするには通知権限を有効にしてください</string>
+    <string name="settings_msg_forgot_barcode_format">保存済みバーコード %1$s を削除しました</string>
+    <string name="settings_msg_sign_in_to_sync">端末間で在庫を同期するにはサインインしてください</string>
+    <string name="settings_msg_cloud_up_to_date">クラウドバックアップは最新です</string>
+    <string name="settings_msg_cloud_sync_failed">現在クラウド同期を完了できませんでした</string>
+    <string name="settings_msg_signed_out">ログアウトしました。端末内の在庫はオフラインで安全です。</string>
+    <string name="settings_msg_cache_cleared_kb_format">%1$d KB の一時キャッシュを削除しました（在庫はそのまま）</string>
+    <string name="settings_msg_cache_cleared">キャッシュを削除しました（在庫はそのまま）</string>
+
+    <!-- Legal Sheets -->
+    <string name="legal_privacy_title">プライバシーポリシー</string>
+    <string name="legal_privacy_effective_format">ShelfMind %1$s (%2$s) に適用</string>
+    <string name="legal_privacy_sec1">1. ローカル優先のデータ保護\n在庫アイテム、賞味期限、買い物リスト、学習済みバーコード、設定は端末内に保存されます。カメラ映像・スキャン・OCR処理はすべて端末内で完結し、外部サーバーへ送信されません。</string>
+    <string name="legal_privacy_sec2">2. 広告ゼロ・トラッカーゼロ\nShelfMindには広告SDK、アプリ間トラッキング、データブローカーは一切含まれません。オープンソースのFOSS版ではインターネット権限自体を排除しています。</string>
+    <string name="legal_privacy_sec3">3. 任意クラウド同期（Google Play版）\nGoogle Play版で任意にGoogleまたはメールでサインインした場合、アカウントはShelfMind専用のIdentity Platformテナント（shelf-mind-vovp2）で認証され、専用データベース（shelf-mind）のみに保存されます。</string>
+    <string name="legal_privacy_sec4">4. エクスポートと完全削除\n設定からいつでもJSONまたはCSV形式で全データを書き出せます。クラウドアカウントがある場合は「設定 → アカウント＆クラウドバックアップ → アカウントを削除」からいつでも完全削除できます。</string>
+    <string name="legal_terms_title">利用規約</string>
+    <string name="legal_terms_subtitle">ShelfMind — 在庫＆賞味期限コンパニオン</string>
+    <string name="legal_terms_sec1">1. キッチンガイドと食品安全\nShelfMindが提供する日持ち目安、FIFO並び替え、OCR日付読み取り、ローカルレシピ提案は整理補助を目的としています。生鮮食品の消費前には必ず見た目や匂いを確認してください。</string>
+    <string name="legal_terms_sec2">2. データ所有権とオープンソース\nShelfMindは Apache License 2.0 のオープンソースソフトウェアです。データの完全な所有権はユーザーにあり、いつでも書き出し・削除できます。</string>
+    <string name="legal_terms_sec3">3. 任意プランとクラウドサービス\n基本の在庫管理は件数無制限で無料です。Google PlayでのProアップグレードやクラウドバックアップにはGoogle Playの課金・返金ポリシーが適用されます。</string>
+    <string name="legal_licenses_title">オープンソースライセンス</string>
+    <string name="legal_licenses_subtitle_format">ShelfMind %1$s · %2$s</string>
+    <string name="legal_licenses_body_format">• ShelfMind アプリソース — Apache License 2.0\n• Jetpack Compose, Material 3, Room, DataStore, Glance, CameraX &amp; WorkManager — Apache 2.0\n• Kotlin Coroutines &amp; kotlinx.serialization — Apache 2.0\n• 有効なVisionエンジン: %1$s\n• FOSS OCR &amp; バーコード: Tesseract4Android &amp; ZXing Core — Apache 2.0\n• フォント: Newsreader &amp; Atkinson Hyperlegible — SIL Open Font License (OFL 1.1)</string>
+
+    <!-- Notifications & Glance Widget -->
+    <string name="notif_channel_name">期限アラート</string>
+    <string name="notif_channel_desc">もうすぐ期限が切れる食材の毎日の通知</string>
+    <string name="notif_content_format">%1$s · %2$s</string>
+    <string name="notif_action_consumed">消費済み</string>
+    <string name="notif_action_freeze">冷凍庫へ +30日</string>
+    <string name="notif_action_readd">買い物リストへ</string>
+    <string name="notif_preview_item_name">ベビーほうれん草（プレビュー）</string>
+    <string name="widget_header_title">今日 / 48時間</string>
+    <string name="widget_btn_scan">+ スキャン</string>
+    <string name="widget_count_today_suffix">\u0020今日</string>
+    <string name="widget_count_48h_suffix">\u002048h以内</string>
+    <string name="widget_next_format">次: %1$s · %2$s</string>
+    <string name="widget_all_fresh">棚の食材はすべて新鮮です。</string>
+    <string name="widget_row_format">%1$s · %2$s (%3$s)</string>
+</resources>

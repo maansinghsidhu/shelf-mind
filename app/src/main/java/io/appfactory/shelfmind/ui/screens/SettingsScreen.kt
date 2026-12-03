@@ -1,8 +1,10 @@
 package io.appfactory.shelfmind.ui.screens
 
 import android.Manifest
+import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Context
+import android.content.ContextWrapper
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -14,13 +16,18 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CleaningServices
 import androidx.compose.material.icons.filled.Delete
@@ -36,6 +43,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -50,15 +58,19 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.appfactory.shelfmind.BuildConfig
+import io.appfactory.shelfmind.R
 import io.appfactory.shelfmind.data.AppSettings
 import io.appfactory.shelfmind.domain.ExportCodec
 import io.appfactory.shelfmind.domain.model.BarcodeMemory
 import io.appfactory.shelfmind.platform.AccountState
+import io.appfactory.shelfmind.platform.AppLocaleManager
 import io.appfactory.shelfmind.platform.AppTier
 import io.appfactory.shelfmind.platform.AuthCapabilities
 import io.appfactory.shelfmind.platform.AuthProvider
@@ -96,6 +108,7 @@ fun SettingsScreen(
     var showLogoutDialog by rememberSaveable { mutableStateOf(false) }
     var deleteStep by rememberSaveable { mutableIntStateOf(0) }
     var showClearCacheDialog by rememberSaveable { mutableStateOf(false) }
+    var showLanguageDialog by rememberSaveable { mutableStateOf(false) }
     val notifPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
 
     SettingsEffects(viewModel = viewModel, onSnack = onSnack, onOpenReauth = onOpenReauth)
@@ -117,6 +130,7 @@ fun SettingsScreen(
                 notifPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
             }
         },
+        onOpenLanguagePicker = { showLanguageDialog = true },
         onOpenBarcodes = { showBarcodes = true },
         onAskLogout = { showLogoutDialog = true },
         onAskDeleteAccount = { deleteStep = 1 },
@@ -130,6 +144,7 @@ fun SettingsScreen(
         showLogoutDialog = showLogoutDialog,
         deleteStep = deleteStep,
         showClearCacheDialog = showClearCacheDialog,
+        showLanguageDialog = showLanguageDialog,
         onDismissBarcodes = { showBarcodes = false },
         onForgetBarcode = viewModel::forgetBarcode,
         onDismissLogout = { showLogoutDialog = false },
@@ -147,6 +162,7 @@ fun SettingsScreen(
             showClearCacheDialog = false
             viewModel.performAccountAction(SettingsAccountAction.CLEAR_CACHE)
         },
+        onDismissLanguage = { showLanguageDialog = false },
     )
 }
 
@@ -181,6 +197,7 @@ private fun SettingsScreenOverlays(
     showLogoutDialog: Boolean,
     deleteStep: Int,
     showClearCacheDialog: Boolean,
+    showLanguageDialog: Boolean,
     onDismissBarcodes: () -> Unit,
     onForgetBarcode: (String) -> Unit,
     onDismissLogout: () -> Unit,
@@ -189,6 +206,7 @@ private fun SettingsScreenOverlays(
     onConfirmDeleteAccount: () -> Unit,
     onDismissClearCache: () -> Unit,
     onConfirmClearCache: () -> Unit,
+    onDismissLanguage: () -> Unit,
 ) {
     if (showBarcodes) {
         val barcodesSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -200,12 +218,14 @@ private fun SettingsScreenOverlays(
         showLogoutDialog = showLogoutDialog,
         deleteStep = deleteStep,
         showClearCacheDialog = showClearCacheDialog,
+        showLanguageDialog = showLanguageDialog,
         onDismissLogout = onDismissLogout,
         onConfirmLogout = onConfirmLogout,
         onSetDeleteStep = onSetDeleteStep,
         onConfirmDeleteAccount = onConfirmDeleteAccount,
         onDismissClearCache = onDismissClearCache,
         onConfirmClearCache = onConfirmClearCache,
+        onDismissLanguage = onDismissLanguage,
     )
 }
 
@@ -224,6 +244,7 @@ private fun SettingsBodyList(
     onOpenAuth: () -> Unit,
     onOpenSubscription: () -> Unit,
     onRequestNotifications: () -> Unit,
+    onOpenLanguagePicker: () -> Unit,
     onOpenBarcodes: () -> Unit,
     onAskLogout: () -> Unit,
     onAskDeleteAccount: () -> Unit,
@@ -237,7 +258,7 @@ private fun SettingsBodyList(
         contentPadding = PaddingValues(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 88.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        item { Text("Settings", style = MaterialTheme.typography.displaySmall) }
+        item { Text(stringResource(R.string.settings_title), style = MaterialTheme.typography.displaySmall) }
         item {
             AccountAndCloudCard(
                 account = account,
@@ -259,6 +280,7 @@ private fun SettingsBodyList(
                 onTestAlert = viewModel::sendTestAlert,
             )
         }
+        item { LanguageSectionCard(onOpenLanguagePicker = onOpenLanguagePicker) }
         item {
             DataAndPrivacyCard(
                 learnedCount = learnedCount,
@@ -288,39 +310,100 @@ private fun SettingsDialogs(
     showLogoutDialog: Boolean,
     deleteStep: Int,
     showClearCacheDialog: Boolean,
+    showLanguageDialog: Boolean,
     onDismissLogout: () -> Unit,
     onConfirmLogout: () -> Unit,
     onSetDeleteStep: (Int) -> Unit,
     onConfirmDeleteAccount: () -> Unit,
     onDismissClearCache: () -> Unit,
     onConfirmClearCache: () -> Unit,
+    onDismissLanguage: () -> Unit,
 ) {
     if (showLogoutDialog) {
         AlertDialog(
             onDismissRequest = onDismissLogout,
-            title = { Text("Log out of ShelfMind?") },
-            text = {
-                Text(
-                    "Cloud sync will pause until you sign back in. All pantry items, restock entries, and " +
-                        "learned barcodes saved on this device stay safe.",
-                )
+            title = { Text(stringResource(R.string.settings_dialog_logout_title)) },
+            text = { Text(stringResource(R.string.settings_dialog_logout_body)) },
+            confirmButton = {
+                Button(onClick = onConfirmLogout) { Text(stringResource(R.string.settings_dialog_logout_confirm)) }
             },
-            confirmButton = { Button(onClick = onConfirmLogout) { Text("Log out") } },
-            dismissButton = { TextButton(onClick = onDismissLogout) { Text("Stay signed in") } },
+            dismissButton = {
+                TextButton(onClick = onDismissLogout) { Text(stringResource(R.string.settings_dialog_logout_dismiss)) }
+            },
         )
     }
     DeleteAccountConfirmDialogs(deleteStep, onSetDeleteStep, onConfirmDeleteAccount)
     if (showClearCacheDialog) {
         AlertDialog(
             onDismissRequest = onDismissClearCache,
-            title = { Text("Clear temporary cache?") },
-            text = {
-                Text("Clears temporary files without touching your saved pantry items, grocery list, or barcodes.")
+            title = { Text(stringResource(R.string.settings_dialog_clear_cache_title)) },
+            text = { Text(stringResource(R.string.settings_dialog_clear_cache_body)) },
+            confirmButton = {
+                Button(onClick = onConfirmClearCache) {
+                    Text(stringResource(R.string.settings_dialog_clear_cache_confirm))
+                }
             },
-            confirmButton = { Button(onClick = onConfirmClearCache) { Text("Clear cache") } },
-            dismissButton = { TextButton(onClick = onDismissClearCache) { Text("Cancel") } },
+            dismissButton = {
+                TextButton(onClick = onDismissClearCache) { Text(stringResource(R.string.action_cancel)) }
+            },
         )
     }
+    if (showLanguageDialog) {
+        LanguagePickerDialog(onDismiss = onDismissLanguage)
+    }
+}
+
+@Composable
+private fun LanguagePickerDialog(onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    val currentTag = AppLocaleManager.getSelectedLocaleTag(context)
+    val options =
+        listOf(AppLocaleManager.SYSTEM_DEFAULT_TAG to stringResource(R.string.language_system_default)) +
+            AppLocaleManager.supportedLocales.map { it.languageTag to it.nativeName }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.settings_language_dialog_title)) },
+        text = {
+            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                for ((tag, label) in options) {
+                    val selected = currentTag.equals(tag, ignoreCase = true)
+                    Row(
+                        modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .selectable(
+                                selected = selected,
+                                role = Role.RadioButton,
+                                onClick = {
+                                    onDismiss()
+                                    context.findActivity()?.let { activity ->
+                                        AppLocaleManager.setApplicationLocale(activity, tag)
+                                    }
+                                },
+                            ),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(selected = selected, onClick = null)
+                        Spacer(Modifier.width(8.dp))
+                        Text(label, style = MaterialTheme.typography.bodyLarge)
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text(stringResource(R.string.action_cancel))
+            }
+        },
+    )
+}
+
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
 }
 
 @Composable
@@ -332,39 +415,35 @@ private fun DeleteAccountConfirmDialogs(
     if (deleteStep == 1) {
         AlertDialog(
             onDismissRequest = { onSetDeleteStep(0) },
-            title = { Text("Delete cloud account?") },
-            text = {
-                Text(
-                    "Deleting your account permanently erases your ShelfMind login and synced cloud backups. " +
-                        "Your local on-device pantry stays available offline.",
-                )
-            },
+            title = { Text(stringResource(R.string.settings_dialog_delete_step1_title)) },
+            text = { Text(stringResource(R.string.settings_dialog_delete_step1_body)) },
             confirmButton = {
                 Button(
                     onClick = { onSetDeleteStep(2) },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.tertiary),
-                ) { Text("Continue") }
+                ) { Text(stringResource(R.string.action_continue)) }
             },
-            dismissButton = { TextButton(onClick = { onSetDeleteStep(0) }) { Text("Keep account") } },
+            dismissButton = {
+                TextButton(onClick = { onSetDeleteStep(0) }) {
+                    Text(stringResource(R.string.settings_dialog_delete_step1_dismiss))
+                }
+            },
         )
     }
     if (deleteStep == 2) {
         AlertDialog(
             onDismissRequest = { onSetDeleteStep(0) },
-            title = { Text("Confirm permanent deletion") },
-            text = {
-                Text(
-                    "This action cannot be undone. All cloud backup snapshots and preferences tied to your " +
-                        "account will be permanently deleted.",
-                )
-            },
+            title = { Text(stringResource(R.string.settings_dialog_delete_step2_title)) },
+            text = { Text(stringResource(R.string.settings_dialog_delete_step2_body)) },
             confirmButton = {
                 Button(
                     onClick = onConfirmDeleteAccount,
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.tertiary),
-                ) { Text("Permanently delete") }
+                ) { Text(stringResource(R.string.settings_dialog_delete_step2_confirm)) }
             },
-            dismissButton = { TextButton(onClick = { onSetDeleteStep(0) }) { Text("Cancel") } },
+            dismissButton = {
+                TextButton(onClick = { onSetDeleteStep(0) }) { Text(stringResource(R.string.action_cancel)) }
+            },
         )
     }
 }
@@ -379,9 +458,9 @@ private fun DataAndPrivacyCard(
     onOpenTerms: () -> Unit,
     onSnack: (String) -> Unit,
 ) {
-    SettingsCard("Data & Privacy") {
+    SettingsCard(stringResource(R.string.settings_data_card_title)) {
         Text(
-            "Everything stays on this device. Export and import freely.",
+            stringResource(R.string.settings_data_card_subtitle),
             style = MaterialTheme.typography.hintItalic,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -394,18 +473,18 @@ private fun DataAndPrivacyCard(
         HorizontalDivider(Modifier.padding(vertical = 4.dp))
         ActionListRow(
             icon = Icons.Filled.CleaningServices,
-            title = "Clear temporary cache",
-            subtitle = "Frees cached files; keeps your pantry safe",
+            title = stringResource(R.string.settings_row_clear_cache_title),
+            subtitle = stringResource(R.string.settings_row_clear_cache_subtitle),
             onClick = onAskClearCache,
         )
         ActionListRow(
             icon = Icons.Filled.PrivacyTip,
-            title = "Privacy Policy",
+            title = stringResource(R.string.settings_row_privacy_policy),
             onClick = onOpenPrivacy,
         )
         ActionListRow(
             icon = Icons.Filled.Description,
-            title = "Terms of Service",
+            title = stringResource(R.string.settings_row_terms_of_service),
             onClick = onOpenTerms,
         )
     }
@@ -426,7 +505,13 @@ private fun DataBackupButtonsRow(
             uri?.let { u ->
                 scope.launch {
                     val result = writeTextOnIo(context, u, viewModel.exportBackup(isCsv = false))
-                    onSnack(if (result.isSuccess) "Exported JSON backup" else "Could not save export file")
+                    val res =
+                        if (result.isSuccess) {
+                            R.string.settings_msg_exported_json
+                        } else {
+                            R.string.settings_msg_export_failed
+                        }
+                    onSnack(context.getString(res))
                 }
             }
         }
@@ -435,7 +520,13 @@ private fun DataBackupButtonsRow(
             uri?.let { u ->
                 scope.launch {
                     val result = writeTextOnIo(context, u, viewModel.exportBackup(isCsv = true))
-                    onSnack(if (result.isSuccess) "Exported CSV" else "Could not save export file")
+                    val res =
+                        if (result.isSuccess) {
+                            R.string.settings_msg_exported_csv
+                        } else {
+                            R.string.settings_msg_export_failed
+                        }
+                    onSnack(context.getString(res))
                 }
             }
         }
@@ -450,7 +541,7 @@ private fun DataBackupButtonsRow(
                                     u.lastPathSegment?.endsWith(".csv", ignoreCase = true) == true
                             viewModel.importBackup(text, isCsv = isCsv)
                         },
-                        onFailure = { onSnack("Could not read that backup file") },
+                        onFailure = { onSnack(context.getString(R.string.settings_msg_read_backup_failed)) },
                     )
                 }
             }
@@ -459,19 +550,19 @@ private fun DataBackupButtonsRow(
         OutlinedButton(
             onClick = { exportJson.launch("shelfmind-backup.json") },
             modifier = Modifier.heightIn(min = 48.dp),
-        ) { Text("Export JSON") }
+        ) { Text(stringResource(R.string.settings_btn_export_json)) }
         OutlinedButton(
             onClick = { exportCsv.launch("shelfmind-items.csv") },
             modifier = Modifier.heightIn(min = 48.dp),
-        ) { Text("Export CSV") }
+        ) { Text(stringResource(R.string.settings_btn_export_csv)) }
         Button(
             onClick = {
                 importDoc.launch(arrayOf("application/json", "text/csv", "text/comma-separated-values", "text/plain"))
             },
             modifier = Modifier.heightIn(min = 48.dp),
-        ) { Text("Import JSON / CSV") }
+        ) { Text(stringResource(R.string.settings_btn_import_backup)) }
         OutlinedButton(onClick = onOpenBarcodes, Modifier.heightIn(min = 48.dp)) {
-            Text("$learnedCount barcodes")
+            Text(stringResource(R.string.settings_btn_barcodes_count_format, learnedCount))
         }
     }
 }
@@ -482,10 +573,10 @@ private fun LearnedBarcodesSheet(barcodes: List<BarcodeMemory>, onForget: (Strin
         modifier = Modifier.fillMaxWidth().padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Text("Personal barcode memory", style = MaterialTheme.typography.headlineSmall)
+        Text(stringResource(R.string.settings_barcodes_title), style = MaterialTheme.typography.headlineSmall)
         if (barcodes.isEmpty()) {
             Text(
-                "No learned barcodes yet. Scan any unknown item once and save it.",
+                stringResource(R.string.settings_barcodes_empty),
                 style = MaterialTheme.typography.hintItalic,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -495,18 +586,26 @@ private fun LearnedBarcodesSheet(barcodes: List<BarcodeMemory>, onForget: (Strin
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 items(barcodes, key = { it.barcode }) { mem ->
+                    val meta =
+                        stringResource(
+                            R.string.settings_barcode_meta_format,
+                            mem.barcode,
+                            stringResource(mem.zone.labelRes),
+                            mem.shelfLifeDays,
+                        )
+                    val forgetCd = stringResource(R.string.settings_cd_forget_format, mem.name)
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
                             Text(mem.name, style = MaterialTheme.typography.titleSmall)
                             Text(
-                                "${mem.barcode} · ${mem.zone.label} · ${mem.shelfLifeDays}d",
+                                meta,
                                 style = MaterialTheme.typography.bodySmall.tabular(),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
                         IconButton(
                             onClick = { onForget(mem.barcode) },
-                            modifier = Modifier.size(48.dp).semantics { contentDescription = "Forget ${mem.name}" },
+                            modifier = Modifier.size(48.dp).semantics { contentDescription = forgetCd },
                         ) { Icon(Icons.Filled.Delete, null) }
                     }
                 }
@@ -557,7 +656,7 @@ private fun openRateShelfMind(context: Context, onSnack: (String) -> Unit) {
     try {
         context.startActivity(intent)
     } catch (_: ActivityNotFoundException) {
-        onSnack("No browser or store app available on this device")
+        onSnack(context.getString(R.string.settings_msg_no_browser))
     }
 }
 
@@ -567,24 +666,24 @@ private fun shareShelfMind(context: Context, onSnack: (String) -> Unit) {
             type = "text/plain"
             putExtra(
                 Intent.EXTRA_TEXT,
-                "Track groceries, scan expiry dates offline, and waste less food with ShelfMind: " +
-                    "https://github.com/maansinghsidhu/shelf-mind",
+                context.getString(R.string.settings_share_text),
             )
         }
     try {
-        context.startActivity(Intent.createChooser(send, "Share ShelfMind").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        val chooser = Intent.createChooser(send, context.getString(R.string.settings_share_chooser))
+        context.startActivity(chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     } catch (_: ActivityNotFoundException) {
-        onSnack("No app available to share ShelfMind")
+        onSnack(context.getString(R.string.settings_msg_no_share_app))
     }
 }
 
 private fun sendShelfMindFeedback(context: Context, onSnack: (String) -> Unit) {
-    val subject = Uri.encode("ShelfMind Feedback (v${BuildConfig.VERSION_NAME})")
+    val subject = Uri.encode(context.getString(R.string.settings_feedback_subject_format, BuildConfig.VERSION_NAME))
     val uri = Uri.parse("mailto:maanindersinghsidhu@gmail.com?subject=$subject")
     val intent = Intent(Intent.ACTION_SENDTO, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     try {
         context.startActivity(intent)
     } catch (_: ActivityNotFoundException) {
-        onSnack("No email app found — reach us via github.com/maansinghsidhu/shelf-mind")
+        onSnack(context.getString(R.string.settings_msg_no_email_app))
     }
 }

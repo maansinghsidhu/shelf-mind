@@ -20,12 +20,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CameraAlt
@@ -61,11 +63,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import io.appfactory.shelfmind.R
 import io.appfactory.shelfmind.domain.ExpiryDateParser
 import io.appfactory.shelfmind.ui.screens.HudState
 import io.appfactory.shelfmind.ui.theme.hintItalic
@@ -85,7 +89,11 @@ fun ProLockedCard(title: String, body: String, onUnlock: () -> Unit, modifier: M
             }
             Text(body, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             OutlinedButton(onClick = onUnlock, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("Preview Pro", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    stringResource(R.string.pro_locked_btn_preview),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
     }
@@ -119,15 +127,16 @@ fun LiveScannerCard(
         }
     val haptics = rememberHaptics()
     val subtitle =
-        if (pro) {
-            "Reads product barcodes and stamped BEST BY / EXP / MHD / BB dates simultaneously."
-        } else {
-            "Point at a product barcode or pick a label photo. Works 100% offline."
-        }
+        stringResource(
+            if (pro) R.string.scan_hud_subtitle_pro else R.string.scan_hud_subtitle_free,
+        )
 
     Card(modifier.fillMaxWidth(), shape = RoundedCornerShape(28.dp)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(if (pro) "Dual-Target Vision HUD" else "Barcode Scanner", style = MaterialTheme.typography.titleLarge)
+            Text(
+                stringResource(if (pro) R.string.scan_hud_title_pro else R.string.scan_hud_title_free),
+                style = MaterialTheme.typography.titleLarge,
+            )
             Text(
                 subtitle,
                 style = MaterialTheme.typography.hintItalic,
@@ -153,7 +162,7 @@ fun LiveScannerCard(
                 )
             } else if (unavailable) {
                 Text(
-                    "Camera unavailable here - use a gallery photo or the Demo Bench below.",
+                    stringResource(R.string.scan_camera_unavailable),
                     color = MaterialTheme.colorScheme.tertiary,
                 )
             }
@@ -188,17 +197,27 @@ private fun ScannerActionButtons(
     ) {
         if (cameraActive) {
             OutlinedButton(onClick = onCloseCamera, Modifier.heightIn(min = 48.dp)) {
-                Text("Close camera", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    stringResource(R.string.scan_btn_close_camera),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         } else {
             Button(onClick = onOpenCamera, Modifier.heightIn(min = 48.dp)) {
                 Icon(Icons.Filled.CameraAlt, null)
-                Text("  Live camera", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Spacer(Modifier.width(6.dp))
+                Text(
+                    stringResource(R.string.scan_btn_live_camera),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
         OutlinedButton(onClick = onPickPhoto, Modifier.heightIn(min = 48.dp)) {
             Icon(Icons.Filled.PhotoLibrary, null)
-            Text("  Photo", maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Spacer(Modifier.width(6.dp))
+            Text(stringResource(R.string.scan_btn_photo), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -206,11 +225,12 @@ private fun ScannerActionButtons(
 @Composable
 private fun ScannerEngineFooter(hud: HudState) {
     if (hud.engineName.isEmpty()) return
-    val lockText = if (hud.locked) " · Dual lock!" else ""
     val footerColor =
         if (hud.locked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+    val res =
+        if (hud.locked) R.string.scan_engine_footer_locked_format else R.string.scan_engine_footer_format
     Text(
-        "Engine: ${hud.engineName} · ${hud.frames} frames$lockText",
+        stringResource(res, hud.engineName, hud.frames),
         style = MaterialTheme.typography.labelSmall,
         color = footerColor,
     )
@@ -245,10 +265,21 @@ private fun ScannerViewport(
             Modifier.align(Alignment.TopStart).padding(10.dp),
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            HudChip("Barcode", hud.barcode ?: "scanning...", hud.barcode != null)
-            if (pro) HudChip("Date", hud.parsed?.date?.toString() ?: "hunting...", hud.parsed != null)
+            HudChip(
+                stringResource(R.string.scan_chip_barcode_label),
+                hud.barcode ?: stringResource(R.string.scan_chip_barcode_scanning),
+                hud.barcode != null,
+            )
+            if (pro) {
+                HudChip(
+                    stringResource(R.string.scan_chip_date_label),
+                    hud.parsed?.date?.toString() ?: stringResource(R.string.scan_chip_date_hunting),
+                    hud.parsed != null,
+                )
+            }
         }
-        val freezeDescription = if (frozen) "Resume camera" else "Pause camera"
+        val freezeDescription =
+            stringResource(if (frozen) R.string.scan_cd_resume_camera else R.string.scan_cd_pause_camera)
         Row(
             modifier =
             Modifier
@@ -270,7 +301,11 @@ private fun ScannerViewport(
                 onCheckedChange = onTorchToggle,
                 modifier = Modifier.size(48.dp),
             ) {
-                Icon(Icons.Filled.FlashlightOn, "Torch", tint = if (torch) Color(0xFFFFE082) else Color.White)
+                Icon(
+                    Icons.Filled.FlashlightOn,
+                    stringResource(R.string.scan_cd_torch),
+                    tint = if (torch) Color(0xFFFFE082) else Color.White,
+                )
             }
         }
     }
@@ -370,7 +405,7 @@ private fun HudChip(label: String, value: String, hit: Boolean) {
         color = bg,
     ) {
         Text(
-            text = "$label: $value",
+            text = stringResource(R.string.scan_chip_format, label, value),
             style = MaterialTheme.typography.labelSmall,
             color = fg,
             maxLines = 1,

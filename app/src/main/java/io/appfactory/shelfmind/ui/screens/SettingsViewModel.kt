@@ -3,6 +3,7 @@ package io.appfactory.shelfmind.ui.screens
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.appfactory.shelfmind.AppContainer
+import io.appfactory.shelfmind.R
 import io.appfactory.shelfmind.data.AppThemeMode
 import io.appfactory.shelfmind.domain.ExportCodec
 import io.appfactory.shelfmind.domain.model.StorageZone
@@ -10,6 +11,7 @@ import io.appfactory.shelfmind.platform.AccountState
 import io.appfactory.shelfmind.platform.AppTier
 import io.appfactory.shelfmind.platform.DeleteAccountResult
 import io.appfactory.shelfmind.platform.ExpiryScheduler
+import io.appfactory.shelfmind.platform.LocalizedStrings
 import io.appfactory.shelfmind.platform.NotificationHelper
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -79,17 +81,17 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
     fun sendTestAlert() = viewModelScope.launch {
         val items = container.repository.activeSnapshot()
         val posted = NotificationHelper.postPreviewAlert(container.appContext, items)
+        val localized = LocalizedStrings.localizedContext(container.appContext)
         _message.value =
-            if (posted) {
-                "Sent interactive expiry alert — check your notification shade"
-            } else {
-                "Enable notification permission to preview alerts"
-            }
+            localized.getString(
+                if (posted) R.string.settings_msg_test_alert_sent else R.string.settings_msg_test_alert_permission,
+            )
     }
 
     fun forgetBarcode(barcode: String) = viewModelScope.launch {
         container.barcodeRepository.forget(barcode)
-        _message.value = "Forgot saved barcode $barcode"
+        val localized = LocalizedStrings.localizedContext(container.appContext)
+        _message.value = localized.getString(R.string.settings_msg_forgot_barcode_format, barcode)
     }
 
     fun performAccountAction(action: SettingsAccountAction) = viewModelScope.launch {
@@ -135,7 +137,8 @@ private suspend fun applyPreferenceChange(container: AppContainer, change: Prefe
 }
 
 private suspend fun performBackupImport(container: AppContainer, text: String, isCsv: Boolean): String {
-    if (text.isBlank()) return "Could not read that backup file"
+    val localized = LocalizedStrings.localizedContext(container.appContext)
+    if (text.isBlank()) return localized.getString(R.string.settings_msg_read_backup_failed)
     val count =
         runCatching {
             if (isCsv) {
@@ -146,28 +149,33 @@ private suspend fun performBackupImport(container: AppContainer, text: String, i
                 container.backupRepository.importSnapshot(snap)
             }
         }
-    return count.fold({ "Imported $it item(s)" }, { "Could not read that backup file" })
+    return count.fold(
+        { localized.getString(R.string.settings_msg_imported_format, it) },
+        { localized.getString(R.string.settings_msg_read_backup_failed) },
+    )
 }
 
 private suspend fun executeSyncNow(container: AppContainer, messageFlow: MutableStateFlow<String?>) {
+    val localized = LocalizedStrings.localizedContext(container.appContext)
     val account = container.auth.accountState.value
     val uid = (account as? AccountState.SignedIn)?.uid
     if (uid.isNullOrBlank()) {
-        messageFlow.value = "Sign in to sync your pantry across devices"
+        messageFlow.value = localized.getString(R.string.settings_msg_sign_in_to_sync)
         return
     }
     val res = container.cloudSync.syncNow(uid)
     messageFlow.value =
         res.fold(
-            onSuccess = { state -> state.message ?: "Cloud backup up to date" },
-            onFailure = { err -> err.message ?: "Cloud sync couldn't finish right now" },
+            onSuccess = { state -> state.message ?: localized.getString(R.string.settings_msg_cloud_up_to_date) },
+            onFailure = { err -> err.message ?: localized.getString(R.string.settings_msg_cloud_sync_failed) },
         )
 }
 
 private suspend fun executeSignOut(container: AppContainer, messageFlow: MutableStateFlow<String?>) {
+    val localized = LocalizedStrings.localizedContext(container.appContext)
     container.auth.signOut()
     container.cloudSync.resetLocalSyncMetadata()
-    messageFlow.value = "Signed out. Your local pantry stays safe offline."
+    messageFlow.value = localized.getString(R.string.settings_msg_signed_out)
 }
 
 private suspend fun executeAccountDeletion(
@@ -177,6 +185,7 @@ private suspend fun executeAccountDeletion(
     reauthFlow: MutableStateFlow<DeleteAccountResult.RequiresRecentLogin?>,
 ) {
     if (deletingFlow.value) return
+    val localized = LocalizedStrings.localizedContext(container.appContext)
     deletingFlow.value = true
     val result =
         container.auth.deleteAccount { uid ->
@@ -186,7 +195,7 @@ private suspend fun executeAccountDeletion(
     when (result) {
         DeleteAccountResult.Success -> {
             container.cloudSync.resetLocalSyncMetadata()
-            messageFlow.value = "Account and cloud data permanently deleted. Local pantry stays offline."
+            messageFlow.value = localized.getString(R.string.auth_msg_account_deleted)
         }
         is DeleteAccountResult.RequiresRecentLogin -> reauthFlow.value = result
         is DeleteAccountResult.Failure -> messageFlow.value = result.message
@@ -194,12 +203,13 @@ private suspend fun executeAccountDeletion(
 }
 
 private suspend fun executeCacheClear(container: AppContainer, messageFlow: MutableStateFlow<String?>) {
+    val localized = LocalizedStrings.localizedContext(container.appContext)
     val freed = container.clearTemporaryCache()
     val kb = (freed / 1024L).coerceAtLeast(0L)
     messageFlow.value =
         if (kb > 0L) {
-            "Cleared $kb KB of temporary cache; pantry records untouched"
+            localized.getString(R.string.settings_msg_cache_cleared_kb_format, kb)
         } else {
-            "Cache cleared; pantry records untouched"
+            localized.getString(R.string.settings_msg_cache_cleared)
         }
 }

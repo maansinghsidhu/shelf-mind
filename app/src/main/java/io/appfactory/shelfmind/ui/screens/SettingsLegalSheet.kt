@@ -14,8 +14,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.appfactory.shelfmind.BuildConfig
+import io.appfactory.shelfmind.R
 import io.appfactory.shelfmind.platform.DistributionInfo
 import io.appfactory.shelfmind.ui.theme.hintItalic
 
@@ -43,93 +45,48 @@ fun SettingsLegalSheetContent(sheet: SettingsLegalSheet, engineName: String, onD
         }
         Spacer(Modifier.heightIn(min = 4.dp))
         Button(onClick = onDismiss, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-            Text("Done")
+            Text(stringResource(R.string.action_done))
         }
     }
 }
 
 @Composable
 private fun PrivacyPolicyBody() {
-    Text("Privacy Policy", style = MaterialTheme.typography.headlineMedium)
+    Text(stringResource(R.string.legal_privacy_title), style = MaterialTheme.typography.headlineMedium)
     Text(
-        "Effective for ShelfMind ${BuildConfig.VERSION_NAME} (${DistributionInfo.CHANNEL})",
+        stringResource(R.string.legal_privacy_effective_format, BuildConfig.VERSION_NAME, DistributionInfo.CHANNEL),
         style = MaterialTheme.typography.hintItalic,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
-    Text(
-        "1. Local-First Pantry Data\n" +
-            "Your pantry items, expiry dates, restock list, learned barcodes, and preferences are stored " +
-            "locally on your device. Camera frames, barcode scans, and expiry OCR run strictly on-device " +
-            "and are never uploaded to third-party servers.",
-        style = MaterialTheme.typography.bodyMedium,
-    )
-    Text(
-        "2. Zero Ads & Zero Trackers\n" +
-            "ShelfMind contains zero advertising SDKs, zero cross-app tracking, and zero data brokers. " +
-            "The open-source FOSS edition removes all internet permissions entirely.",
-        style = MaterialTheme.typography.bodyMedium,
-    )
-    Text(
-        "3. Optional Cloud Sync (Google Play Edition)\n" +
-            "If you choose to sign in with Google or email in the Google Play build, your account " +
-            "authenticates through ShelfMind's isolated Identity Platform tenant (shelf-mind-vovp2) and " +
-            "backs up snapshots strictly to ShelfMind's dedicated database (shelf-mind). Only your " +
-            "signed-in account can read or write your records.",
-        style = MaterialTheme.typography.bodyMedium,
-    )
-    Text(
-        "4. Export & Permanent Account Deletion\n" +
-            "You can export all data as JSON or CSV anytime in Settings. If you have a cloud account, " +
-            "you can permanently delete your cloud backups and authentication account directly from " +
-            "Settings → Account & Cloud Backup → Delete account.",
-        style = MaterialTheme.typography.bodyMedium,
-    )
+    Text(stringResource(R.string.legal_privacy_sec1), style = MaterialTheme.typography.bodyMedium)
+    Text(stringResource(R.string.legal_privacy_sec2), style = MaterialTheme.typography.bodyMedium)
+    Text(stringResource(R.string.legal_privacy_sec3), style = MaterialTheme.typography.bodyMedium)
+    Text(stringResource(R.string.legal_privacy_sec4), style = MaterialTheme.typography.bodyMedium)
 }
 
 @Composable
 private fun TermsOfServiceBody() {
-    Text("Terms of Service", style = MaterialTheme.typography.headlineMedium)
+    Text(stringResource(R.string.legal_terms_title), style = MaterialTheme.typography.headlineMedium)
     Text(
-        "ShelfMind — Pantry & Expiry Companion",
+        stringResource(R.string.legal_terms_subtitle),
         style = MaterialTheme.typography.hintItalic,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
-    Text(
-        "1. Kitchen Guidance & Food Safety\n" +
-            "ShelfMind provides shelf-life estimates, FIFO sorting, OCR date extraction, and local meal " +
-            "suggestions as organizational aids only. Always inspect food visually and by smell, and follow " +
-            "official food safety guidelines before consuming perishable items.",
-        style = MaterialTheme.typography.bodyMedium,
-    )
-    Text(
-        "2. Your Ownership & Open Source\n" +
-            "ShelfMind is open-source software licensed under the Apache License, Version 2.0. You retain " +
-            "full ownership of your pantry data and may export or delete it at any time.",
-        style = MaterialTheme.typography.bodyMedium,
-    )
-    Text(
-        "3. Optional Plans & Cloud Services\n" +
-            "Core tracking remains free with zero item caps. Optional Pro upgrades and cloud backup, when " +
-            "enabled on Google Play, are governed by Google Play billing and refund policies.",
-        style = MaterialTheme.typography.bodyMedium,
-    )
+    Text(stringResource(R.string.legal_terms_sec1), style = MaterialTheme.typography.bodyMedium)
+    Text(stringResource(R.string.legal_terms_sec2), style = MaterialTheme.typography.bodyMedium)
+    Text(stringResource(R.string.legal_terms_sec3), style = MaterialTheme.typography.bodyMedium)
 }
 
 @Composable
 private fun OpenSourceLicensesBody(engineName: String) {
-    Text("Open-Source Licenses", style = MaterialTheme.typography.headlineMedium)
+    Text(stringResource(R.string.legal_licenses_title), style = MaterialTheme.typography.headlineMedium)
     Text(
-        "ShelfMind ${BuildConfig.VERSION_NAME} · ${DistributionInfo.CHANNEL}",
+        stringResource(R.string.legal_licenses_subtitle_format, BuildConfig.VERSION_NAME, DistributionInfo.CHANNEL),
         style = MaterialTheme.typography.hintItalic,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
     Text(
-        "• ShelfMind Application Source — Apache License 2.0\n" +
-            "• Jetpack Compose, Material 3, Room, DataStore, Glance, CameraX & WorkManager — Apache 2.0\n" +
-            "• Kotlin Coroutines & kotlinx.serialization — Apache 2.0\n" +
-            "• Active Vision Engine: $engineName\n" +
-            "• FOSS OCR & Barcodes: Tesseract4Android & ZXing Core — Apache 2.0\n" +
-            "• Typography: Newsreader & Atkinson Hyperlegible — SIL Open Font License (OFL 1.1)",
+        stringResource(R.string.legal_licenses_body_format, engineName),
         style = MaterialTheme.typography.bodyMedium,
     )
 }

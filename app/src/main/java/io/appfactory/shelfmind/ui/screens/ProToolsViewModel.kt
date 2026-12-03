@@ -1,11 +1,13 @@
 package io.appfactory.shelfmind.ui.screens
 
+import android.content.Context
 import android.graphics.Bitmap
 import android.net.Uri
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.appfactory.shelfmind.AppContainer
+import io.appfactory.shelfmind.R
 import io.appfactory.shelfmind.domain.BatchCandidate
 import io.appfactory.shelfmind.domain.BatchVisionParser
 import io.appfactory.shelfmind.domain.ChefPlan
@@ -17,6 +19,7 @@ import io.appfactory.shelfmind.domain.model.ChefFilter
 import io.appfactory.shelfmind.domain.model.PantryItem
 import io.appfactory.shelfmind.domain.model.StorageZone
 import io.appfactory.shelfmind.platform.ImageBitmapUtils
+import io.appfactory.shelfmind.platform.LocalizedStrings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -79,11 +82,13 @@ class ProToolsViewModel(
                     ImageBitmapUtils.decodeUprightBitmapFromUri(container.appContext, uri)
                 }
                 if (bitmap == null) {
-                    _state.update { it.copy(message = "Could not open that photo") }
+                    val msg = LocalizedStrings.get(container.appContext, R.string.pro_msg_open_photo_failed)
+                    _state.update { it.copy(message = msg) }
                 } else {
                     val out = container.visionEngine.analyzeBitmap(bitmap, withText = true)
+                    val localized = LocalizedStrings.localizedContext(container.appContext)
                     _state.update { s ->
-                        val next = applyScannedOcr(s, out.rawText, target, catalog)
+                        val next = applyScannedOcr(localized, s, out.rawText, target, catalog)
                         savedStateHandle[KEY_RECEIPT_TEXT] = next.receiptRawText
                         savedStateHandle[KEY_BATCH_TEXT] = next.batchText
                         next
@@ -116,11 +121,12 @@ class ProToolsViewModel(
                     }
                 repo.addAll(items)
                 savedStateHandle[KEY_BATCH_TEXT] = ""
+                val msg = LocalizedStrings.get(container.appContext, R.string.pro_msg_batch_added_format, items.size)
                 _state.update {
                     it.copy(
                         batchText = "",
                         batchPreview = emptyList(),
-                        message = "Added ${items.size} item(s) to shelf",
+                        message = msg,
                     )
                 }
             } finally {
@@ -178,11 +184,13 @@ class ProToolsViewModel(
                     }
                 repo.addAll(items)
                 savedStateHandle[KEY_RECEIPT_TEXT] = ""
+                val msg =
+                    LocalizedStrings.get(container.appContext, R.string.pro_msg_receipt_imported_format, items.size)
                 _state.update {
                     it.copy(
                         receiptRawText = "",
                         receiptPreview = emptyList(),
-                        message = "Imported ${items.size} item(s) from receipt",
+                        message = msg,
                     )
                 }
             } finally {
@@ -195,7 +203,7 @@ class ProToolsViewModel(
         savedStateHandle[KEY_CHEF_FILTER] = filter.name
         val items = repo.activeSnapshot()
         val plans = withContext(Dispatchers.Default) { RescueChef.suggestPlans(items, filter = filter) }
-        val msg = if (plans.isEmpty()) "Add some food first and the chef will rescue it" else null
+        val msg = if (plans.isEmpty()) LocalizedStrings.get(container.appContext, R.string.pro_msg_chef_empty) else null
         _state.update { it.copy(chefFilter = filter, plans = plans, message = msg) }
     }
 
@@ -207,10 +215,12 @@ class ProToolsViewModel(
         val items = repo.activeSnapshot()
         val activeFilter = _state.value.chefFilter
         val refreshed = withContext(Dispatchers.Default) { RescueChef.suggestPlans(items, filter = activeFilter) }
+        val msg =
+            LocalizedStrings.get(container.appContext, R.string.pro_msg_chef_rescued_format, count, plan.title)
         _state.update {
             it.copy(
                 plans = refreshed,
-                message = "Rescued $count item(s) with ${plan.title}!",
+                message = msg,
             )
         }
     }
@@ -247,6 +257,7 @@ private fun restoreProToolsState(handle: SavedStateHandle, catalog: StaplesCatal
 }
 
 private fun applyScannedOcr(
+    context: Context,
     state: ProToolsUiState,
     rawText: String,
     target: ProPhotoTarget,
@@ -256,9 +267,9 @@ private fun applyScannedOcr(
         val candidates = BatchVisionParser.fromOcrFrame(rawText, catalog, state.batchZone)
         val msg =
             if (candidates.isEmpty()) {
-                "No known staples spotted in photo — type or pick a haul preset"
+                context.getString(R.string.pro_msg_batch_no_staples)
             } else {
-                "Spotted ${candidates.size} staple(s) from photo"
+                context.getString(R.string.pro_msg_batch_spotted_format, candidates.size)
             }
         state.copy(batchPreview = candidates, message = msg)
     }
@@ -266,9 +277,9 @@ private fun applyScannedOcr(
         val lines = ReceiptParser.parse(rawText, catalog)
         val msg =
             if (lines.isEmpty()) {
-                "No priced receipt lines found — adjust or paste receipt text"
+                context.getString(R.string.pro_msg_receipt_no_lines)
             } else {
-                "Parsed ${lines.size} item(s) from receipt photo"
+                context.getString(R.string.pro_msg_receipt_parsed_format, lines.size)
             }
         state.copy(
             receiptRawText = rawText,

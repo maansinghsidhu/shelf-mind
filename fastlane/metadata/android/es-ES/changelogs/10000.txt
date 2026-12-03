@@ -1,0 +1,7 @@
+ShelfMind v1.0.0:
+• Control offline ilimitado para Nevera, Congelador y Despensa
+• Escáner de códigos offline con memoria local y base de 144 básicos
+• Línea FIFO, lista de reposición, exportación JSON/CSV y widget Glance Usar hoy
+• Avisos interactivos (Consumido, Congelar +30d, Añadir a la lista)
+• HUD dual, escaneo por lote/foto, Chef de Rescate e importador de tickets (Pro + Vista previa)
+• Copia opcional con Google/correo y borrado de cuenta (Play)

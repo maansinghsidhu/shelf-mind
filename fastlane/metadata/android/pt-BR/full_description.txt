@@ -1,0 +1,25 @@
+Pare de jogar comida esquecida fora. O ShelfMind é um gerenciador tranquilo e offline para geladeira, freezer e despensa, feito para ajudar você a usar o que compra antes que estrague.
+
+Seja com hortaliças na geladeira, estoques no freezer ou itens secos na despensa, o ShelfMind organiza tudo em ordem clara de urgência PEPS/FIFO (primeiro que entra, primeiro que sai).
+
+GRÁTIS PARA SEMPRE — ZERO LIMITES DE ITENS
+• Itens e zonas ilimitados: Controle compras na Geladeira, Freezer e Despensa sem bloqueios nem limites.
+• Código de barras offline e memória local: Leia códigos EAN/UPC na hora com memória local e base embutida de 144 itens essenciais.
+• Linha do tempo FIFO e reposição: Veja prioridades de Usar hoje, 48h e Esta semana e preencha sua lista de compras ao consumir um item.
+• Posse total dos dados: Exporte e restaure todo o seu inventário a qualquer momento em JSON ou CSV portáteis.
+
+SHELFMIND PRO (UPGRADE OPCIONAL E PRÉVIA NO APP)
+• HUD de visão dupla ao vivo: Leia o código de barras e datas impressas (BEST BY, EXP, MHD, BB) juntos com destaques em AR.
+• Scanner de foto e lote rápido: Extraia datas de fotos de embalagens ou registre toda a compra da semana em segundos.
+• Chef de Resgate no dispositivo: Sugestões práticas de refeições com seus ingredientes que vencem em 48h, calculadas localmente.
+• Importador de cupom fiscal: Analise notas de mercado no próprio aparelho para abastecer a despensa sem digitar tudo.
+
+RECURSOS NATIVOS DO ANDROID
+• Widget Glance redimensionável: Confira itens de Usar hoje e 48h direto na tela inicial.
+• Ações em notificações: Toque em Marcar consumido, Mover para o freezer (+30d) ou Readicionar à lista direto no alerta.
+• Atalhos e compartilhamento: Segure o ícone do app para Escanear ou abrir o Chef de Resgate, ou compartilhe fotos e textos no ShelfMind.
+
+PRIVACIDADE E CONTA OPCIONAL
+• Sem barreira de login: Comece a usar em segundos sem criar conta.
+• Backup opcional na nuvem (Google Play): Entre com Google ou e-mail se quiser sincronizar e exclua a conta quando desejar em Ajustes.
+• Zero anúncios e opção 100% FOSS: Sem SDKs de propaganda, sem telemetria e com build offline para F-Droid.

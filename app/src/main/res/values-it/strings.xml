@@ -1,0 +1,495 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ShelfMind</string>
+    <string name="widget_description">Alimenti da usare oggi ed entro 48 ore</string>
+    <string name="shortcut_scan">Scansiona</string>
+    <string name="shortcut_chef">Chef Salva-Cibo</string>
+
+    <!-- Navigation Tabs -->
+    <string name="nav_shelf">Dispensa</string>
+    <string name="nav_add">Aggiungi</string>
+    <string name="nav_chef">Chef</string>
+    <string name="nav_restock">Spesa</string>
+    <string name="nav_settings">Impostaz.</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="action_back">Indietro</string>
+    <string name="action_cancel">Annulla</string>
+    <string name="action_continue">Continua</string>
+    <string name="action_delete">Elimina</string>
+    <string name="action_done">Fatto</string>
+    <string name="action_not_now">Non ora</string>
+    <string name="action_restore">Ripristina</string>
+    <string name="action_undo">Annulla</string>
+    <string name="zone_all">Tutto</string>
+
+    <!-- Storage Zones -->
+    <string name="zone_fridge">Frigorifero</string>
+    <string name="zone_freezer">Freezer</string>
+    <string name="zone_pantry">Dispensa</string>
+
+    <!-- Freshness Buckets -->
+    <string name="bucket_use_today">Usare oggi e scaduti</string>
+    <string name="bucket_next_48h">Prossime 48 ore</string>
+    <string name="bucket_this_week">Questa settimana</string>
+    <string name="bucket_fresh">Freschi e in scorta</string>
+
+    <!-- Freshness Labels & Arc -->
+    <string name="freshness_expired_days_ago_format">Scaduto %1$d giorni fa</string>
+    <string name="freshness_expired_yesterday">Scaduto ieri</string>
+    <string name="freshness_use_today">Usa oggi</string>
+    <string name="freshness_tomorrow">Domani</string>
+    <string name="freshness_days_left_format">%1$d giorni rimasti</string>
+    <string name="freshness_arc_days_format">%1$dg</string>
+    <string name="freshness_arc_days_max">99+g</string>
+    <string name="freshness_arc_cd_expired">Scaduto</string>
+    <string name="freshness_arc_cd_remaining_format">Freschezza: %1$s rimanenti</string>
+    <string name="freshness_arc_cd_format">Freschezza: %1$s</string>
+    <string name="swipe_release_to_consume">Rilascia per consumare</string>
+    <string name="swipe_to_consume">Scorri per consumare</string>
+
+    <!-- Categories -->
+    <string name="category_general">Generale</string>
+    <string name="category_produce">Ortofrutta</string>
+    <string name="category_dairy">Latticini</string>
+    <string name="category_eggs">Uova</string>
+    <string name="category_bakery">Panetteria</string>
+    <string name="category_frozen">Surgelati</string>
+    <string name="category_grains">Cereali</string>
+    <string name="category_meat">Carne</string>
+    <string name="category_seafood">Pesce</string>
+    <string name="category_canned">In scatola</string>
+    <string name="category_condiments">Condimenti</string>
+    <string name="category_snacks">Snack</string>
+    <string name="category_spices">Spezie</string>
+    <string name="category_beverages">Bevande</string>
+    <string name="category_leftovers">Avanzi</string>
+
+    <!-- Sample Pantry & Demo Bench Items -->
+    <string name="demo_barcode_whole_milk">Latte intero</string>
+    <string name="demo_barcode_greek_yogurt">Yogurt greco</string>
+    <string name="demo_barcode_large_eggs">Uova grandi</string>
+    <string name="demo_barcode_sourdough_bread">Pane a lievitazione naturale</string>
+    <string name="demo_barcode_rolled_oats">Fiocchi d\'avena</string>
+    <string name="sample_item_baby_spinach">Spinacini baby</string>
+    <string name="sample_item_whole_milk">Latte intero</string>
+    <string name="sample_item_large_eggs">Uova grandi</string>
+    <string name="sample_item_sourdough_loaf">Pagnotta integrale</string>
+    <string name="sample_item_frozen_blueberries">Mirtilli surgelati</string>
+    <string name="sample_item_rolled_oats">Fiocchi d\'avena</string>
+    <string name="haul_preset_dairy_run">Spesa latticini</string>
+    <string name="haul_preset_produce_bag">Borsa ortofrutta</string>
+    <string name="haul_preset_freezer_restock">Scorta freezer</string>
+
+    <!-- Chef Filters -->
+    <string name="chef_filter_all">Tutte</string>
+    <string name="chef_filter_quick">Veloci &lt;=15m</string>
+    <string name="chef_filter_vegetarian">Vegetariano</string>
+    <string name="chef_filter_one_pan">Padella unica</string>
+
+    <!-- Theme Modes -->
+    <string name="theme_system">Sistema</string>
+    <string name="theme_light">Chiaro</string>
+    <string name="theme_dark">Scuro</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">Predefinito di sistema</string>
+    <string name="settings_language_title">Lingua</string>
+    <string name="settings_language_change">Cambia</string>
+    <string name="settings_language_dialog_title">Scegli lingua</string>
+
+    <!-- Auth Providers & Cloud Sync Status -->
+    <string name="auth_provider_offline">Offline</string>
+    <string name="auth_provider_preview">Sessione anteprima</string>
+    <string name="auth_provider_google">Google</string>
+    <string name="auth_provider_email">E-mail</string>
+    <string name="sync_status_ready">Pronto</string>
+    <string name="sync_status_syncing">Sincronizzazione</string>
+    <string name="sync_status_synced">Sincronizzato</string>
+    <string name="sync_status_error">Richiede attenzione</string>
+    <string name="sync_status_offline_only">Solo offline</string>
+
+    <!-- Billing Plans -->
+    <string name="plan_monthly_title">Mensile</string>
+    <string name="plan_monthly_price">$2.99 / mese</string>
+    <string name="plan_monthly_subtitle">Accesso mensile flessibile</string>
+    <string name="plan_yearly_title">Annuale</string>
+    <string name="plan_yearly_price">$19.99 / anno</string>
+    <string name="plan_yearly_badge" formatted="false">Risparmia 44%</string>
+    <string name="plan_yearly_subtitle">Solo $1.67 / mese con fatturazione annuale</string>
+    <string name="plan_lifetime_title">A vita</string>
+    <string name="plan_lifetime_price">$39.99 una tantum</string>
+    <string name="plan_lifetime_badge">Una tantum</string>
+    <string name="plan_lifetime_subtitle">Paga una volta, tieni ShelfMind Pro per sempre</string>
+
+    <!-- AppRoot & Pro Preview Sheet -->
+    <string name="app_engine_free">Solo codici a barre (Gratis)</string>
+    <string name="pro_sheet_title">ShelfMind Pro</string>
+    <string name="pro_sheet_bullet_hud">• HUD doppio dal vivo: codice a barre + date BEST BY / EXP / MHD / BB insieme</string>
+    <string name="pro_sheet_bullet_batch">• Scanner multiplo da foto e borse con stima durata per zona</string>
+    <string name="pro_sheet_bullet_chef">• Chef Salva-Cibo sul dispositivo con ricette prioritarie 48h e sostituzioni</string>
+    <string name="pro_sheet_bullet_receipt">• Importatore di scontrini da foto o testo nella dispensa</string>
+    <string name="pro_sheet_free_note">La versione gratuita resta illimitata: nessun limite di articoli.</string>
+    <string name="pro_sheet_btn_enable">Attiva anteprima Pro</string>
+    <string name="pro_sheet_btn_compare">Confronta piani e prezzi</string>
+    <string name="pro_locked_btn_preview">Anteprima Pro</string>
+
+    <!-- Shelf Screen -->
+    <string name="shelf_title">Il tuo scaffale</string>
+    <string name="shelf_subtitle_format">%1$d tracciati · illimitati · ordine FIFO</string>
+    <string name="shelf_search_placeholder">Cerca cibo o categoria</string>
+    <string name="shelf_stat_use_today">Usa oggi</string>
+    <string name="shelf_stat_within_48h">Entro 48h</string>
+    <string name="shelf_stat_this_week">Questa sett.</string>
+    <string name="shelf_bucket_header_format">%1$s (%2$d)</string>
+    <string name="shelf_empty_first_title">Uno scaffale calmo e vuoto</string>
+    <string name="shelf_empty_filtered_title">Nessun risultato per questi filtri</string>
+    <string name="shelf_empty_first_body">Aggiungi il primo alimento con codice a barre, foto o inserimento rapido. Nessun account né limiti.</string>
+    <string name="shelf_empty_filtered_body">Prova a svuotare la ricerca o cambiare zona.</string>
+    <string name="shelf_btn_add_food">Aggiungi cibo</string>
+    <string name="shelf_btn_load_sample">Carica cucina d\'esempio</string>
+    <string name="shelf_btn_clear_filters">Rimuovi filtri</string>
+    <string name="shelf_item_meta_format">%1$s · %2$s</string>
+    <string name="shelf_item_meta_qty_format">%1$s · %2$s · x%3$d</string>
+    <string name="shelf_cd_consume_format">Consuma %1$s</string>
+    <string name="shelf_cd_more_format">Altre opzioni per %1$s</string>
+    <string name="shelf_menu_edit">Modifica dettagli</string>
+    <string name="shelf_menu_freeze">Sposta in Freezer +30g</string>
+    <string name="shelf_menu_readd">Riaggiungi alla spesa</string>
+    <string name="shelf_recently_finished">Terminati di recente</string>
+    <string name="shelf_edit_title">Modifica articolo</string>
+    <string name="shelf_field_name">Nome</string>
+    <string name="shelf_field_name_error">Dai un nome a questo articolo</string>
+    <string name="shelf_btn_save_changes">Salva modifiche</string>
+    <string name="shelf_btn_freezer_30d">Freezer +30g</string>
+    <string name="shelf_btn_consume">Consuma</string>
+    <string name="shelf_btn_delete_item">Elimina articolo</string>
+    <string name="shelf_expires_format">Scade il %1$s</string>
+    <string name="shelf_delta_minus_1d">-1g</string>
+    <string name="shelf_delta_plus_days_format">+%1$dg</string>
+    <string name="shelf_quantity_format">Quantità %1$d</string>
+    <string name="shelf_cd_decrease_qty">Diminuisci quantità</string>
+    <string name="shelf_cd_increase_qty">Aumenta quantità</string>
+
+    <!-- Shelf ViewModel Messages -->
+    <string name="shelf_snack_consumed_format">%1$s consumato · aggiunto alla lista spesa</string>
+    <string name="shelf_snack_restored_format">%1$s ripristinato in %2$s</string>
+    <string name="shelf_snack_frozen_format">%1$s spostato in freezer (+30g)</string>
+    <string name="shelf_snack_updated_format">%1$s aggiornato</string>
+    <string name="shelf_snack_readded">Aggiunto alla lista della spesa</string>
+    <string name="shelf_snack_loaded_samples_format">%1$d articoli di esempio caricati</string>
+
+    <!-- Scan / Add Screen & Scanner Components -->
+    <string name="scan_title">Aggiungi cibo</string>
+    <string name="scan_section_batch_receipt">Lotti e scontrini</string>
+    <string name="scan_section_demo_bench">Prova senza fotocamera</string>
+    <string name="scan_hud_title_pro">HUD Visione Doppia</string>
+    <string name="scan_hud_title_free">Scanner Codici a Barre</string>
+    <string name="scan_hud_subtitle_pro">Legge codici a barre e date stampate BEST BY / EXP / MHD / BB simultaneamente.</string>
+    <string name="scan_hud_subtitle_free" formatted="false">Inquadra un codice a barre o scegli una foto dell\'etichetta. Funziona al 100% offline.</string>
+    <string name="scan_camera_unavailable">Fotocamera non disponibile qui: usa una foto dalla galleria o il banco demo sotto.</string>
+    <string name="scan_btn_close_camera">Chiudi fotocamera</string>
+    <string name="scan_btn_live_camera">Fotocamera live</string>
+    <string name="scan_btn_photo">Foto</string>
+    <string name="scan_engine_footer_format">Motore: %1$s · %2$d fotogrammi</string>
+    <string name="scan_engine_footer_locked_format">Motore: %1$s · %2$d fotogrammi · Doppio blocco!</string>
+    <string name="scan_chip_barcode_label">Codice</string>
+    <string name="scan_chip_barcode_scanning">scansione…</string>
+    <string name="scan_chip_date_label">Data</string>
+    <string name="scan_chip_date_hunting">ricerca…</string>
+    <string name="scan_chip_format">%1$s: %2$s</string>
+    <string name="scan_cd_resume_camera">Riprendi fotocamera</string>
+    <string name="scan_cd_pause_camera">Metti in pausa</string>
+    <string name="scan_cd_torch">Torcia</string>
+    <string name="scan_demo_title">Banco Demo Codice / Scadenza</string>
+    <string name="scan_demo_subtitle">Prova il riconoscimento di codici e date senza fotocamera.</string>
+    <string name="scan_demo_barcode_chip_format">%1$s %2$s</string>
+    <string name="scan_field_barcode_number">Numero codice a barre</string>
+    <string name="scan_btn_lookup">Cerca</string>
+    <string name="scan_draft_title">Nuovo articolo</string>
+    <string name="scan_draft_staple_chip_format">%1$s · %2$s</string>
+    <string name="scan_cd_decrease_expiry">Riduci scadenza di un giorno</string>
+    <string name="scan_cd_increase_expiry">Aumenta scadenza di un giorno</string>
+    <string name="scan_btn_save_shelf">Salva sullo scaffale</string>
+    <string name="scan_batch_title">Scanner multiplo borsa e dispensa</string>
+    <string name="scan_batch_locked_body">Scansiona una foto della spesa o incolla la lista. Ogni alimento ottiene una stima per zona.</string>
+    <string name="scan_batch_field_items">Articoli (separati da virgola o riga)</string>
+    <string name="scan_batch_chip_format">%1$s · %2$dg</string>
+    <string name="scan_btn_scan_photo">Scansiona foto</string>
+    <string name="scan_btn_add_items_format">Aggiungi %1$d articoli</string>
+    <string name="scan_receipt_locked_title">Importatore scontrino-dispensa</string>
+    <string name="scan_receipt_locked_body">Scansiona la foto di uno scontrino o incolla il testo per caricare la spesa in un tocco.</string>
+    <string name="scan_receipt_title">Scontrino in Dispensa</string>
+    <string name="scan_receipt_field_text">Testo dello scontrino</string>
+    <string name="scan_btn_demo_receipt">Scontrino demo</string>
+    <string name="scan_btn_import_items_format">Importa %1$d articoli</string>
+    <string name="scan_receipt_line_format">%1$s (%2$dg)</string>
+    <string name="scan_cd_remove_item_format">Rimuovi %1$s</string>
+
+    <!-- Scan & ProTools ViewModel Messages -->
+    <string name="scan_note_personal_memory">Riconosciuto dalla tua memoria personale dei codici</string>
+    <string name="scan_note_staples_dict">Riconosciuto dal dizionario integrato degli alimenti</string>
+    <string name="scan_note_unknown_barcode">Nuovo codice — dagli un nome una volta e ShelfMind lo ricorderà</string>
+    <string name="scan_note_parsed_date_format">Letto \"%1$s\" %2$s dall\'etichetta</string>
+    <string name="scan_note_parsed_date_default_keyword">data</string>
+    <string name="scan_msg_open_image_failed">Impossibile aprire questa immagine</string>
+    <string name="scan_msg_no_barcode_or_date">Nessun codice o data rilevata nella foto</string>
+    <string name="scan_msg_name_required">Inserisci prima un nome</string>
+    <string name="scan_msg_saved_format">%1$s salvato in %2$s</string>
+    <string name="pro_msg_open_photo_failed">Impossibile aprire questa foto</string>
+    <string name="pro_msg_batch_added_format">%1$d articolo/i aggiunti allo scaffale</string>
+    <string name="pro_msg_receipt_imported_format">%1$d articolo/i importati dallo scontrino</string>
+    <string name="pro_msg_chef_empty">Aggiungi prima del cibo e lo chef lo salverà</string>
+    <string name="pro_msg_chef_rescued_format">%1$d articolo/i salvati con %2$s!</string>
+    <string name="pro_msg_batch_no_staples">Nessun alimento noto trovato nella foto — scrivi o scegli un preset</string>
+    <string name="pro_msg_batch_spotted_format">%1$d alimento/i trovati nella foto</string>
+    <string name="pro_msg_receipt_no_lines">Nessuna riga con prezzo trovata — modifica o incolla il testo</string>
+    <string name="pro_msg_receipt_parsed_format">%1$d articolo/i letti dalla foto dello scontrino</string>
+
+    <!-- Chef Screen -->
+    <string name="chef_title">Chef Salva-Cibo</string>
+    <string name="chef_subtitle_format">%1$d articolo/i da salvare entro 48h. Ricette create sul dispositivo — zero internet.</string>
+    <string name="chef_locked_title">Chef Salva-Cibo IA sul dispositivo</string>
+    <string name="chef_locked_body">Ricette antispreco passo passo per gli ingredienti in scadenza entro 48h, con sostituzioni.</string>
+    <string name="chef_btn_compose">Crea ricette salva-cibo</string>
+    <string name="chef_empty_hint">Tocca sopra per trasformare gli ingredienti in scadenza in cena.</string>
+    <string name="chef_prep_minutes_format">%1$d min</string>
+    <string name="chef_uses_format">Usa: %1$s</string>
+    <string name="chef_step_format">%1$d. %2$s</string>
+    <string name="chef_substitutions_title">Sostituzioni dispensa offline</string>
+    <string name="chef_substitution_bullet_format">• %1$s</string>
+    <string name="chef_btn_cooked">Cucinato! Segna articoli come consumati</string>
+
+    <!-- Grocery / Restock Screen -->
+    <string name="grocery_title">Lista della spesa</string>
+    <string name="grocery_subtitle">I cibi consumati finiscono qui automaticamente. Tocca Rifornisci per rimetterli in dispensa.</string>
+    <string name="grocery_share_title">Condividi lista della spesa</string>
+    <string name="grocery_share_failed">Nessuna app disponibile per condividere la lista</string>
+    <string name="grocery_restocked_format">%1$s rifornito in %2$s</string>
+    <string name="grocery_btn_clear_checked">Pulisci selezionati</string>
+    <string name="grocery_empty_title">Una lista della spesa calma e vuota</string>
+    <string name="grocery_empty_body">Gli articoli che consumi dallo scaffale arrivano qui automaticamente.</string>
+    <string name="grocery_field_add">Aggiungi alla lista</string>
+    <string name="grocery_btn_add">Aggiungi</string>
+    <string name="grocery_cd_restock_format">Rifornisci %1$s</string>
+    <string name="grocery_btn_restock">Rifornisci</string>
+
+    <!-- Auth Screen & ViewModel -->
+    <string name="auth_btn_continue_offline">Continua offline</string>
+    <string name="auth_hero_sign_in_title">Sincronizza il tuo scaffale</string>
+    <string name="auth_hero_create_title">Crea il tuo account dispensa</string>
+    <string name="auth_hero_reauth_title">Verifica l\'accesso</string>
+    <string name="auth_hero_sign_in_subtitle">Accedi facoltativamente per salvare dispensa, spesa e codici tra dispositivi.</string>
+    <string name="auth_hero_create_subtitle">ShelfMind funziona sempre offline senza limiti. Aggiungi un account cloud quando vuoi.</string>
+    <string name="auth_hero_reauth_subtitle">Verifica la tua identità prima che ShelfMind elimini backup cloud e account.</string>
+    <string name="auth_tab_sign_in">Accedi</string>
+    <string name="auth_tab_create_account">Crea account</string>
+    <string name="auth_btn_google">Continua con Google</string>
+    <string name="auth_btn_google_reauth">Verifica con Google</string>
+    <string name="auth_divider_or_email">oppure con e-mail</string>
+    <string name="auth_field_display_name">Nome visualizzato (opzionale)</string>
+    <string name="auth_field_email">Indirizzo e-mail</string>
+    <string name="auth_confirm_password_for_format">Conferma password per %1$s</string>
+    <string name="auth_field_password">Password</string>
+    <string name="auth_password_hint">Almeno 6 caratteri</string>
+    <string name="auth_cd_show_password">Mostra password</string>
+    <string name="auth_cd_hide_password">Nascondi password</string>
+    <string name="auth_btn_forgot_password">Password dimenticata?</string>
+    <string name="auth_btn_sign_in_email">Accedi con e-mail</string>
+    <string name="auth_btn_create_account">Crea account</string>
+    <string name="auth_btn_verify_delete">Verifica ed elimina account</string>
+    <string name="auth_btn_continue_without">Continua senza account</string>
+    <string name="auth_btn_cancel_deletion">Annulla eliminazione</string>
+    <string name="auth_msg_signed_in_synced">Accesso effettuato e backup cloud sincronizzato</string>
+    <string name="auth_msg_signed_in_retry">Accesso effettuato; la sincronizzazione riproverà online</string>
+    <string name="auth_msg_account_deleted">Account e dati cloud eliminati. La dispensa locale resta offline.</string>
+    <string name="auth_err_invalid_email">Inserisci un indirizzo e-mail valido.</string>
+    <string name="auth_err_empty_password">Inserisci la tua password.</string>
+    <string name="auth_err_short_password">La password deve avere almeno 6 caratteri.</string>
+    <string name="auth_err_google_signin">Impossibile completare l\'accesso con Google.</string>
+    <string name="auth_err_email_signin">Impossibile accedere con e-mail.</string>
+    <string name="auth_err_create_account">Impossibile creare l\'account.</string>
+    <string name="auth_err_reset_enter_email">Inserisci la tua e-mail sopra per ricevere il link di ripristino.</string>
+    <string name="auth_info_reset_sent_format">Istruzioni di ripristino inviate a %1$s.</string>
+    <string name="auth_err_reset_failed">Impossibile inviare l\'e-mail di ripristino.</string>
+    <string name="auth_err_reauth_failed">Verifica non riuscita. Controlla i dati e riprova.</string>
+
+    <!-- Subscription Screen & ViewModel -->
+    <string name="sub_title">Piani e ShelfMind Pro</string>
+    <string name="sub_badge_pro">ShelfMind Pro</string>
+    <string name="sub_badge_free">Piano Gratis</string>
+    <string name="sub_hero_pro_title">Tutta l\'intelligenza in cucina sbloccata</string>
+    <string name="sub_hero_free_title">Gratis illimitato per sempre</string>
+    <string name="sub_hero_pro_body">HUD doppio, scan multiplo, Chef Salva-Cibo e import scontrini attivi sul dispositivo.</string>
+    <string name="sub_hero_free_body">Nessun limite di articoli, zero pubblicità. Passa a Pro quando vuoi per OCR e Chef.</string>
+    <string name="sub_matrix_title">Gratis vs. Pro</string>
+    <string name="sub_matrix_col_capability">Funzionalità</string>
+    <string name="sub_matrix_col_free">Gratis</string>
+    <string name="sub_matrix_col_pro">Pro</string>
+    <string name="sub_matrix_val_unlimited">Illimitati</string>
+    <string name="sub_matrix_val_included">Incluso</string>
+    <string name="sub_matrix_val_barcode_only">Solo codice</string>
+    <string name="sub_matrix_val_full_hud">HUD completo</string>
+    <string name="sub_matrix_val_none">—</string>
+    <string name="sub_row_items">Articoli Dispensa, Frigo e Freezer</string>
+    <string name="sub_row_barcodes">Codici offline + 144 alimenti base</string>
+    <string name="sub_row_fifo">Ordine FIFO, avvisi e widget Glance</string>
+    <string name="sub_row_backup">Backup portatile JSON e CSV</string>
+    <string name="sub_row_hud">HUD Visione Doppia (Codice + Scadenza)</string>
+    <string name="sub_row_batch">Scanner multiplo da foto e borse</string>
+    <string name="sub_row_chef">Chef Salva-Cibo locale (piani 48h)</string>
+    <string name="sub_row_receipt">Importatore scontrini da foto e testo</string>
+    <string name="sub_choose_plan">Scegli un piano</string>
+    <string name="sub_cta_pro_active">ShelfMind Pro è attivo</string>
+    <string name="sub_cta_preview_settings">Anteprima Pro in Impostazioni</string>
+    <string name="sub_cta_continue_format">Continua con %1$s · %2$s</string>
+    <string name="sub_btn_restore">Ripristina acquisti</string>
+    <string name="sub_btn_manage_play">Gestisci su Play</string>
+    <string name="sub_footer_note">Annulla quando vuoi su Google Play. Tutti i dati restano tuoi offline.</string>
+    <string name="sub_msg_already_pro">ShelfMind Pro è già attivo su questo dispositivo.</string>
+    <string name="sub_msg_foss_preview">Le versioni FOSS non includono Play Billing. Prova gli strumenti Pro in Impostazioni → Sviluppatore e Anteprima.</string>
+    <string name="sub_msg_checkout_starting_format">Avvio acquisto Play Store per %1$s…</string>
+    <string name="sub_msg_checkout_soon">Il pagamento Google Play aprirà presto. Prova ogni strumento Pro in Impostazioni → Sviluppatore e Anteprima.</string>
+    <string name="sub_msg_restored_pro">Accesso a ShelfMind Pro ripristinato.</string>
+    <string name="sub_msg_restored_free">Acquisti verificati — attualmente sul Piano Gratis.</string>
+    <string name="sub_msg_restore_failed">Impossibile verificare gli acquisti ora. Riprova.</string>
+    <string name="sub_msg_no_play_store">Apri Google Play Store → Pagamenti e abbonamenti per gestire i piani.</string>
+
+    <!-- Settings Screen, Sections & ViewModel -->
+    <string name="settings_title">Impostazioni</string>
+    <string name="settings_foss_card_title" formatted="false">100% Offline e Privato (FOSS)</string>
+    <string name="settings_foss_vault_title">Archivio cucina sul dispositivo</string>
+    <string name="settings_foss_vault_body">Zero permessi internet, zero servizi Google e zero tracciamento. Usa il backup JSON o CSV qui sotto quando vuoi.</string>
+    <string name="settings_account_card_title">Account e Backup Cloud</string>
+    <string name="settings_account_signed_out_title">Backup cloud gratuito opzionale</string>
+    <string name="settings_account_signed_out_body" formatted="false">ShelfMind funziona 100% offline. Accedi con Google o e-mail per sincronizzare tra dispositivi.</string>
+    <string name="settings_btn_sign_in_create">Accedi o crea account</string>
+    <string name="settings_sync_details_format">Ultima sincronizzazione %1$s · %2$d articoli · %3$s</string>
+    <string name="settings_sync_ready_format">Accesso con %1$s · Tocca Sincronizza ora per il backup</string>
+    <string name="settings_btn_sync_now">Sincronizza ora</string>
+    <string name="settings_btn_log_out">Esci</string>
+    <string name="settings_btn_delete_account">Elimina account</string>
+    <string name="settings_deleting_account">Eliminazione account…</string>
+    <string name="settings_plan_card_title">Abbonamento e Piano</string>
+    <string name="settings_plan_pro_title">ShelfMind Pro attivo</string>
+    <string name="settings_plan_free_title">Piano Gratis (Articoli illimitati)</string>
+    <string name="settings_plan_pro_body">HUD doppio, Scanner multiplo, Chef Salva-Cibo e Import scontrini sbloccati.</string>
+    <string name="settings_plan_free_body">Passa a Pro quando vuoi per HUD doppio, Chef Salva-Cibo e lotti.</string>
+    <string name="settings_tier_pro">PRO</string>
+    <string name="settings_tier_free">GRATIS</string>
+    <string name="settings_btn_manage_plan">Gestisci piano e confronta funzioni</string>
+    <string name="settings_prefs_card_title">Preferenze App</string>
+    <string name="settings_theme_label">Tema</string>
+    <string name="settings_default_zone_label">Zona predefinita</string>
+    <string name="settings_alerts_title">Avvisi giornalieri di scadenza</string>
+    <string name="settings_alerts_subtitle">Azioni: Consumato, Freezer +30g, Riaggiungi alla spesa</string>
+    <string name="settings_alert_hour_title">Ora avviso</string>
+    <string name="settings_alert_hour_format">%1$d:00</string>
+    <string name="settings_warn_ahead_title">Avvisa in anticipo</string>
+    <string name="settings_warn_ahead_format">%1$d giorni</string>
+    <string name="settings_btn_test_alert">Invia notifica di prova</string>
+    <string name="settings_dynamic_color_title">Colori dinamici</string>
+    <string name="settings_dynamic_color_subtitle">Usa la tavolozza dello sfondo invece di Calma Organica</string>
+    <string name="settings_haptics_title">Feedback aptico</string>
+    <string name="settings_haptics_subtitle">Vibrazioni su scorrimento e blocco scansione</string>
+    <string name="settings_cd_decrease_format">Riduci %1$s</string>
+    <string name="settings_cd_increase_format">Aumenta %1$s</string>
+    <string name="settings_data_card_title">Dati e Privacy</string>
+    <string name="settings_data_card_subtitle">Tutto resta su questo dispositivo. Esporta e importa liberamente.</string>
+    <string name="settings_btn_export_json">Esporta JSON</string>
+    <string name="settings_btn_export_csv">Esporta CSV</string>
+    <string name="settings_btn_import_backup">Importa JSON / CSV</string>
+    <string name="settings_btn_barcodes_count_format">%1$d codici</string>
+    <string name="settings_row_clear_cache_title">Svuota cache temporanea</string>
+    <string name="settings_row_clear_cache_subtitle">Libera file temporanei senza toccare la dispensa</string>
+    <string name="settings_row_privacy_policy">Informativa sulla privacy</string>
+    <string name="settings_row_terms_of_service">Termini di servizio</string>
+    <string name="settings_barcodes_title">Memoria personale dei codici</string>
+    <string name="settings_barcodes_empty">Nessun codice salvato. Scansiona un nuovo articolo una volta e salvalo.</string>
+    <string name="settings_barcode_meta_format">%1$s · %2$s · %3$dg</string>
+    <string name="settings_cd_forget_format">Dimentica %1$s</string>
+    <string name="settings_about_card_title">Info e Diffusione</string>
+    <string name="settings_row_rate_title">Valuta ShelfMind</string>
+    <string name="settings_row_rate_subtitle">Aiuta altri a scoprire la gestione senza pubblicità</string>
+    <string name="settings_row_share_title">Condividi ShelfMind</string>
+    <string name="settings_row_share_subtitle">Invita famiglia o coinquilini a sprecare meno cibo</string>
+    <string name="settings_row_feedback_title">Invia feedback</string>
+    <string name="settings_row_feedback_subtitle">Segnala un problema o richiedi un alimento</string>
+    <string name="settings_row_licenses_title">Versione e Licenze Open-Source</string>
+    <string name="settings_row_licenses_subtitle_format">v%1$s · %2$s · %3$s</string>
+    <string name="settings_dev_title">Sviluppatore e Anteprima</string>
+    <string name="settings_dev_pro_active">Modalità anteprima: Pro attivo</string>
+    <string name="settings_dev_free_active">Modalità anteprima: Piano Gratis</string>
+    <string name="settings_dev_cd_collapse">Comprimi anteprima sviluppatore</string>
+    <string name="settings_dev_cd_expand">Espandi anteprima sviluppatore</string>
+    <string name="settings_dev_toggle_title">Anteprima Pro</string>
+    <string name="settings_dev_toggle_subtitle">Prova HUD doppio, scanner multiplo, Chef Salva-Cibo e import</string>
+    <string name="settings_dev_note">Passa liberamente tra Gratis e Pro prima del lancio di Play Billing.</string>
+
+    <!-- Settings Dialogs & External Actions -->
+    <string name="settings_dialog_logout_title">Uscire da ShelfMind?</string>
+    <string name="settings_dialog_logout_body">La sincronizzazione cloud si fermerà finché non accederai di nuovo. Alimenti, lista spesa e codici salvati sul dispositivo restano al sicuro.</string>
+    <string name="settings_dialog_logout_confirm">Esci</string>
+    <string name="settings_dialog_logout_dismiss">Resta connesso</string>
+    <string name="settings_dialog_clear_cache_title">Svuotare la cache temporanea?</string>
+    <string name="settings_dialog_clear_cache_body">Rimuove i file temporanei senza toccare dispensa, lista della spesa o codici.</string>
+    <string name="settings_dialog_clear_cache_confirm">Svuota cache</string>
+    <string name="settings_dialog_delete_step1_title">Eliminare l\'account cloud?</string>
+    <string name="settings_dialog_delete_step1_body">L\'eliminazione cancella permanentemente il login ShelfMind e i backup cloud. La dispensa locale resta disponibile offline.</string>
+    <string name="settings_dialog_delete_step1_dismiss">Mantieni account</string>
+    <string name="settings_dialog_delete_step2_title">Conferma eliminazione permanente</string>
+    <string name="settings_dialog_delete_step2_body">Azione irreversibile. Tutti i backup cloud e le preferenze legate al tuo account saranno eliminati per sempre.</string>
+    <string name="settings_dialog_delete_step2_confirm">Elimina definitivamente</string>
+    <string name="settings_msg_exported_json">Backup JSON esportato</string>
+    <string name="settings_msg_exported_csv">CSV esportato</string>
+    <string name="settings_msg_export_failed">Impossibile salvare il file esportato</string>
+    <string name="settings_msg_read_backup_failed">Impossibile leggere questo file di backup</string>
+    <string name="settings_msg_imported_format">%1$d articolo/i importati</string>
+    <string name="settings_msg_no_browser">Nessun browser o store disponibile su questo dispositivo</string>
+    <string name="settings_share_text">Gestisci la spesa, scansiona le scadenze offline e riduci gli sprechi con ShelfMind: https://github.com/maansinghsidhu/shelf-mind</string>
+    <string name="settings_share_chooser">Condividi ShelfMind</string>
+    <string name="settings_msg_no_share_app">Nessuna app disponibile per condividere ShelfMind</string>
+    <string name="settings_feedback_subject_format">Feedback ShelfMind (v%1$s)</string>
+    <string name="settings_msg_no_email_app">Nessuna app e-mail trovata — scrivici su github.com/maansinghsidhu/shelf-mind</string>
+    <string name="settings_msg_test_alert_sent">Avviso interattivo inviato — controlla le notifiche</string>
+    <string name="settings_msg_test_alert_permission">Attiva il permesso notifiche per testare gli avvisi</string>
+    <string name="settings_msg_forgot_barcode_format">Codice salvato %1$s dimenticato</string>
+    <string name="settings_msg_sign_in_to_sync">Accedi per sincronizzare la dispensa tra dispositivi</string>
+    <string name="settings_msg_cloud_up_to_date">Backup cloud aggiornato</string>
+    <string name="settings_msg_cloud_sync_failed">Impossibile completare la sincronizzazione ora</string>
+    <string name="settings_msg_signed_out">Disconnesso. La dispensa locale resta al sicuro offline.</string>
+    <string name="settings_msg_cache_cleared_kb_format">Liberati %1$d KB di cache; dati dispensa intatti</string>
+    <string name="settings_msg_cache_cleared">Cache svuotata; dati dispensa intatti</string>
+
+    <!-- Legal Sheets -->
+    <string name="legal_privacy_title">Informativa sulla privacy</string>
+    <string name="legal_privacy_effective_format">Valida per ShelfMind %1$s (%2$s)</string>
+    <string name="legal_privacy_sec1">1. Dati della dispensa locali prima di tutto\nArticoli, scadenze, lista della spesa, codici appresi e preferenze restano sul tuo dispositivo. Fotogrammi camera, scansioni e OCR girano esclusivamente in locale.</string>
+    <string name="legal_privacy_sec2">2. Zero pubblicità e zero tracciamento\nShelfMind non contiene SDK pubblicitari, tracciamento tra app né broker di dati. L\'edizione open-source FOSS rimuove completamente il permesso internet.</string>
+    <string name="legal_privacy_sec3">3. Sync cloud opzionale (Google Play)\nSe scegli di accedere con Google o e-mail nella versione Google Play, il tuo account si autentica tramite il tenant isolato di ShelfMind (shelf-mind-vovp2) e salva copie solo nel database dedicato (shelf-mind).</string>
+    <string name="legal_privacy_sec4">4. Esportazione ed eliminazione definitiva\nPuoi esportare tutti i dati in JSON o CSV dalle Impostazioni. Con un account cloud puoi eliminare per sempre backup e account da Impostazioni → Account e Backup → Elimina account.</string>
+    <string name="legal_terms_title">Termini di servizio</string>
+    <string name="legal_terms_subtitle">ShelfMind — Compagno di Dispensa e Scadenze</string>
+    <string name="legal_terms_sec1">1. Guida in cucina e sicurezza alimentare\nShelfMind fornisce stime di durata, ordine FIFO, lettura OCR e suggerimenti di ricette solo come aiuto organizzativo. Controlla sempre gli alimenti visivamente e all\'olfatto prima del consumo.</string>
+    <string name="legal_terms_sec2">2. Proprietà e Open Source\nShelfMind è software open-source con licenza Apache 2.0. Mantieni la piena proprietà dei tuoi dati e puoi esportarli o eliminarli in qualsiasi momento.</string>
+    <string name="legal_terms_sec3">3. Piani opzionali e servizi cloud\nIl tracciamento base resta gratuito senza limiti. Acquisti Pro e backup cloud su Google Play sono regolati dalle norme di fatturazione e rimborso di Google Play.</string>
+    <string name="legal_licenses_title">Licenze Open-Source</string>
+    <string name="legal_licenses_subtitle_format">ShelfMind %1$s · %2$s</string>
+    <string name="legal_licenses_body_format">• Codice sorgente ShelfMind — Licenza Apache 2.0\n• Jetpack Compose, Material 3, Room, DataStore, Glance, CameraX &amp; WorkManager — Apache 2.0\n• Kotlin Coroutines &amp; kotlinx.serialization — Apache 2.0\n• Motore di visione attivo: %1$s\n• OCR &amp; codici FOSS: Tesseract4Android &amp; ZXing Core — Apache 2.0\n• Tipografia: Newsreader &amp; Atkinson Hyperlegible — SIL Open Font License (OFL 1.1)</string>
+
+    <!-- Notifications & Glance Widget -->
+    <string name="notif_channel_name">Avvisi di scadenza</string>
+    <string name="notif_channel_desc">Promemoria giornalieri per i cibi da consumare presto</string>
+    <string name="notif_content_format">%1$s · %2$s</string>
+    <string name="notif_action_consumed">Consumato</string>
+    <string name="notif_action_freeze">Freezer +30g</string>
+    <string name="notif_action_readd">In lista spesa</string>
+    <string name="notif_preview_item_name">Spinacini baby (Anteprima)</string>
+    <string name="widget_header_title">Oggi / 48 ore</string>
+    <string name="widget_btn_scan">+ Scansiona</string>
+    <string name="widget_count_today_suffix">\u0020oggi</string>
+    <string name="widget_count_48h_suffix">\u0020in 48h</string>
+    <string name="widget_next_format">Prossimo: %1$s · %2$s</string>
+    <string name="widget_all_fresh">Tutto sullo scaffale è fresco.</string>
+    <string name="widget_row_format">%1$s · %2$s (%3$s)</string>
+</resources>

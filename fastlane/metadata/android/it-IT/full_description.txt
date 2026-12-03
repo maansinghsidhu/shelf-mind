@@ -1,0 +1,25 @@
+Basta buttare cibo dimenticato. ShelfMind è un tracker calmo e offline-first per dispensa, frigo e freezer, pensato per consumare ciò che acquisti prima che vada a male.
+
+Che siano prodotti freschi in frigo, scorte in freezer o alimenti secchi in dispensa, ShelfMind ordina tutto secondo l'urgenza FIFO (First-In, First-Out).
+
+GRATIS PER SEMPRE — ZERO LIMITI DI ARTICOLI
+• Articoli e zone illimitati: Gestisci Frigo, Freezer e Dispensa senza limiti né abbonamenti obbligatori.
+• Codici a barre offline e memoria locale: Scansiona EAN/UPC all'istante con memoria locale e database integrato di 144 alimenti base.
+• Timeline FIFO e lista spesa: Priorità Usa oggi, 48h e Questa settimana, con aggiunta automatica alla lista quando finisci un prodotto.
+• Pieno controllo dei dati: Esporta e ripristina l'inventario in qualsiasi momento in formato JSON o CSV.
+
+SHELFMIND PRO (OPZIONALE E ANTEPRIMA IN-APP)
+• HUD visione live a doppio target: Rileva insieme codice a barre e data stampata (SCAD, EXP, BEST BY, MHD, BB) con evidenziazioni AR.
+• Scanner foto e inserimento a lotti: Estrai le date dalle foto o registra tutta la spesa in pochi secondi.
+• Chef Salva-Spesa locale: Idee pratiche per cucinare gli ingredienti in scadenza entro 48h, calcolate sul tuo telefono.
+• Importatore scontrini: Analizza gli scontrini sul dispositivo per popolare la dispensa senza fatica.
+
+FUNZIONI NATIVE ANDROID
+• Widget Glance ridimensionabile: Controlla gli articoli Usa oggi e 48h dalla schermata Home.
+• Azioni nelle notifiche: Tocca Segna consumato, Sposta in freezer (+30g) o Aggiungi alla lista spesa dagli avvisi.
+• Scorciatoie e condivisione: Tieni premuta l'icona per Scansionare o aprire Chef Salva-Spesa, o condividi foto e testi in ShelfMind.
+
+PRIVACY E ACCOUNT OPZIONALE
+• Nessun obbligo di accesso: Inizia subito senza creare un account.
+• Backup cloud opzionale (Google Play): Accedi con Google o email per sincronizzare ed elimina l'account quando vuoi dalle Impostazioni.
+• Zero pubblicità e opzione 100% FOSS: Nessun SDK pubblicitario, nessuna telemetria e build offline per F-Droid.

@@ -4,6 +4,7 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -44,6 +45,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -51,6 +53,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.appfactory.shelfmind.BuildConfig
+import io.appfactory.shelfmind.R
 import io.appfactory.shelfmind.platform.AppTier
 import io.appfactory.shelfmind.platform.BillingPlan
 import io.appfactory.shelfmind.ui.components.HerbariumPantryEmblem
@@ -58,18 +61,26 @@ import io.appfactory.shelfmind.ui.components.StatusPillBadge
 import io.appfactory.shelfmind.ui.theme.hintItalic
 import io.appfactory.shelfmind.ui.theme.tabular
 
-private data class PlanFeatureRow(val feature: String, val freeLabel: String, val proLabel: String)
+private data class PlanFeatureRow(
+    @StringRes val featureRes: Int,
+    @StringRes val freeLabelRes: Int,
+    @StringRes val proLabelRes: Int,
+)
 
 private val ShelfMindPlanMatrix =
     listOf(
-        PlanFeatureRow("Pantry, Fridge & Freezer items", "Unlimited", "Unlimited"),
-        PlanFeatureRow("Offline barcode + 144 staples", "Included", "Included"),
-        PlanFeatureRow("FIFO timeline, alerts & Glance widget", "Included", "Included"),
-        PlanFeatureRow("Portable JSON & CSV backup", "Included", "Included"),
-        PlanFeatureRow("Dual-Target Live Vision HUD (Barcode + Expiry)", "Barcode only", "Full HUD"),
-        PlanFeatureRow("Grocery bag & photo batch scanner", "—", "Included"),
-        PlanFeatureRow("On-device Rescue Chef (48h meal plans)", "—", "Included"),
-        PlanFeatureRow("Receipt-to-Pantry photo & text importer", "—", "Included"),
+        PlanFeatureRow(R.string.sub_row_items, R.string.sub_matrix_val_unlimited, R.string.sub_matrix_val_unlimited),
+        PlanFeatureRow(R.string.sub_row_barcodes, R.string.sub_matrix_val_included, R.string.sub_matrix_val_included),
+        PlanFeatureRow(R.string.sub_row_fifo, R.string.sub_matrix_val_included, R.string.sub_matrix_val_included),
+        PlanFeatureRow(R.string.sub_row_backup, R.string.sub_matrix_val_included, R.string.sub_matrix_val_included),
+        PlanFeatureRow(
+            R.string.sub_row_hud,
+            R.string.sub_matrix_val_barcode_only,
+            R.string.sub_matrix_val_full_hud,
+        ),
+        PlanFeatureRow(R.string.sub_row_batch, R.string.sub_matrix_val_none, R.string.sub_matrix_val_included),
+        PlanFeatureRow(R.string.sub_row_chef, R.string.sub_matrix_val_none, R.string.sub_matrix_val_included),
+        PlanFeatureRow(R.string.sub_row_receipt, R.string.sub_matrix_val_none, R.string.sub_matrix_val_included),
     )
 
 @Composable
@@ -121,6 +132,7 @@ fun SubscriptionScreen(
 
 @Composable
 private fun SubscriptionTopBar(onBack: () -> Unit) {
+    val backCd = stringResource(R.string.action_back)
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
@@ -128,12 +140,12 @@ private fun SubscriptionTopBar(onBack: () -> Unit) {
     ) {
         IconButton(
             onClick = onBack,
-            modifier = Modifier.size(48.dp).semantics { contentDescription = "Back" },
+            modifier = Modifier.size(48.dp).semantics { contentDescription = backCd },
         ) {
             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
         }
         Text(
-            text = "Plans & ShelfMind Pro",
+            text = stringResource(R.string.sub_title),
             style = MaterialTheme.typography.headlineMedium,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -165,7 +177,7 @@ private fun CurrentPlanHeroCard(tier: AppTier) {
             HerbariumPantryEmblem(size = 72.dp)
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 StatusPillBadge(
-                    label = if (isPro) "ShelfMind Pro" else "Free Plan",
+                    label = stringResource(if (isPro) R.string.sub_badge_pro else R.string.sub_badge_free),
                     containerColor =
                     if (isPro) {
                         MaterialTheme.colorScheme.primary
@@ -180,16 +192,11 @@ private fun CurrentPlanHeroCard(tier: AppTier) {
                     },
                 )
                 Text(
-                    text = if (isPro) "All kitchen intelligence unlocked" else "Free stays unlimited forever",
+                    text = stringResource(if (isPro) R.string.sub_hero_pro_title else R.string.sub_hero_free_title),
                     style = MaterialTheme.typography.titleMedium,
                 )
                 Text(
-                    text =
-                    if (isPro) {
-                        "Dual-Target HUD, Batch Scan, Rescue Chef & Receipt Import are active on-device."
-                    } else {
-                        "Zero item caps, zero ads. Upgrade anytime for camera OCR, Rescue Chef & batch tools."
-                    },
+                    text = stringResource(if (isPro) R.string.sub_hero_pro_body else R.string.sub_hero_free_body),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -206,12 +213,20 @@ private fun PlanComparisonCard() {
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
     ) {
         Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("Free vs. Pro", style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.sub_matrix_title), style = MaterialTheme.typography.titleLarge)
             Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text("Capability", Modifier.weight(0.52f), style = MaterialTheme.typography.labelMedium)
-                Text("Free", Modifier.weight(0.24f), style = MaterialTheme.typography.labelMedium)
                 Text(
-                    "Pro",
+                    stringResource(R.string.sub_matrix_col_capability),
+                    Modifier.weight(0.52f),
+                    style = MaterialTheme.typography.labelMedium,
+                )
+                Text(
+                    stringResource(R.string.sub_matrix_col_free),
+                    Modifier.weight(0.24f),
+                    style = MaterialTheme.typography.labelMedium,
+                )
+                Text(
+                    stringResource(R.string.sub_matrix_col_pro),
                     Modifier.weight(0.24f),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary,
@@ -224,12 +239,12 @@ private fun PlanComparisonCard() {
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = row.feature,
+                        text = stringResource(row.featureRes),
                         modifier = Modifier.weight(0.52f).padding(end = 8.dp),
                         style = MaterialTheme.typography.bodySmall,
                     )
                     Text(
-                        text = row.freeLabel,
+                        text = stringResource(row.freeLabelRes),
                         modifier = Modifier.weight(0.24f).padding(end = 4.dp),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -237,7 +252,7 @@ private fun PlanComparisonCard() {
                         overflow = TextOverflow.Ellipsis,
                     )
                     Text(
-                        text = row.proLabel,
+                        text = stringResource(row.proLabelRes),
                         modifier = Modifier.weight(0.24f),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.primary,
@@ -254,7 +269,7 @@ private fun PlanComparisonCard() {
 @Composable
 private fun PricingSelectorSection(selectedPlan: BillingPlan, onSelectPlan: (BillingPlan) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text("Choose a plan", style = MaterialTheme.typography.titleLarge)
+        Text(stringResource(R.string.sub_choose_plan), style = MaterialTheme.typography.titleLarge)
         BillingPlan.entries.forEach { plan ->
             val selected = plan == selectedPlan
             Card(
@@ -298,23 +313,23 @@ private fun PricingSelectorSection(selectedPlan: BillingPlan, onSelectPlan: (Bil
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalArrangement = Arrangement.spacedBy(4.dp),
                         ) {
-                            Text(plan.title, style = MaterialTheme.typography.titleMedium)
-                            plan.badge?.let { badge ->
+                            Text(stringResource(plan.titleRes), style = MaterialTheme.typography.titleMedium)
+                            plan.badgeRes?.let { badgeRes ->
                                 StatusPillBadge(
-                                    label = badge,
+                                    label = stringResource(badgeRes),
                                     containerColor = MaterialTheme.colorScheme.tertiaryContainer,
                                     contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
                                 )
                             }
                         }
                         Text(
-                            text = plan.subtitle,
+                            text = stringResource(plan.subtitleRes),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
                     Text(
-                        text = plan.priceLabel,
+                        text = stringResource(plan.priceLabelRes),
                         style = MaterialTheme.typography.titleSmall.tabular(),
                         color = MaterialTheme.colorScheme.primary,
                     )
@@ -335,9 +350,14 @@ private fun SubscriptionActionButtons(
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         val primaryLabel =
             when {
-                state.tier == AppTier.PRO -> "ShelfMind Pro is active"
-                state.isFoss -> "Preview Pro in Settings"
-                else -> "Continue with ${state.selectedPlan.title} · ${state.selectedPlan.priceLabel}"
+                state.tier == AppTier.PRO -> stringResource(R.string.sub_cta_pro_active)
+                state.isFoss -> stringResource(R.string.sub_cta_preview_settings)
+                else ->
+                    stringResource(
+                        R.string.sub_cta_continue_format,
+                        stringResource(state.selectedPlan.titleRes),
+                        stringResource(state.selectedPlan.priceLabelRes),
+                    )
             }
         Button(
             onClick = onUpgrade,
@@ -367,7 +387,7 @@ private fun SubscriptionActionButtons(
                 ) {
                     Icon(Icons.Filled.Restore, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Restore purchases", maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.sub_btn_restore), maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
                 OutlinedButton(
                     onClick = onManagePlay,
@@ -376,7 +396,7 @@ private fun SubscriptionActionButtons(
                 ) {
                     Icon(Icons.Filled.OpenInNew, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Manage on Play", maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.sub_btn_manage_play), maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
@@ -391,16 +411,16 @@ private fun LegalFooterLinks(onOpenPrivacy: () -> Unit, onOpenTerms: () -> Unit)
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Text(
-            text = "Cancel anytime in Google Play. All pantry records remain yours offline.",
+            text = stringResource(R.string.sub_footer_note),
             style = MaterialTheme.typography.hintItalic,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             TextButton(onClick = onOpenPrivacy, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("Privacy Policy")
+                Text(stringResource(R.string.settings_row_privacy_policy))
             }
             TextButton(onClick = onOpenTerms, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("Terms of Service")
+                Text(stringResource(R.string.settings_row_terms_of_service))
             }
         }
     }
@@ -412,6 +432,6 @@ private fun openPlaySubscriptions(context: Context, onSnack: (String) -> Unit) {
     try {
         context.startActivity(intent)
     } catch (_: ActivityNotFoundException) {
-        onSnack("Open Google Play Store → Payments & subscriptions to manage plans.")
+        onSnack(context.getString(R.string.sub_msg_no_play_store))
     }
 }

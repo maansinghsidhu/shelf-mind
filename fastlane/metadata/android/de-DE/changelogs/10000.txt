@@ -1,0 +1,7 @@
+ShelfMind v1.0.0:
+• Unbegrenztes Offline-Tracking für Kühlschrank, Gefrierfach & Speisekammer
+• Offline-Barcode-Scanner mit lokalem Speicher & 144-Artikel-Datenbank
+• FIFO-Zeitachse, Einkaufsliste, JSON/CSV-Export & Glance-Widget
+• Direkte Benachrichtigungsaktionen (Verbraucht, Einfrieren +30T, Einkaufsliste)
+• Dual-Vision-HUD, Stapel-/Foto-Scan, Retter-Koch & Bon-Import (Pro + Vorschau)
+• Optionales Google-/E-Mail-Backup & Kontolöschung (Play)

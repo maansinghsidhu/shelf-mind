@@ -1,0 +1,7 @@
+ShelfMind v1.0.0:
+• Gestione offline illimitata per Frigo, Freezer e Dispensa
+• Scanner codici offline con memoria locale e 144 alimenti base
+• Timeline FIFO, lista spesa, export JSON/CSV e widget Glance Usa oggi
+• Azioni rapide nelle notifiche (Consumato, Freezer +30g, Lista spesa)
+• HUD doppio target, scan foto/lotti, Chef Salva-Spesa e scontrini (Pro + Anteprima)
+• Backup opzionale Google/Email ed eliminazione account (Play)

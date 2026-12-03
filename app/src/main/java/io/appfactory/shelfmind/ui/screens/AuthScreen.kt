@@ -41,6 +41,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
@@ -51,6 +52,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.appfactory.shelfmind.R
 import io.appfactory.shelfmind.platform.AuthProvider
 import io.appfactory.shelfmind.ui.components.HerbariumPantryEmblem
 import io.appfactory.shelfmind.ui.theme.hintItalic
@@ -66,9 +68,10 @@ fun AuthScreen(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
 
+    val defaultNotice = stringResource(R.string.auth_msg_signed_in_synced)
     LaunchedEffect(state.authCompleted) {
         if (state.authCompleted) {
-            val notice = state.completionNotice ?: "Signed in and cloud backup synced"
+            val notice = state.completionNotice ?: defaultNotice
             viewModel.consumeCompletion()
             onAuthCompleted(notice)
         }
@@ -139,7 +142,10 @@ private fun AuthActionsSection(
                 Spacer(Modifier.width(8.dp))
             }
             Text(
-                text = if (state.mode == AuthMode.REAUTH) "Verify with Google" else "Continue with Google",
+                text =
+                stringResource(
+                    if (state.mode == AuthMode.REAUTH) R.string.auth_btn_google_reauth else R.string.auth_btn_google,
+                ),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -160,7 +166,14 @@ private fun AuthActionsSection(
         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
     ) {
         Text(
-            text = if (state.mode == AuthMode.REAUTH) "Cancel account deletion" else "Continue without account",
+            text =
+            stringResource(
+                if (state.mode == AuthMode.REAUTH) {
+                    R.string.auth_btn_cancel_deletion
+                } else {
+                    R.string.auth_btn_continue_without
+                },
+            ),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -169,6 +182,7 @@ private fun AuthActionsSection(
 
 @Composable
 private fun AuthTopBar(mode: AuthMode, onBackOffline: () -> Unit) {
+    val backCd = stringResource(R.string.action_back)
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
@@ -176,13 +190,13 @@ private fun AuthTopBar(mode: AuthMode, onBackOffline: () -> Unit) {
     ) {
         IconButton(
             onClick = onBackOffline,
-            modifier = Modifier.size(48.dp).semantics { contentDescription = "Back" },
+            modifier = Modifier.size(48.dp).semantics { contentDescription = backCd },
         ) {
             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
         }
         if (mode != AuthMode.REAUTH) {
             TextButton(onClick = onBackOffline, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("Continue offline")
+                Text(stringResource(R.string.auth_btn_continue_offline))
             }
         }
     }
@@ -191,20 +205,21 @@ private fun AuthTopBar(mode: AuthMode, onBackOffline: () -> Unit) {
 @Composable
 private fun AuthHeroSection(mode: AuthMode) {
     val headline =
-        when (mode) {
-            AuthMode.SIGN_IN -> "Keep your shelf in sync"
-            AuthMode.CREATE_ACCOUNT -> "Create your pantry account"
-            AuthMode.REAUTH -> "Verify your sign-in"
-        }
+        stringResource(
+            when (mode) {
+                AuthMode.SIGN_IN -> R.string.auth_hero_sign_in_title
+                AuthMode.CREATE_ACCOUNT -> R.string.auth_hero_create_title
+                AuthMode.REAUTH -> R.string.auth_hero_reauth_title
+            },
+        )
     val subtitle =
-        when (mode) {
-            AuthMode.SIGN_IN ->
-                "Sign in optionally to back up your pantry, restock list, and learned barcodes across devices."
-            AuthMode.CREATE_ACCOUNT ->
-                "ShelfMind always works offline with zero item caps. Add an optional cloud account anytime."
-            AuthMode.REAUTH ->
-                "Verify your identity before ShelfMind wipes your cloud backup and deletes your account."
-        }
+        stringResource(
+            when (mode) {
+                AuthMode.SIGN_IN -> R.string.auth_hero_sign_in_subtitle
+                AuthMode.CREATE_ACCOUNT -> R.string.auth_hero_create_subtitle
+                AuthMode.REAUTH -> R.string.auth_hero_reauth_subtitle
+            },
+        )
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -262,13 +277,15 @@ private fun AuthModeSegmentedToggle(isCreateAccount: Boolean, onSwitch: (Boolean
         FilterChip(
             selected = !isCreateAccount,
             onClick = { onSwitch(false) },
-            label = { Text("Sign in", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            label = { Text(stringResource(R.string.auth_tab_sign_in), maxLines = 1, overflow = TextOverflow.Ellipsis) },
             modifier = Modifier.weight(1f).heightIn(min = 48.dp),
         )
         FilterChip(
             selected = isCreateAccount,
             onClick = { onSwitch(true) },
-            label = { Text("Create account", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            label = {
+                Text(stringResource(R.string.auth_tab_create_account), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            },
             modifier = Modifier.weight(1f).heightIn(min = 48.dp),
         )
     }
@@ -283,7 +300,7 @@ private fun AuthDivider() {
     ) {
         HorizontalDivider(modifier = Modifier.weight(1f))
         Text(
-            text = "or with email",
+            text = stringResource(R.string.auth_divider_or_email),
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -303,7 +320,7 @@ private fun AuthEmailFormCard(state: AuthUiState, viewModel: AuthViewModel) {
                 OutlinedTextField(
                     value = state.displayName,
                     onValueChange = viewModel::updateDisplayName,
-                    label = { Text("Display name (optional)") },
+                    label = { Text(stringResource(R.string.auth_field_display_name)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
                     modifier = Modifier.fillMaxWidth(),
@@ -313,7 +330,7 @@ private fun AuthEmailFormCard(state: AuthUiState, viewModel: AuthViewModel) {
                 OutlinedTextField(
                     value = state.email,
                     onValueChange = viewModel::updateEmail,
-                    label = { Text("Email address") },
+                    label = { Text(stringResource(R.string.auth_field_email)) },
                     singleLine = true,
                     keyboardOptions =
                     KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next),
@@ -321,7 +338,7 @@ private fun AuthEmailFormCard(state: AuthUiState, viewModel: AuthViewModel) {
                 )
             } else if (state.email.isNotBlank()) {
                 Text(
-                    text = "Confirm password for ${state.email}",
+                    text = stringResource(R.string.auth_confirm_password_for_format, state.email),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -339,14 +356,16 @@ private fun AuthEmailFormCard(state: AuthUiState, viewModel: AuthViewModel) {
                     onClick = viewModel::sendPasswordReset,
                     enabled = !state.isLoading,
                     modifier = Modifier.align(Alignment.End).heightIn(min = 48.dp),
-                ) { Text("Forgot password?") }
+                ) { Text(stringResource(R.string.auth_btn_forgot_password)) }
             }
             val submitLabel =
-                when (state.mode) {
-                    AuthMode.SIGN_IN -> "Sign in with email"
-                    AuthMode.CREATE_ACCOUNT -> "Create account"
-                    AuthMode.REAUTH -> "Verify & delete account"
-                }
+                stringResource(
+                    when (state.mode) {
+                        AuthMode.SIGN_IN -> R.string.auth_btn_sign_in_email
+                        AuthMode.CREATE_ACCOUNT -> R.string.auth_btn_create_account
+                        AuthMode.REAUTH -> R.string.auth_btn_verify_delete
+                    },
+                )
             Button(
                 onClick = viewModel::submitEmailForm,
                 enabled = !state.isLoading,
@@ -378,18 +397,18 @@ private fun PasswordField(
     onToggleVisibility: () -> Unit,
     onDone: () -> Unit,
 ) {
-    val toggleDesc = if (visible) "Hide password" else "Show password"
+    val toggleDesc = stringResource(if (visible) R.string.auth_cd_hide_password else R.string.auth_cd_show_password)
     OutlinedTextField(
         value = password,
         onValueChange = onPasswordChange,
-        label = { Text("Password") },
+        label = { Text(stringResource(R.string.auth_field_password)) },
         singleLine = true,
         visualTransformation = if (visible) VisualTransformation.None else PasswordVisualTransformation(),
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
         keyboardActions = KeyboardActions(onDone = { onDone() }),
         supportingText =
         if (isCreateAccount) {
-            { Text("At least 6 characters", style = MaterialTheme.typography.hintItalic) }
+            { Text(stringResource(R.string.auth_password_hint), style = MaterialTheme.typography.hintItalic) }
         } else {
             null
         },

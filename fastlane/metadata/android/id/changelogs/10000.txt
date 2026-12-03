@@ -1,0 +1,7 @@
+ShelfMind v1.0.0:
+• Pelacakan kedaluwarsa Kulkas, Freezer & Dapur offline tanpa batas
+• Pemindai barcode offline dengan memori lokal & basis data 144 bahan pokok
+• Linimasa FIFO, daftar belanja, ekspor JSON/CSV & widget Glance Pakai Hari Ini
+• Aksi notifikasi langsung (Tandai Habis, Pindah ke Freezer +30h, Daftar Belanja)
+• HUD Visi Ganda, pindai foto/massal, Koki Penyelamat & impor struk (Pro + Pratinjau)
+• Sinkronisasi cloud opsional Google/Email & hapus akun (Play)

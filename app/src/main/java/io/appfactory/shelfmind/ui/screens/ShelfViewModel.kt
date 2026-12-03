@@ -4,11 +4,13 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.appfactory.shelfmind.AppContainer
+import io.appfactory.shelfmind.R
 import io.appfactory.shelfmind.domain.DemoBench
 import io.appfactory.shelfmind.domain.FreshnessCalculator
 import io.appfactory.shelfmind.domain.model.FreshnessBucket
 import io.appfactory.shelfmind.domain.model.PantryItem
 import io.appfactory.shelfmind.domain.model.StorageZone
+import io.appfactory.shelfmind.platform.LocalizedStrings
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -34,6 +36,7 @@ enum class ShelfItemAction { READD_GROCERY, DELETE }
 
 class ShelfViewModel(container: AppContainer, private val savedStateHandle: SavedStateHandle = SavedStateHandle()) :
     ViewModel() {
+    private val appContext = container.appContext
     private val repo = container.repository
     private val grocery = container.groceryRepository
     private val zoneFilterName = savedStateHandle.getStateFlow<String?>(KEY_ZONE, null)
@@ -98,41 +101,59 @@ class ShelfViewModel(container: AppContainer, private val savedStateHandle: Save
 
     fun consume(id: Long) = viewModelScope.launch {
         repo.consume(id)?.let {
-            snackEvent.value = ShelfSnackEvent("${it.name} consumed · added to restock list", undoItemId = it.id)
+            snackEvent.value =
+                ShelfSnackEvent(
+                    LocalizedStrings.get(appContext, R.string.shelf_snack_consumed_format, it.name),
+                    undoItemId = it.id,
+                )
         }
     }
 
     fun restore(id: Long) = viewModelScope.launch {
         repo.restore(id)?.let {
-            snackEvent.value = ShelfSnackEvent("Restored ${it.name} to ${it.zone.label}")
+            val zoneLabel = LocalizedStrings.get(appContext, it.zone.labelRes)
+            snackEvent.value =
+                ShelfSnackEvent(
+                    LocalizedStrings.get(
+                        appContext,
+                        R.string.shelf_snack_restored_format,
+                        it.name,
+                        zoneLabel,
+                    ),
+                )
         }
     }
 
     fun moveToFreezer(id: Long) = viewModelScope.launch {
         repo.moveToFreezer(id)?.let {
-            snackEvent.value = ShelfSnackEvent("${it.name} moved to freezer (+30d)")
+            snackEvent.value =
+                ShelfSnackEvent(LocalizedStrings.get(appContext, R.string.shelf_snack_frozen_format, it.name))
         }
     }
 
     fun saveItemEdit(updated: PantryItem) = viewModelScope.launch {
         repo.updateItem(updated)
-        snackEvent.value = ShelfSnackEvent("Updated ${updated.name}")
+        snackEvent.value =
+            ShelfSnackEvent(LocalizedStrings.get(appContext, R.string.shelf_snack_updated_format, updated.name))
     }
 
     fun performAction(id: Long, action: ShelfItemAction) = viewModelScope.launch {
         when (action) {
             ShelfItemAction.READD_GROCERY ->
                 if (grocery.readdFromPantry(id)) {
-                    snackEvent.value = ShelfSnackEvent("Added to restock list")
+                    snackEvent.value = ShelfSnackEvent(LocalizedStrings.get(appContext, R.string.shelf_snack_readded))
                 }
             ShelfItemAction.DELETE -> repo.deleteItem(id)
         }
     }
 
     fun loadSampleKitchen() = viewModelScope.launch {
-        val samples = DemoBench.sampleKitchen()
+        val samples = DemoBench.sampleKitchen(LocalizedStrings.localizedContext(appContext))
         repo.addAll(samples)
-        snackEvent.value = ShelfSnackEvent("Loaded ${samples.size} sample kitchen items")
+        snackEvent.value =
+            ShelfSnackEvent(
+                LocalizedStrings.get(appContext, R.string.shelf_snack_loaded_samples_format, samples.size),
+            )
     }
 
     fun consumeSnack() {

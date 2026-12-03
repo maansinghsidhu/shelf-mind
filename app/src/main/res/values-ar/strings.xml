@@ -1,0 +1,495 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">شلف مايند</string>
+    <string name="widget_description">الأطعمة التي يجب استخدامها اليوم وخلال 48 ساعة</string>
+    <string name="shortcut_scan">مسح طعام</string>
+    <string name="shortcut_chef">طاهي الإنقاذ</string>
+
+    <!-- Navigation Tabs -->
+    <string name="nav_shelf">الرف</string>
+    <string name="nav_add">إضافة</string>
+    <string name="nav_chef">الطاهي</string>
+    <string name="nav_restock">التسوق</string>
+    <string name="nav_settings">الإعدادات</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="action_back">رجوع</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_continue">متابعة</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_done">تم</string>
+    <string name="action_not_now">ليس الآن</string>
+    <string name="action_restore">استعادة</string>
+    <string name="action_undo">تراجع</string>
+    <string name="zone_all">الكل</string>
+
+    <!-- Storage Zones -->
+    <string name="zone_fridge">الثلاجة</string>
+    <string name="zone_freezer">المجمد</string>
+    <string name="zone_pantry">المخزن</string>
+
+    <!-- Freshness Buckets -->
+    <string name="bucket_use_today">يُستخدم اليوم ومنتهي</string>
+    <string name="bucket_next_48h">خلال 48 ساعة</string>
+    <string name="bucket_this_week">هذا الأسبوع</string>
+    <string name="bucket_fresh">طازج ومتوفر</string>
+
+    <!-- Freshness Labels & Arc -->
+    <string name="freshness_expired_days_ago_format">انتهى منذ %1$d أيام</string>
+    <string name="freshness_expired_yesterday">انتهى أمس</string>
+    <string name="freshness_use_today">يُستخدم اليوم</string>
+    <string name="freshness_tomorrow">غداً</string>
+    <string name="freshness_days_left_format">متبقي %1$d أيام</string>
+    <string name="freshness_arc_days_format">%1$dي</string>
+    <string name="freshness_arc_days_max">99+ي</string>
+    <string name="freshness_arc_cd_expired">منتهي</string>
+    <string name="freshness_arc_cd_remaining_format">الصلاحية: متبقي %1$s</string>
+    <string name="freshness_arc_cd_format">الصلاحية: %1$s</string>
+    <string name="swipe_release_to_consume">أفلت لتحديد كمستهلك</string>
+    <string name="swipe_to_consume">اسحب للاستهلاك</string>
+
+    <!-- Categories -->
+    <string name="category_general">عام</string>
+    <string name="category_produce">خضار وفواكه</string>
+    <string name="category_dairy">ألبان</string>
+    <string name="category_eggs">بيض</string>
+    <string name="category_bakery">مخبوزات</string>
+    <string name="category_frozen">مجمدات</string>
+    <string name="category_grains">حبوب</string>
+    <string name="category_meat">لحوم</string>
+    <string name="category_seafood">مأكولات بحرية</string>
+    <string name="category_canned">معلبات</string>
+    <string name="category_condiments">صلصات وتوابل</string>
+    <string name="category_snacks">وجبات خفيفة</string>
+    <string name="category_spices">بهارات</string>
+    <string name="category_beverages">مشروبات</string>
+    <string name="category_leftovers">بقايا طعام</string>
+
+    <!-- Sample Pantry & Demo Bench Items -->
+    <string name="demo_barcode_whole_milk">حليب كامل الدسم</string>
+    <string name="demo_barcode_greek_yogurt">زبادي يوناني</string>
+    <string name="demo_barcode_large_eggs">بيض كبير</string>
+    <string name="demo_barcode_sourdough_bread">خبز العجين المخمر</string>
+    <string name="demo_barcode_rolled_oats">شوفان</string>
+    <string name="sample_item_baby_spinach">سبانخ صغيرة</string>
+    <string name="sample_item_whole_milk">حليب كامل الدسم</string>
+    <string name="sample_item_large_eggs">بيض كبير</string>
+    <string name="sample_item_sourdough_loaf">رغيف العجين المخمر</string>
+    <string name="sample_item_frozen_blueberries">توت أزرق مجمد</string>
+    <string name="sample_item_rolled_oats">شوفان</string>
+    <string name="haul_preset_dairy_run">مشتريات الألبان</string>
+    <string name="haul_preset_produce_bag">كيس الخضار</string>
+    <string name="haul_preset_freezer_restock">مخزون المجمد</string>
+
+    <!-- Chef Filters -->
+    <string name="chef_filter_all">الكل</string>
+    <string name="chef_filter_quick">سريع &lt;=15د</string>
+    <string name="chef_filter_vegetarian">نباتي</string>
+    <string name="chef_filter_one_pan">مقلاة واحدة</string>
+
+    <!-- Theme Modes -->
+    <string name="theme_system">النظام</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">لغة النظام الافتراضية</string>
+    <string name="settings_language_title">اللغة</string>
+    <string name="settings_language_change">تغيير</string>
+    <string name="settings_language_dialog_title">اختر اللغة</string>
+
+    <!-- Auth Providers & Cloud Sync Status -->
+    <string name="auth_provider_offline">بدون إنترنت</string>
+    <string name="auth_provider_preview">جلسة معاينة</string>
+    <string name="auth_provider_google">Google</string>
+    <string name="auth_provider_email">البريد الإلكتروني</string>
+    <string name="sync_status_ready">جاهز</string>
+    <string name="sync_status_syncing">جاري المزامنة</string>
+    <string name="sync_status_synced">تمت المزامنة</string>
+    <string name="sync_status_error">يحتاج انتباهاً</string>
+    <string name="sync_status_offline_only">محلي فقط</string>
+
+    <!-- Billing Plans -->
+    <string name="plan_monthly_title">شهري</string>
+    <string name="plan_monthly_price">$2.99 / شهر</string>
+    <string name="plan_monthly_subtitle">اشتراك شهري مرن</string>
+    <string name="plan_yearly_title">سنوي</string>
+    <string name="plan_yearly_price">$19.99 / سنة</string>
+    <string name="plan_yearly_badge" formatted="false">وفر 44%</string>
+    <string name="plan_yearly_subtitle">فقط $1.67 / شهر عند الدفع السنوي</string>
+    <string name="plan_lifetime_title">مدى الحياة</string>
+    <string name="plan_lifetime_price">$39.99 مرة واحدة</string>
+    <string name="plan_lifetime_badge">دفعة واحدة</string>
+    <string name="plan_lifetime_subtitle">ادفع مرة واحدة واحتفظ بـ ShelfMind Pro للأبد</string>
+
+    <!-- AppRoot & Pro Preview Sheet -->
+    <string name="app_engine_free">الباركود فقط (مجاني)</string>
+    <string name="pro_sheet_title">ShelfMind Pro</string>
+    <string name="pro_sheet_bullet_hud">• شاشة رؤية مزدوجة مباشرة: قراءة الباركود وتاريخ الانتهاء (BEST BY / EXP / MHD / BB) معاً</string>
+    <string name="pro_sheet_bullet_batch">• ماسح جماعي لأكياس التسوق والصور مع تقدير مدة الحفظ حسب المنطقة</string>
+    <string name="pro_sheet_bullet_chef">• طاهي الإنقاذ على الجهاز لوصفات أولوية 48 ساعة واقتراح البدائل</string>
+    <string name="pro_sheet_bullet_receipt">• مستورد فواتير الشراء من الصور والنصوص إلى المخزن</string>
+    <string name="pro_sheet_free_note">النسخة المجانية تبقى غير محدودة: دون حد أقصى للعناصر.</string>
+    <string name="pro_sheet_btn_enable">تفعيل معاينة Pro</string>
+    <string name="pro_sheet_btn_compare">مقارنة الخطط والأسعار</string>
+    <string name="pro_locked_btn_preview">معاينة Pro</string>
+
+    <!-- Shelf Screen -->
+    <string name="shelf_title">رفّك</string>
+    <string name="shelf_subtitle_format">%1$d عنصراً · غير محدود · ترتيب FIFO</string>
+    <string name="shelf_search_placeholder">ابحث عن طعام أو فئة</string>
+    <string name="shelf_stat_use_today">استخدم اليوم</string>
+    <string name="shelf_stat_within_48h">خلال 48س</string>
+    <string name="shelf_stat_this_week">هذا الأسبوع</string>
+    <string name="shelf_bucket_header_format">%1$s (%2$d)</string>
+    <string name="shelf_empty_first_title">رفّ هادئ وفارغ</string>
+    <string name="shelf_empty_filtered_title">لا توجد نتائج مطابقة</string>
+    <string name="shelf_empty_first_body">أضف أول عنصر عبر الباركود أو الصورة أو الإدخال السريع. بلا حساب وبلا حدود.</string>
+    <string name="shelf_empty_filtered_body">جرّب مسح البحث أو تغيير منطقة التخزين.</string>
+    <string name="shelf_btn_add_food">إضافة طعام</string>
+    <string name="shelf_btn_load_sample">تحميل مطبخ تجريبي</string>
+    <string name="shelf_btn_clear_filters">مسح الفلاتر</string>
+    <string name="shelf_item_meta_format">%1$s · %2$s</string>
+    <string name="shelf_item_meta_qty_format">%1$s · %2$s · ×%3$d</string>
+    <string name="shelf_cd_consume_format">استهلاك %1$s</string>
+    <string name="shelf_cd_more_format">المزيد لـ %1$s</string>
+    <string name="shelf_menu_edit">تعديل التفاصيل</string>
+    <string name="shelf_menu_freeze">نقل للمجمد +30ي</string>
+    <string name="shelf_menu_readd">إعادة لقائمة التسوق</string>
+    <string name="shelf_recently_finished">المستهلكة مؤخراً</string>
+    <string name="shelf_edit_title">تعديل العنصر</string>
+    <string name="shelf_field_name">الاسم</string>
+    <string name="shelf_field_name_error">أدخل اسماً لهذا العنصر</string>
+    <string name="shelf_btn_save_changes">حفظ التغييرات</string>
+    <string name="shelf_btn_freezer_30d">المجمد +30ي</string>
+    <string name="shelf_btn_consume">استهلاك</string>
+    <string name="shelf_btn_delete_item">حذف العنصر</string>
+    <string name="shelf_expires_format">ينتهي في %1$s</string>
+    <string name="shelf_delta_minus_1d">-1ي</string>
+    <string name="shelf_delta_plus_days_format">+%1$dي</string>
+    <string name="shelf_quantity_format">الكمية %1$d</string>
+    <string name="shelf_cd_decrease_qty">إنقاص الكمية</string>
+    <string name="shelf_cd_increase_qty">زيادة الكمية</string>
+
+    <!-- Shelf ViewModel Messages -->
+    <string name="shelf_snack_consumed_format">تم استهلاك %1$s · أُضيف لقائمة التسوق</string>
+    <string name="shelf_snack_restored_format">تمت استعادة %1$s إلى %2$s</string>
+    <string name="shelf_snack_frozen_format">نُقل %1$s إلى المجمد (+30ي)</string>
+    <string name="shelf_snack_updated_format">تم تحديث %1$s</string>
+    <string name="shelf_snack_readded">تمت الإضافة إلى قائمة التسوق</string>
+    <string name="shelf_snack_loaded_samples_format">تم تحميل %1$d عناصر مطبخ تجريبية</string>
+
+    <!-- Scan / Add Screen & Scanner Components -->
+    <string name="scan_title">إضافة طعام</string>
+    <string name="scan_section_batch_receipt">أدوات الدُفعات والفواتير</string>
+    <string name="scan_section_demo_bench">جرّب بدون كاميرا</string>
+    <string name="scan_hud_title_pro">شاشة الرؤية المزدوجة</string>
+    <string name="scan_hud_title_free">ماسح الباركود</string>
+    <string name="scan_hud_subtitle_pro">يقرأ الباركود وتواريخ BEST BY / EXP / MHD / BB المطبوعة في آنٍ واحد.</string>
+    <string name="scan_hud_subtitle_free" formatted="false">وجّه نحو باركود المنتج أو اختر صورة ملصق. يعمل 100% دون إنترنت.</string>
+    <string name="scan_camera_unavailable">الكاميرا غير متوفرة هنا — استخدم صورة من المعرض أو منصة التجربة أدناه.</string>
+    <string name="scan_btn_close_camera">إغلاق الكاميرا</string>
+    <string name="scan_btn_live_camera">كاميرا مباشرة</string>
+    <string name="scan_btn_photo">صورة</string>
+    <string name="scan_engine_footer_format">المحرك: %1$s · %2$d إطاراً</string>
+    <string name="scan_engine_footer_locked_format">المحرك: %1$s · %2$d إطاراً · قفل مزدوج!</string>
+    <string name="scan_chip_barcode_label">الباركود</string>
+    <string name="scan_chip_barcode_scanning">جاري المسح…</string>
+    <string name="scan_chip_date_label">التاريخ</string>
+    <string name="scan_chip_date_hunting">جاري البحث…</string>
+    <string name="scan_chip_format">%1$s: %2$s</string>
+    <string name="scan_cd_resume_camera">استئناف الكاميرا</string>
+    <string name="scan_cd_pause_camera">إيقاف الكاميرا مؤقتاً</string>
+    <string name="scan_cd_torch">الكشاف</string>
+    <string name="scan_demo_title">منصة تجربة الباركود / الصلاحية</string>
+    <string name="scan_demo_subtitle">اختبر التعرف على الباركود والتواريخ المطبوعة بدون كاميرا.</string>
+    <string name="scan_demo_barcode_chip_format">%1$s %2$s</string>
+    <string name="scan_field_barcode_number">رقم الباركود</string>
+    <string name="scan_btn_lookup">بحث</string>
+    <string name="scan_draft_title">عنصر جديد</string>
+    <string name="scan_draft_staple_chip_format">%1$s · %2$s</string>
+    <string name="scan_cd_decrease_expiry">إنقاص الصلاحية يوماً واحداً</string>
+    <string name="scan_cd_increase_expiry">زيادة الصلاحية يوماً واحداً</string>
+    <string name="scan_btn_save_shelf">حفظ في الرف</string>
+    <string name="scan_batch_title">ماسح دُفعات أكياس التسوق والرف</string>
+    <string name="scan_batch_locked_body">امسح صورة مشتريات أو الصق قائمتك، وسيحصل كل صنف على تقدير صلاحية حسب المنطقة.</string>
+    <string name="scan_batch_field_items">الأصناف (مفصولة بفاصلة أو سطر)</string>
+    <string name="scan_batch_chip_format">%1$s · %2$dي</string>
+    <string name="scan_btn_scan_photo">مسح صورة</string>
+    <string name="scan_btn_add_items_format">إضافة %1$d عناصر</string>
+    <string name="scan_receipt_locked_title">مستورد الفواتير إلى المخزن</string>
+    <string name="scan_receipt_locked_body">امسح صورة فاتورة أو الصق النص لإضافة مشترياتك بالكامل بلمسة واحدة.</string>
+    <string name="scan_receipt_title">الفاتورة إلى المخزن</string>
+    <string name="scan_receipt_field_text">نص الفاتورة</string>
+    <string name="scan_btn_demo_receipt">فاتورة تجريبية</string>
+    <string name="scan_btn_import_items_format">استيراد %1$d عناصر</string>
+    <string name="scan_receipt_line_format">%1$s (%2$dي)</string>
+    <string name="scan_cd_remove_item_format">إزالة %1$s</string>
+
+    <!-- Scan & ProTools ViewModel Messages -->
+    <string name="scan_note_personal_memory">تم التعرف عليه من ذاكرة الباركود الشخصية</string>
+    <string name="scan_note_staples_dict">تم التعرف عليه من قاموس الأساسيات المدمج</string>
+    <string name="scan_note_unknown_barcode">باركود جديد — سمِّه مرة واحدة وسيتذكره شلف مايند</string>
+    <string name="scan_note_parsed_date_format">تمت قراءة \"%1$s\" %2$s من الملصق</string>
+    <string name="scan_note_parsed_date_default_keyword">التاريخ</string>
+    <string name="scan_msg_open_image_failed">تعذر فتح هذه الصورة</string>
+    <string name="scan_msg_no_barcode_or_date">لم يتم العثور على باركود أو تاريخ في الصورة</string>
+    <string name="scan_msg_name_required">أدخل اسماً أولاً</string>
+    <string name="scan_msg_saved_format">تم حفظ %1$s في %2$s</string>
+    <string name="pro_msg_open_photo_failed">تعذر فتح هذه الصورة</string>
+    <string name="pro_msg_batch_added_format">تمت إضافة %1$d عنصر(عناصر) إلى الرف</string>
+    <string name="pro_msg_receipt_imported_format">تم استيراد %1$d عنصر(عناصر) من الفاتورة</string>
+    <string name="pro_msg_chef_empty">أضف بعض الطعام أولاً ليقوم الطاهي بإنقاذه</string>
+    <string name="pro_msg_chef_rescued_format">تم إنقاذ %1$d عنصر(عناصر) بوصفة %2$s!</string>
+    <string name="pro_msg_batch_no_staples">لم يتم رصد أصناف معروفة في الصورة — اكتبها أو اختر قائمة جاهزة</string>
+    <string name="pro_msg_batch_spotted_format">تم رصد %1$d صنف(أصناف) في الصورة</string>
+    <string name="pro_msg_receipt_no_lines">لم يتم العثور على أسطر أسعار — عدّل النص أو الصقه</string>
+    <string name="pro_msg_receipt_parsed_format">تمت قراءة %1$d عنصر(عناصر) من صورة الفاتورة</string>
+
+    <!-- Chef Screen -->
+    <string name="chef_title">طاهي الإنقاذ</string>
+    <string name="chef_subtitle_format">%1$d عنصر(عناصر) بحاجة للإنقاذ خلال 48 ساعة. تُعد الوصفات على الجهاز دون إنترنت.</string>
+    <string name="chef_locked_title">طاهي الإنقاذ الذكي على الجهاز</string>
+    <string name="chef_locked_body">وصفات خطوة بخطوة بلا هدر تُعطي الأولوية للمكونات المنتهية خلال 48 ساعة مع بدائل متاحة.</string>
+    <string name="chef_btn_compose">إعداد وصفات الإنقاذ</string>
+    <string name="chef_empty_hint">اضغط أعلاه لتحويل المكونات القريبة من الانتهاء إلى وجبة.</string>
+    <string name="chef_prep_minutes_format">%1$d د</string>
+    <string name="chef_uses_format">يستخدم: %1$s</string>
+    <string name="chef_step_format">%1$d. %2$s</string>
+    <string name="chef_substitutions_title">بدائل المخزن دون إنترنت</string>
+    <string name="chef_substitution_bullet_format">• %1$s</string>
+    <string name="chef_btn_cooked">تم الطهي! تحديد العناصر كمستهلكة</string>
+
+    <!-- Grocery / Restock Screen -->
+    <string name="grocery_title">قائمة التسوق</string>
+    <string name="grocery_subtitle">تصل الأطعمة المستهلكة هنا تلقائياً. اضغط إعادة تخزين لإعادتها إلى الرف.</string>
+    <string name="grocery_share_title">مشاركة قائمة التسوق</string>
+    <string name="grocery_share_failed">لا يوجد تطبيق متاح لمشاركة القائمة</string>
+    <string name="grocery_restocked_format">تمت إعادة تخزين %1$s في %2$s</string>
+    <string name="grocery_btn_clear_checked">مسح المحدد</string>
+    <string name="grocery_empty_title">قائمة تسوق هادئة وفارغة</string>
+    <string name="grocery_empty_body">تظهر العناصر التي تستهلكها من رفك هنا تلقائياً.</string>
+    <string name="grocery_field_add">إضافة إلى القائمة</string>
+    <string name="grocery_btn_add">إضافة</string>
+    <string name="grocery_cd_restock_format">إعادة تخزين %1$s</string>
+    <string name="grocery_btn_restock">إعادة تخزين</string>
+
+    <!-- Auth Screen & ViewModel -->
+    <string name="auth_btn_continue_offline">المتابعة دون إنترنت</string>
+    <string name="auth_hero_sign_in_title">حافظ على مزامنة رفك</string>
+    <string name="auth_hero_create_title">إنشاء حساب مخزنك</string>
+    <string name="auth_hero_reauth_title">تحقق من تسجيل دخولك</string>
+    <string name="auth_hero_sign_in_subtitle">سجّل الدخول اختيارياً لنسخ مخزنك وقائمة التسوق والباركود احتياطياً بين أجهزتك.</string>
+    <string name="auth_hero_create_subtitle">يعمل شلف مايند دائماً دون إنترنت وبلا حدود. أضف حساباً سحابياً متى شئت.</string>
+    <string name="auth_hero_reauth_subtitle">تحقق من هويتك قبل أن يمسح شلف مايند نسختك السحابية ويحذف حسابك.</string>
+    <string name="auth_tab_sign_in">تسجيل الدخول</string>
+    <string name="auth_tab_create_account">إنشاء حساب</string>
+    <string name="auth_btn_google">المتابعة باستخدام Google</string>
+    <string name="auth_btn_google_reauth">التحقق باستخدام Google</string>
+    <string name="auth_divider_or_email">أو بالبريد الإلكتروني</string>
+    <string name="auth_field_display_name">الاسم الظاهر (اختياري)</string>
+    <string name="auth_field_email">البريد الإلكتروني</string>
+    <string name="auth_confirm_password_for_format">تأكيد كلمة المرور لـ %1$s</string>
+    <string name="auth_field_password">كلمة المرور</string>
+    <string name="auth_password_hint">6 أحرف على الأقل</string>
+    <string name="auth_cd_show_password">إظهار كلمة المرور</string>
+    <string name="auth_cd_hide_password">إخفاء كلمة المرور</string>
+    <string name="auth_btn_forgot_password">نسيت كلمة المرور؟</string>
+    <string name="auth_btn_sign_in_email">الدخول بالبريد</string>
+    <string name="auth_btn_create_account">إنشاء حساب</string>
+    <string name="auth_btn_verify_delete">تحقق واحذف الحساب</string>
+    <string name="auth_btn_continue_without">المتابعة بدون حساب</string>
+    <string name="auth_btn_cancel_deletion">إلغاء حذف الحساب</string>
+    <string name="auth_msg_signed_in_synced">تم تسجيل الدخول ومزامنة النسخة السحابية</string>
+    <string name="auth_msg_signed_in_retry">تم الدخول؛ ستُعاود المزامنة عند توفر الإنترنت</string>
+    <string name="auth_msg_account_deleted">تم حذف الحساب والبيانات السحابية نهائياً. مخزنك المحلي يبقى آمناً.</string>
+    <string name="auth_err_invalid_email">يرجى إدخال بريد إلكتروني صحيح.</string>
+    <string name="auth_err_empty_password">يرجى إدخال كلمة المرور.</string>
+    <string name="auth_err_short_password">يجب أن تتكون كلمة المرور من 6 أحرف على الأقل.</string>
+    <string name="auth_err_google_signin">تعذر إكمال تسجيل الدخول عبر Google.</string>
+    <string name="auth_err_email_signin">تعذر تسجيل الدخول بالبريد الإلكتروني.</string>
+    <string name="auth_err_create_account">تعذر إنشاء الحساب.</string>
+    <string name="auth_err_reset_enter_email">أدخل بريدك الإلكتروني أعلاه لإرسال رابط إعادة التعيين.</string>
+    <string name="auth_info_reset_sent_format">تم إرسال تعليمات إعادة تعيين كلمة المرور إلى %1$s.</string>
+    <string name="auth_err_reset_failed">تعذر إرسال بريد إعادة تعيين كلمة المرور.</string>
+    <string name="auth_err_reauth_failed">فشل التحقق. يرجى التأكد والمحاولة مجدداً.</string>
+
+    <!-- Subscription Screen & ViewModel -->
+    <string name="sub_title">الخطط و ShelfMind Pro</string>
+    <string name="sub_badge_pro">ShelfMind Pro</string>
+    <string name="sub_badge_free">الخطة المجانية</string>
+    <string name="sub_hero_pro_title">جميع أدوات المطبخ الذكية مفعّلة</string>
+    <string name="sub_hero_free_title">المجانية تبقى غير محدودة للأبد</string>
+    <string name="sub_hero_pro_body">الرؤية المزدوجة، المسح الجماعي، طاهي الإنقاذ ومستورد الفواتير مفعلة على الجهاز.</string>
+    <string name="sub_hero_free_body">بلا حدود للعناصر وبلا إعلانات. قم بالترقية متى شئت لميزات OCR والطاهي والدفعات.</string>
+    <string name="sub_matrix_title">المجانية مقابل Pro</string>
+    <string name="sub_matrix_col_capability">الميزة</string>
+    <string name="sub_matrix_col_free">مجاني</string>
+    <string name="sub_matrix_col_pro">Pro</string>
+    <string name="sub_matrix_val_unlimited">غير محدود</string>
+    <string name="sub_matrix_val_included">مشمول</string>
+    <string name="sub_matrix_val_barcode_only">باركود فقط</string>
+    <string name="sub_matrix_val_full_hud">شاشة كاملة</string>
+    <string name="sub_matrix_val_none">—</string>
+    <string name="sub_row_items">عناصر المخزن والثلاجة والمجمد</string>
+    <string name="sub_row_barcodes">باركود محلي + 144 مادة أساسية</string>
+    <string name="sub_row_fifo">ترتيب FIFO والتنبيهات وودجت Glance</string>
+    <string name="sub_row_backup">نسخ احتياطي محمول JSON و CSV</string>
+    <string name="sub_row_hud">شاشة الرؤية المزدوجة المباشرة (باركود + تاريخ)</string>
+    <string name="sub_row_batch">ماسح جماعي للأكياس والصور</string>
+    <string name="sub_row_chef">طاهي الإنقاذ على الجهاز (خطط 48س)</string>
+    <string name="sub_row_receipt">مستورد صور ونصوص الفواتير</string>
+    <string name="sub_choose_plan">اختر خطة</string>
+    <string name="sub_cta_pro_active">ShelfMind Pro مفعل</string>
+    <string name="sub_cta_preview_settings">معاينة Pro في الإعدادات</string>
+    <string name="sub_cta_continue_format">المتابعة مع %1$s · %2$s</string>
+    <string name="sub_btn_restore">استعادة المشتريات</string>
+    <string name="sub_btn_manage_play">الإدارة في Play</string>
+    <string name="sub_footer_note">يمكنك الإلغاء في أي وقت عبر Google Play. تبقى جميع سجلاتك ملكك محلياً.</string>
+    <string name="sub_msg_already_pro">ShelfMind Pro مفعل بالفعل على هذا الجهاز.</string>
+    <string name="sub_msg_foss_preview">إصدارات FOSS لا تتضمن فوترة Play. يمكنك تجربة جميع أدوات Pro من الإعدادات ← المطور والمعاينة.</string>
+    <string name="sub_msg_checkout_starting_format">جاري بدء الدفع عبر متجر Play لخطة %1$s…</string>
+    <string name="sub_msg_checkout_soon">سيفتح الدفع عبر Google Play قريباً. اختبر كل أداة Pro من الإعدادات ← المطور والمعاينة.</string>
+    <string name="sub_msg_restored_pro">تمت استعادة صلاحية ShelfMind Pro.</string>
+    <string name="sub_msg_restored_free">تم فحص المشتريات — أنت حالياً على الخطة المجانية.</string>
+    <string name="sub_msg_restore_failed">تعذر التحقق من المشتريات الآن. يرجى المحاولة مجدداً.</string>
+    <string name="sub_msg_no_play_store">افتح متجر Google Play ← الدفعات والاشتراكات لإدارة الخطط.</string>
+
+    <!-- Settings Screen, Sections & ViewModel -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_foss_card_title" formatted="false">100% محلي وخاص (FOSS)</string>
+    <string name="settings_foss_vault_title">خزينة مطبخ على الجهاز</string>
+    <string name="settings_foss_vault_body">دون إذن إنترنت ودون خدمات Google ودون أي تتبع. استخدم النسخ الاحتياطي JSON أو CSV أدناه في أي وقت.</string>
+    <string name="settings_account_card_title">الحساب والنسخ السحابي</string>
+    <string name="settings_account_signed_out_title">نسخ سحابي مجاني اختياري</string>
+    <string name="settings_account_signed_out_body" formatted="false">يعمل شلف مايند 100% دون إنترنت. سجّل الدخول بـ Google أو البريد للمزامنة بين الأجهزة.</string>
+    <string name="settings_btn_sign_in_create">تسجيل الدخول أو إنشاء حساب</string>
+    <string name="settings_sync_details_format">آخر مزامنة %1$s · %2$d عنصر · %3$s</string>
+    <string name="settings_sync_ready_format">تم الدخول عبر %1$s · اضغط مزامنة الآن لنسخ رفك</string>
+    <string name="settings_btn_sync_now">مزامنة الآن</string>
+    <string name="settings_btn_log_out">تسجيل الخروج</string>
+    <string name="settings_btn_delete_account">حذف الحساب</string>
+    <string name="settings_deleting_account">جاري حذف الحساب…</string>
+    <string name="settings_plan_card_title">الاشتراك والخطة</string>
+    <string name="settings_plan_pro_title">ShelfMind Pro مفعل</string>
+    <string name="settings_plan_free_title">الخطة المجانية (عناصر غير محدودة)</string>
+    <string name="settings_plan_pro_body">الشاشة المزدوجة والماسح الجماعي وطاهي الإنقاذ ومستورد الفواتير مفعلة.</string>
+    <string name="settings_plan_free_body">قم بالترقية متى شئت لشاشة الرؤية المزدوجة وطاهي الإنقاذ وأدوات الدفعات.</string>
+    <string name="settings_tier_pro">PRO</string>
+    <string name="settings_tier_free">مجاني</string>
+    <string name="settings_btn_manage_plan">إدارة الخطة ومقارنة الميزات</string>
+    <string name="settings_prefs_card_title">تفضيلات التطبيق</string>
+    <string name="settings_theme_label">المظهر</string>
+    <string name="settings_default_zone_label">منطقة التخزين الافتراضية</string>
+    <string name="settings_alerts_title">تنبيهات الصلاحية اليومية</string>
+    <string name="settings_alerts_subtitle">إجراءات الإشعار: مستهلك، المجمد +30ي، إضافة للتسوق</string>
+    <string name="settings_alert_hour_title">ساعة التنبيه</string>
+    <string name="settings_alert_hour_format">%1$d:00</string>
+    <string name="settings_warn_ahead_title">التنبيه مسبقاً</string>
+    <string name="settings_warn_ahead_format">%1$d أيام</string>
+    <string name="settings_btn_test_alert">إرسال إشعار تجريبي</string>
+    <string name="settings_dynamic_color_title">الألوان الديناميكية</string>
+    <string name="settings_dynamic_color_subtitle">استخدام ألوان الخلفية بدلاً من Organic Calm</string>
+    <string name="settings_haptics_title">الاهتزاز التفاعلي</string>
+    <string name="settings_haptics_subtitle">اهتزازات خفيفة عند السحب وتثبيت المسح</string>
+    <string name="settings_cd_decrease_format">إنقاص %1$s</string>
+    <string name="settings_cd_increase_format">زيادة %1$s</string>
+    <string name="settings_data_card_title">البيانات والخصوصية</string>
+    <string name="settings_data_card_subtitle">يبقى كل شيء على هذا الجهاز. صدّر واستورد بحرية.</string>
+    <string name="settings_btn_export_json">تصدير JSON</string>
+    <string name="settings_btn_export_csv">تصدير CSV</string>
+    <string name="settings_btn_import_backup">استيراد JSON / CSV</string>
+    <string name="settings_btn_barcodes_count_format">%1$d باركود</string>
+    <string name="settings_row_clear_cache_title">مسح الذاكرة المؤقتة</string>
+    <string name="settings_row_clear_cache_subtitle">يحرر الملفات المؤقتة ويحافظ على مخزنك</string>
+    <string name="settings_row_privacy_policy">سياسة الخصوصية</string>
+    <string name="settings_row_terms_of_service">شروط الخدمة</string>
+    <string name="settings_barcodes_title">ذاكرة الباركود الشخصية</string>
+    <string name="settings_barcodes_empty">لا توجد رموز باركود محفوظة بعد. امسح أي صنف جديد مرة واحدة واحفظه.</string>
+    <string name="settings_barcode_meta_format">%1$s · %2$s · %3$dي</string>
+    <string name="settings_cd_forget_format">نسيان %1$s</string>
+    <string name="settings_about_card_title">حول التطبيق والمشاركة</string>
+    <string name="settings_row_rate_title">تقييم ShelfMind</string>
+    <string name="settings_row_rate_subtitle">يساعد الآخرين على اكتشاف تتبع المطبخ دون إعلانات</string>
+    <string name="settings_row_share_title">مشاركة ShelfMind</string>
+    <string name="settings_row_share_subtitle">ادعُ العائلة أو الزملاء لتقليل هدر الطعام</string>
+    <string name="settings_row_feedback_title">إرسال ملاحظات</string>
+    <string name="settings_row_feedback_subtitle">الإبلاغ عن مشكلة أو طلب مادة أساسية</string>
+    <string name="settings_row_licenses_title">الإصدار وتراخيص المصادر المفتوحة</string>
+    <string name="settings_row_licenses_subtitle_format">v%1$s · %2$s · %3$s</string>
+    <string name="settings_dev_title">المطور والمعاينة</string>
+    <string name="settings_dev_pro_active">وضع المعاينة: Pro مفعل</string>
+    <string name="settings_dev_free_active">وضع المعاينة: مجاني</string>
+    <string name="settings_dev_cd_collapse">طي معاينة المطور</string>
+    <string name="settings_dev_cd_expand">توسيع معاينة المطور</string>
+    <string name="settings_dev_toggle_title">معاينة Pro</string>
+    <string name="settings_dev_toggle_subtitle">اختبار الشاشة المزدوجة والماسح الجماعي وطاهي الإنقاذ ومستورد الفواتير</string>
+    <string name="settings_dev_note">بدّل بحرية بين المجاني وPro قبل إطلاق فوترة Play.</string>
+
+    <!-- Settings Dialogs & External Actions -->
+    <string name="settings_dialog_logout_title">تسجيل الخروج من ShelfMind؟</string>
+    <string name="settings_dialog_logout_body">ستتوقف المزامنة السحابية حتى تسجل الدخول مجدداً. تبقى جميع أصنافك وقائمة التسوق والباركود على هذا الجهاز بأمان.</string>
+    <string name="settings_dialog_logout_confirm">تسجيل الخروج</string>
+    <string name="settings_dialog_logout_dismiss">البقاء متصلاً</string>
+    <string name="settings_dialog_clear_cache_title">مسح الذاكرة المؤقتة؟</string>
+    <string name="settings_dialog_clear_cache_body">يمسح الملفات المؤقتة دون المساس بمخزنك أو قائمة التسوق أو الباركود.</string>
+    <string name="settings_dialog_clear_cache_confirm">مسح المؤقت</string>
+    <string name="settings_dialog_delete_step1_title">حذف الحساب السحابي؟</string>
+    <string name="settings_dialog_delete_step1_body">سيؤدي حذف حسابك إلى مسح تسجيل دخولك في ShelfMind ونسخك السحابية نهائياً. يبقى مخزنك المحلي متاحاً دون إنترنت.</string>
+    <string name="settings_dialog_delete_step1_dismiss">الإبقاء على الحساب</string>
+    <string name="settings_dialog_delete_step2_title">تأكيد الحذف النهائي</string>
+    <string name="settings_dialog_delete_step2_body">لا يمكن التراجع عن هذا الإجراء. سيتم حذف جميع اللقطات السحابية والتفضيلات المرتبطة بحسابك نهائياً.</string>
+    <string name="settings_dialog_delete_step2_confirm">حذف نهائي</string>
+    <string name="settings_msg_exported_json">تم تصدير نسخة JSON</string>
+    <string name="settings_msg_exported_csv">تم تصدير CSV</string>
+    <string name="settings_msg_export_failed">تعذر حفظ ملف التصدير</string>
+    <string name="settings_msg_read_backup_failed">تعذر قراءة ملف النسخة الاحتياطية</string>
+    <string name="settings_msg_imported_format">تم استيراد %1$d عنصر(عناصر)</string>
+    <string name="settings_msg_no_browser">لا يتوفر متصفح أو تطبيق متجر على هذا الجهاز</string>
+    <string name="settings_share_text">تتبع مشترياتك وامسح تواريخ الصلاحية دون إنترنت وقلّل هدر الطعام مع ShelfMind: https://github.com/maansinghsidhu/shelf-mind</string>
+    <string name="settings_share_chooser">مشاركة ShelfMind</string>
+    <string name="settings_msg_no_share_app">لا يوجد تطبيق متاح لمشاركة ShelfMind</string>
+    <string name="settings_feedback_subject_format">ملاحظات ShelfMind (v%1$s)</string>
+    <string name="settings_msg_no_email_app">لم يُعثر على تطبيق بريد — تواصل معنا عبر github.com/maansinghsidhu/shelf-mind</string>
+    <string name="settings_msg_test_alert_sent">تم إرسال تنبيه تفاعلي — تحقق من لوحة الإشعارات</string>
+    <string name="settings_msg_test_alert_permission">فعّل إذن الإشعارات لمعاينة التنبيهات</string>
+    <string name="settings_msg_forgot_barcode_format">تم نسيان الباركود المحفوظ %1$s</string>
+    <string name="settings_msg_sign_in_to_sync">سجّل الدخول لمزامنة مخزنك بين الأجهزة</string>
+    <string name="settings_msg_cloud_up_to_date">النسخة السحابية محدثة</string>
+    <string name="settings_msg_cloud_sync_failed">تعذر إتمام المزامنة السحابية الآن</string>
+    <string name="settings_msg_signed_out">تم تسجيل الخروج. مخزنك المحلي يبقى آمناً دون إنترنت.</string>
+    <string name="settings_msg_cache_cleared_kb_format">تم مسح %1$d كيلوبايت من المؤقت؛ سجلات المخزن سليمة</string>
+    <string name="settings_msg_cache_cleared">تم مسح المؤقت؛ سجلات المخزن سليمة</string>
+
+    <!-- Legal Sheets -->
+    <string name="legal_privacy_title">سياسة الخصوصية</string>
+    <string name="legal_privacy_effective_format">سارية لإصدار ShelfMind %1$s (%2$s)</string>
+    <string name="legal_privacy_sec1">1. بيانات المخزن محلية أولاً\nتُحفظ أصنافك وتواريخ الصلاحية وقائمة التسوق والباركود المحفوظة والتفضيلات محلياً على جهازك. تعمل إطارات الكاميرا ومسح الباركود والتعرف الضوئي على الجهاز حصراً.</string>
+    <string name="legal_privacy_sec2">2. صفر إعلانات وصفر متتبعات\nلا يحتوي ShelfMind على أي حزم إعلانية أو تتبع بين التطبيقات أو وسطاء بيانات. وتزيل نسخة FOSS مفتوحة المصدر إذن الإنترنت بالكامل.</string>
+    <string name="legal_privacy_sec3">3. المزامنة السحابية الاختيارية (نسخة Google Play)\nإذا اخترت تسجيل الدخول عبر Google أو البريد في إصدار Google Play، تتم مصادقة حسابك عبر مستأجر Identity Platform المعزول (shelf-mind-vovp2) وتُحفظ النسخ في قاعدة البيانات المخصصة (shelf-mind) فقط.</string>
+    <string name="legal_privacy_sec4">4. التصدير والحذف الدائم للحساب\nيمكنك تصدير جميع بياناتك بصيغة JSON أو CSV في أي وقت من الإعدادات، كما يمكنك حذف نسخك السحابية وحسابك نهائياً من الإعدادات ← الحساب والنسخ السحابي ← حذف الحساب.</string>
+    <string name="legal_terms_title">شروط الخدمة</string>
+    <string name="legal_terms_subtitle">ShelfMind — رفيق المخزن وتواريخ الصلاحية</string>
+    <string name="legal_terms_sec1">1. إرشادات المطبخ وسلامة الغذاء\nيقدم ShelfMind تقديرات الصلاحية وترتيب FIFO وقراءة التواريخ واقتراحات الوجبات المحلية كأدوات مساعدة تنظيمية فقط. افحص الطعام دائماً بالنظر والشم قبل تناوله.</string>
+    <string name="legal_terms_sec2">2. ملكية البيانات والمصدر المفتوح\nShelfMind برنامج مفتوح المصدر مرخص بموجب رخصة Apache 2.0. تحتفظ بالملكية الكاملة لبياناتك ويمكنك تصديرها أو حذفها في أي وقت.</string>
+    <string name="legal_terms_sec3">3. الخطط الاختيارية والخدمات السحابية\nيبقى التتبع الأساسي مجانياً دون حد أقصى للعناصر. تخضع ترقيات Pro والنسخ السحابي في Google Play لسياسات الفوترة والاسترداد الخاصة بـ Google Play.</string>
+    <string name="legal_licenses_title">تراخيص المصادر المفتوحة</string>
+    <string name="legal_licenses_subtitle_format">ShelfMind %1$s · %2$s</string>
+    <string name="legal_licenses_body_format">• مصدر تطبيق ShelfMind — رخصة Apache 2.0\n• Jetpack Compose, Material 3, Room, DataStore, Glance, CameraX &amp; WorkManager — Apache 2.0\n• Kotlin Coroutines &amp; kotlinx.serialization — Apache 2.0\n• محرك الرؤية النشط: %1$s\n• التعرف الضوئي والباركود FOSS: Tesseract4Android &amp; ZXing Core — Apache 2.0\n• الخطوط: Newsreader &amp; Atkinson Hyperlegible — SIL Open Font License (OFL 1.1)</string>
+
+    <!-- Notifications & Glance Widget -->
+    <string name="notif_channel_name">تنبيهات الصلاحية</string>
+    <string name="notif_channel_desc">تذكيرات يومية للأطعمة التي يجب استخدامها قريباً</string>
+    <string name="notif_content_format">%1$s · %2$s</string>
+    <string name="notif_action_consumed">مستهلك</string>
+    <string name="notif_action_freeze">للمجمد +30ي</string>
+    <string name="notif_action_readd">لقائمة التسوق</string>
+    <string name="notif_preview_item_name">سبانخ صغيرة (معاينة)</string>
+    <string name="widget_header_title">اليوم / 48 ساعة</string>
+    <string name="widget_btn_scan">+ مسح</string>
+    <string name="widget_count_today_suffix">\u0020اليوم</string>
+    <string name="widget_count_48h_suffix">\u0020خلال 48س</string>
+    <string name="widget_next_format">التالي: %1$s · %2$s</string>
+    <string name="widget_all_fresh">كل ما على رفك طازج.</string>
+    <string name="widget_row_format">%1$s · %2$s (%3$s)</string>
+</resources>

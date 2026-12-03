@@ -1,0 +1,7 @@
+ShelfMind v1.0.0:
+• Controle offline ilimitado de Geladeira, Freezer e Despensa
+• Leitor de código offline com memória local e base de 144 itens
+• Linha FIFO, lista de reposição, exportação JSON/CSV e widget Glance Usar hoje
+• Notificações interativas (Consumido, Freezer +30d, Lista de compras)
+• HUD de visão dupla, lote/foto, Chef de Resgate e importador de cupom (Pro + Prévia)
+• Backup opcional Google/E-mail e exclusão de conta (Play)

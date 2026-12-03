@@ -6,6 +6,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.appfactory.shelfmind.AppContainer
+import io.appfactory.shelfmind.R
 import io.appfactory.shelfmind.data.BarcodeSource
 import io.appfactory.shelfmind.domain.ExpiryDateParser
 import io.appfactory.shelfmind.domain.FreshnessCalculator
@@ -16,6 +17,7 @@ import io.appfactory.shelfmind.domain.model.PantryItem
 import io.appfactory.shelfmind.domain.model.StapleEntry
 import io.appfactory.shelfmind.domain.model.StorageZone
 import io.appfactory.shelfmind.platform.ImageBitmapUtils
+import io.appfactory.shelfmind.platform.LocalizedStrings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -80,9 +82,12 @@ class ScanViewModel(
                 val days = found.shelfLifeDays ?: catalog.estimateDays(nextName, zone)
                 val note =
                     when (found.source) {
-                        BarcodeSource.PERSONAL_MEMORY -> "Recognised from your personal barcode memory"
-                        BarcodeSource.DEMO_BENCH -> "Recognised from the bundled staples dictionary"
-                        BarcodeSource.UNKNOWN -> "New barcode - name it once and ShelfMind will remember it"
+                        BarcodeSource.PERSONAL_MEMORY ->
+                            LocalizedStrings.get(container.appContext, R.string.scan_note_personal_memory)
+                        BarcodeSource.DEMO_BENCH ->
+                            LocalizedStrings.get(container.appContext, R.string.scan_note_staples_dict)
+                        BarcodeSource.UNKNOWN ->
+                            LocalizedStrings.get(container.appContext, R.string.scan_note_unknown_barcode)
                     }
                 val newExpiry =
                     if (s.draft.expiryManual) s.draft.expiresDay else FreshnessCalculator.today() + days
@@ -171,13 +176,25 @@ class ScanViewModel(
     /** Feeds stamped/dot-matrix text (live OCR or the Demo Expiry Bench) into the draft. */
     fun applyExpiryText(text: String): Boolean {
         val parsed = ExpiryDateParser.parse(text) ?: return false
+        val keyword =
+            parsed.keyword ?: LocalizedStrings.get(
+                container.appContext,
+                R.string.scan_note_parsed_date_default_keyword,
+            )
+        val note =
+            LocalizedStrings.get(
+                container.appContext,
+                R.string.scan_note_parsed_date_format,
+                keyword,
+                parsed.rawMatch,
+            )
         _state.updateDraft(savedStateHandle) { s ->
             s.copy(
                 draft =
                 s.draft.copy(
                     expiresDay = parsed.date.toEpochDay(),
                     expiryManual = true,
-                    note = "Read \"${parsed.keyword ?: "date"}\" ${parsed.rawMatch} from the label",
+                    note = note,
                 ),
                 hud = s.hud.copy(parsed = parsed),
             )
@@ -212,13 +229,15 @@ class ScanViewModel(
                     ImageBitmapUtils.decodeUprightBitmapFromUri(container.appContext, uri)
                 }
                 if (bitmap == null) {
-                    _state.update { it.copy(message = "Could not open that image") }
+                    val msg = LocalizedStrings.get(container.appContext, R.string.scan_msg_open_image_failed)
+                    _state.update { it.copy(message = msg) }
                 } else {
                     onFrame(bitmap, dualTarget)
                     val hud = _state.value.hud
                     val foundAny = hud.barcode != null || hud.parsed != null || hud.rawPreview.isNotBlank()
                     if (!foundAny) {
-                        _state.update { it.copy(message = "No barcode or date detected in photo") }
+                        val msg = LocalizedStrings.get(container.appContext, R.string.scan_msg_no_barcode_or_date)
+                        _state.update { it.copy(message = msg) }
                     }
                 }
             } finally {
@@ -233,7 +252,9 @@ class ScanViewModel(
         val d = current.draft
         if (current.isSaving) return
         if (d.name.isBlank()) {
-            _state.update { it.copy(message = "Give it a name first") }
+            _state.update {
+                it.copy(message = LocalizedStrings.get(container.appContext, R.string.scan_msg_name_required))
+            }
             return
         }
         _state.update { it.copy(isSaving = true) }
@@ -261,6 +282,9 @@ class ScanViewModel(
                 val resetZone =
                     runCatching { container.settings.snapshot().defaultZone }
                         .getOrDefault(StorageZone.FRIDGE)
+                val zoneLabel = LocalizedStrings.get(container.appContext, d.zone.labelRes)
+                val savedMsg =
+                    LocalizedStrings.get(container.appContext, R.string.scan_msg_saved_format, cleanName, zoneLabel)
                 _state.updateDraft(savedStateHandle) { s ->
                     s.copy(
                         draft =
@@ -269,7 +293,7 @@ class ScanViewModel(
                             expiresDay = today + resetZone.defaultShelfLifeDays,
                         ),
                         hud = HudState(engineName = s.hud.engineName),
-                        message = "Saved $cleanName to ${d.zone.label}",
+                        message = savedMsg,
                         savedCount = s.savedCount + 1,
                     )
                 }

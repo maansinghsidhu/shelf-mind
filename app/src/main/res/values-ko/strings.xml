@@ -1,0 +1,495 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">셸프마인드</string>
+    <string name="widget_description">오늘과 48시간 이내에 사용해야 할 식재료</string>
+    <string name="shortcut_scan">식품 스캔</string>
+    <string name="shortcut_chef">구조 셰프</string>
+
+    <!-- Navigation Tabs -->
+    <string name="nav_shelf">선반</string>
+    <string name="nav_add">추가</string>
+    <string name="nav_chef">셰프</string>
+    <string name="nav_restock">장보기</string>
+    <string name="nav_settings">설정</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="action_back">뒤로</string>
+    <string name="action_cancel">취소</string>
+    <string name="action_continue">계속</string>
+    <string name="action_delete">삭제</string>
+    <string name="action_done">완료</string>
+    <string name="action_not_now">나중에</string>
+    <string name="action_restore">복원</string>
+    <string name="action_undo">실행 취소</string>
+    <string name="zone_all">전체</string>
+
+    <!-- Storage Zones -->
+    <string name="zone_fridge">냉장</string>
+    <string name="zone_freezer">냉동</string>
+    <string name="zone_pantry">실온</string>
+
+    <!-- Freshness Buckets -->
+    <string name="bucket_use_today">오늘 사용 및 만료</string>
+    <string name="bucket_next_48h">48시간 이내</string>
+    <string name="bucket_this_week">이번 주</string>
+    <string name="bucket_fresh">신선 및 여유</string>
+
+    <!-- Freshness Labels & Arc -->
+    <string name="freshness_expired_days_ago_format">%1$d일 전 만료</string>
+    <string name="freshness_expired_yesterday">어제 만료</string>
+    <string name="freshness_use_today">오늘 사용</string>
+    <string name="freshness_tomorrow">내일</string>
+    <string name="freshness_days_left_format">%1$d일 남음</string>
+    <string name="freshness_arc_days_format">%1$d일</string>
+    <string name="freshness_arc_days_max">99+일</string>
+    <string name="freshness_arc_cd_expired">만료됨</string>
+    <string name="freshness_arc_cd_remaining_format">신선도: %1$s 남음</string>
+    <string name="freshness_arc_cd_format">신선도: %1$s</string>
+    <string name="swipe_release_to_consume">놓아서 소비 완료</string>
+    <string name="swipe_to_consume">밀어서 소비</string>
+
+    <!-- Categories -->
+    <string name="category_general">일반</string>
+    <string name="category_produce">채소·과일</string>
+    <string name="category_dairy">유제품</string>
+    <string name="category_eggs">달걀</string>
+    <string name="category_bakery">베이커리</string>
+    <string name="category_frozen">냉동식품</string>
+    <string name="category_grains">곡물</string>
+    <string name="category_meat">육류</string>
+    <string name="category_seafood">해산물</string>
+    <string name="category_canned">통조림</string>
+    <string name="category_condiments">양념·소스</string>
+    <string name="category_snacks">간식</string>
+    <string name="category_spices">향신료</string>
+    <string name="category_beverages">음료</string>
+    <string name="category_leftovers">남은 음식</string>
+
+    <!-- Sample Pantry & Demo Bench Items -->
+    <string name="demo_barcode_whole_milk">우유</string>
+    <string name="demo_barcode_greek_yogurt">그릭 요거트</string>
+    <string name="demo_barcode_large_eggs">대란 달걀</string>
+    <string name="demo_barcode_sourdough_bread">사워도우 빵</string>
+    <string name="demo_barcode_rolled_oats">오트밀</string>
+    <string name="sample_item_baby_spinach">어린 시금치</string>
+    <string name="sample_item_whole_milk">우유</string>
+    <string name="sample_item_large_eggs">대란 달걀</string>
+    <string name="sample_item_sourdough_loaf">사워도우 식빵</string>
+    <string name="sample_item_frozen_blueberries">냉동 블루베리</string>
+    <string name="sample_item_rolled_oats">오트밀</string>
+    <string name="haul_preset_dairy_run">유제품 장보기</string>
+    <string name="haul_preset_produce_bag">채소 꾸러미</string>
+    <string name="haul_preset_freezer_restock">냉동실 채우기</string>
+
+    <!-- Chef Filters -->
+    <string name="chef_filter_all">전체</string>
+    <string name="chef_filter_quick">간편 &lt;=15분</string>
+    <string name="chef_filter_vegetarian">채식</string>
+    <string name="chef_filter_one_pan">원팬 요리</string>
+
+    <!-- Theme Modes -->
+    <string name="theme_system">시스템</string>
+    <string name="theme_light">라이트</string>
+    <string name="theme_dark">다크</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">시스템 기본값</string>
+    <string name="settings_language_title">언어</string>
+    <string name="settings_language_change">변경</string>
+    <string name="settings_language_dialog_title">언어 선택</string>
+
+    <!-- Auth Providers & Cloud Sync Status -->
+    <string name="auth_provider_offline">오프라인</string>
+    <string name="auth_provider_preview">미리보기 세션</string>
+    <string name="auth_provider_google">Google</string>
+    <string name="auth_provider_email">이메일</string>
+    <string name="sync_status_ready">준비됨</string>
+    <string name="sync_status_syncing">동기화 중</string>
+    <string name="sync_status_synced">동기화됨</string>
+    <string name="sync_status_error">확인 필요</string>
+    <string name="sync_status_offline_only">오프라인 전용</string>
+
+    <!-- Billing Plans -->
+    <string name="plan_monthly_title">월간</string>
+    <string name="plan_monthly_price">$2.99 / 월</string>
+    <string name="plan_monthly_subtitle">부담 없는 월간 이용권</string>
+    <string name="plan_yearly_title">연간</string>
+    <string name="plan_yearly_price">$19.99 / 년</string>
+    <string name="plan_yearly_badge" formatted="false">44% 할인</string>
+    <string name="plan_yearly_subtitle">연간 결제 시 월 $1.67 수준</string>
+    <string name="plan_lifetime_title">평생 소장</string>
+    <string name="plan_lifetime_price">$39.99 일회성</string>
+    <string name="plan_lifetime_badge">1회 결제</string>
+    <string name="plan_lifetime_subtitle">한 번 결제로 ShelfMind Pro 평생 이용</string>
+
+    <!-- AppRoot & Pro Preview Sheet -->
+    <string name="app_engine_free">바코드 전용 (무료)</string>
+    <string name="pro_sheet_title">ShelfMind Pro</string>
+    <string name="pro_sheet_bullet_hud">• 듀얼 라이브 HUD: 바코드와 유통기한(BEST BY / EXP / MHD / BB) 동시 인식</string>
+    <string name="pro_sheet_bullet_batch">• 장바구니 및 사진 일괄 스캐너(보관 구역별 권장 기한 자동 적용)</string>
+    <string name="pro_sheet_bullet_chef">• 기기 내 구조 셰프: 48시간 임박 재료 우선 레시피 및 대체 재료 안내</string>
+    <string name="pro_sheet_bullet_receipt">• 영수증 사진 및 텍스트 일괄 식료품 가져오기</string>
+    <string name="pro_sheet_free_note">무료 버전은 언제나 등록 개수 제한이 없습니다.</string>
+    <string name="pro_sheet_btn_enable">Pro 미리보기 켜기</string>
+    <string name="pro_sheet_btn_compare">요금제 및 기능 비교</string>
+    <string name="pro_locked_btn_preview">Pro 미리보기</string>
+
+    <!-- Shelf Screen -->
+    <string name="shelf_title">내 선반</string>
+    <string name="shelf_subtitle_format">%1$d개 관리 중 · 무제한 · 선입선출 정렬</string>
+    <string name="shelf_search_placeholder">식품명 또는 분류 검색</string>
+    <string name="shelf_stat_use_today">오늘 사용</string>
+    <string name="shelf_stat_within_48h">48시간 내</string>
+    <string name="shelf_stat_this_week">이번 주</string>
+    <string name="shelf_bucket_header_format">%1$s (%2$d)</string>
+    <string name="shelf_empty_first_title">조용하고 비어 있는 선반</string>
+    <string name="shelf_empty_filtered_title">조건에 맞는 항목이 없습니다</string>
+    <string name="shelf_empty_first_body">바코드, 사진 또는 빠른 입력으로 첫 식재료를 추가하세요. 계정이나 수량 제한이 없습니다.</string>
+    <string name="shelf_empty_filtered_body">검색어를 지우거나 보관 구역을 바꿔보세요.</string>
+    <string name="shelf_btn_add_food">식품 추가</string>
+    <string name="shelf_btn_load_sample">샘플 주방 불러오기</string>
+    <string name="shelf_btn_clear_filters">필터 초기화</string>
+    <string name="shelf_item_meta_format">%1$s · %2$s</string>
+    <string name="shelf_item_meta_qty_format">%1$s · %2$s · x%3$d</string>
+    <string name="shelf_cd_consume_format">%1$s 소비 완료</string>
+    <string name="shelf_cd_more_format">%1$s 더보기</string>
+    <string name="shelf_menu_edit">세부 정보 수정</string>
+    <string name="shelf_menu_freeze">냉동실로 이동 +30일</string>
+    <string name="shelf_menu_readd">장보기 목록에 추가</string>
+    <string name="shelf_recently_finished">최근 소비한 항목</string>
+    <string name="shelf_edit_title">항목 수정</string>
+    <string name="shelf_field_name">이름</string>
+    <string name="shelf_field_name_error">항목 이름을 입력하세요</string>
+    <string name="shelf_btn_save_changes">변경 사항 저장</string>
+    <string name="shelf_btn_freezer_30d">냉동 +30일</string>
+    <string name="shelf_btn_consume">소비</string>
+    <string name="shelf_btn_delete_item">항목 삭제</string>
+    <string name="shelf_expires_format">만료일 %1$s</string>
+    <string name="shelf_delta_minus_1d">-1일</string>
+    <string name="shelf_delta_plus_days_format">+%1$d일</string>
+    <string name="shelf_quantity_format">수량 %1$d</string>
+    <string name="shelf_cd_decrease_qty">수량 감소</string>
+    <string name="shelf_cd_increase_qty">수량 증가</string>
+
+    <!-- Shelf ViewModel Messages -->
+    <string name="shelf_snack_consumed_format">%1$s 소비 완료 · 장보기 목록에 추가됨</string>
+    <string name="shelf_snack_restored_format">%1$s을(를) %2$s(으)로 복원했습니다</string>
+    <string name="shelf_snack_frozen_format">%1$s을(를) 냉동실로 옮겼습니다 (+30일)</string>
+    <string name="shelf_snack_updated_format">%1$s 업데이트됨</string>
+    <string name="shelf_snack_readded">장보기 목록에 추가했습니다</string>
+    <string name="shelf_snack_loaded_samples_format">샘플 항목 %1$d개를 불러왔습니다</string>
+
+    <!-- Scan / Add Screen & Scanner Components -->
+    <string name="scan_title">식품 추가</string>
+    <string name="scan_section_batch_receipt">일괄 및 영수증 도구</string>
+    <string name="scan_section_demo_bench">카메라 없이 체험</string>
+    <string name="scan_hud_title_pro">듀얼 타겟 비전 HUD</string>
+    <string name="scan_hud_title_free">바코드 스캐너</string>
+    <string name="scan_hud_subtitle_pro">상품 바코드와 인쇄된 BEST BY / EXP / MHD / BB 날짜를 동시에 읽습니다.</string>
+    <string name="scan_hud_subtitle_free" formatted="false">바코드를 비추거나 라벨 사진을 선택하세요. 100% 오프라인으로 동작합니다.</string>
+    <string name="scan_camera_unavailable">여기서 카메라를 사용할 수 없습니다 — 갤러리 사진이나 아래 데모 벤치를 이용하세요.</string>
+    <string name="scan_btn_close_camera">카메라 닫기</string>
+    <string name="scan_btn_live_camera">라이브 카메라</string>
+    <string name="scan_btn_photo">사진</string>
+    <string name="scan_engine_footer_format">엔진: %1$s · %2$d프레임</string>
+    <string name="scan_engine_footer_locked_format">엔진: %1$s · %2$d프레임 · 듀얼 잠금!</string>
+    <string name="scan_chip_barcode_label">바코드</string>
+    <string name="scan_chip_barcode_scanning">스캔 중…</string>
+    <string name="scan_chip_date_label">날짜</string>
+    <string name="scan_chip_date_hunting">탐색 중…</string>
+    <string name="scan_chip_format">%1$s: %2$s</string>
+    <string name="scan_cd_resume_camera">카메라 재개</string>
+    <string name="scan_cd_pause_camera">카메라 일시정지</string>
+    <string name="scan_cd_torch">플래시</string>
+    <string name="scan_demo_title">데모 바코드 / 유통기한 벤치</string>
+    <string name="scan_demo_subtitle">카메라 없이 바코드 및 날짜 인식을 테스트해 보세요.</string>
+    <string name="scan_demo_barcode_chip_format">%1$s %2$s</string>
+    <string name="scan_field_barcode_number">바코드 번호</string>
+    <string name="scan_btn_lookup">조회</string>
+    <string name="scan_draft_title">새 항목</string>
+    <string name="scan_draft_staple_chip_format">%1$s · %2$s</string>
+    <string name="scan_cd_decrease_expiry">유통기한 하루 줄이기</string>
+    <string name="scan_cd_increase_expiry">유통기한 하루 늘리기</string>
+    <string name="scan_btn_save_shelf">선반에 저장</string>
+    <string name="scan_batch_title">장바구니 및 선반 일괄 스캐너</string>
+    <string name="scan_batch_locked_body">장보기 사진을 스캔하거나 목록을 붙여넣으세요. 보관 구역별 예상 기한이 자동 설정됩니다.</string>
+    <string name="scan_batch_field_items">품목 (쉼표 또는 줄바꿈 구분)</string>
+    <string name="scan_batch_chip_format">%1$s · %2$d일</string>
+    <string name="scan_btn_scan_photo">사진 스캔</string>
+    <string name="scan_btn_add_items_format">%1$d개 추가</string>
+    <string name="scan_receipt_locked_title">영수증-주방 가져오기</string>
+    <string name="scan_receipt_locked_body">영수증 사진을 스캔하거나 텍스트를 붙여넣어 한 번에 식재료를 채우세요.</string>
+    <string name="scan_receipt_title">영수증 가져오기</string>
+    <string name="scan_receipt_field_text">영수증 텍스트</string>
+    <string name="scan_btn_demo_receipt">데모 영수증</string>
+    <string name="scan_btn_import_items_format">%1$d개 가져오기</string>
+    <string name="scan_receipt_line_format">%1$s (%2$d일)</string>
+    <string name="scan_cd_remove_item_format">%1$s 제거</string>
+
+    <!-- Scan & ProTools ViewModel Messages -->
+    <string name="scan_note_personal_memory">개인 바코드 메모리에서 인식됨</string>
+    <string name="scan_note_staples_dict">내장 기본 식재료 사전에서 인식됨</string>
+    <string name="scan_note_unknown_barcode">새 바코드 — 한 번 이름을 저장하면 다음부터 기억합니다</string>
+    <string name="scan_note_parsed_date_format">라벨에서 \"%1$s\" %2$s 읽음</string>
+    <string name="scan_note_parsed_date_default_keyword">날짜</string>
+    <string name="scan_msg_open_image_failed">해당 이미지를 열 수 없습니다</string>
+    <string name="scan_msg_no_barcode_or_date">사진에서 바코드나 날짜를 찾지 못했습니다</string>
+    <string name="scan_msg_name_required">먼저 이름을 입력하세요</string>
+    <string name="scan_msg_saved_format">%1$s을(를) %2$s에 저장했습니다</string>
+    <string name="pro_msg_open_photo_failed">해당 사진을 열 수 없습니다</string>
+    <string name="pro_msg_batch_added_format">선반에 %1$d개 항목을 추가했습니다</string>
+    <string name="pro_msg_receipt_imported_format">영수증에서 %1$d개 항목을 가져왔습니다</string>
+    <string name="pro_msg_chef_empty">먼저 식품을 추가하면 셰프가 레시피를 제안합니다</string>
+    <string name="pro_msg_chef_rescued_format">%2$s 요리로 %1$d개 식재료를 구했습니다!</string>
+    <string name="pro_msg_batch_no_staples">사진에서 알려진 식품을 찾지 못했습니다 — 직접 입력하거나 프리셋을 선택하세요</string>
+    <string name="pro_msg_batch_spotted_format">사진에서 %1$d개 식재료를 발견했습니다</string>
+    <string name="pro_msg_receipt_no_lines">가격이 포함된 줄이 없습니다 — 영수증 텍스트를 수정하거나 붙여넣으세요</string>
+    <string name="pro_msg_receipt_parsed_format">영수증 사진에서 %1$d개 항목을 분석했습니다</string>
+
+    <!-- Chef Screen -->
+    <string name="chef_title">구조 셰프</string>
+    <string name="chef_subtitle_format">48시간 내 사용해야 할 식재료 %1$d개. 인터넷 없이 기기 내에서 레시피를 만듭니다.</string>
+    <string name="chef_locked_title">기기 내 AI 구조 셰프</string>
+    <string name="chef_locked_body">48시간 이내 만료 식품을 우선 활용하는 단계별 제로 웨이스트 레시피와 대체 재료를 제공합니다.</string>
+    <string name="chef_btn_compose">구조 레시피 만들기</string>
+    <string name="chef_empty_hint">위 버튼을 눌러 유통기한 임박 재료로 저녁 메뉴를 만들어 보세요.</string>
+    <string name="chef_prep_minutes_format">%1$d분</string>
+    <string name="chef_uses_format">사용 재료: %1$s</string>
+    <string name="chef_step_format">%1$d. %2$s</string>
+    <string name="chef_substitutions_title">오프라인 주방 대체 재료</string>
+    <string name="chef_substitution_bullet_format">• %1$s</string>
+    <string name="chef_btn_cooked">요리 완료! 사용한 재료 소비 처리</string>
+
+    <!-- Grocery / Restock Screen -->
+    <string name="grocery_title">장보기 목록</string>
+    <string name="grocery_subtitle">소비한 식품이 자동으로 여기에 추가됩니다. 채우기를 눌러 선반으로 되돌리세요.</string>
+    <string name="grocery_share_title">장보기 목록 공유</string>
+    <string name="grocery_share_failed">목록을 공유할 수 있는 앱이 없습니다</string>
+    <string name="grocery_restocked_format">%1$s을(를) %2$s에 채웠습니다</string>
+    <string name="grocery_btn_clear_checked">체크 항목 지우기</string>
+    <string name="grocery_empty_title">차분하고 비어 있는 장보기 목록</string>
+    <string name="grocery_empty_body">선반에서 소비한 항목이 자동으로 여기에 표시됩니다.</string>
+    <string name="grocery_field_add">목록에 추가</string>
+    <string name="grocery_btn_add">추가</string>
+    <string name="grocery_cd_restock_format">%1$s 채우기</string>
+    <string name="grocery_btn_restock">채우기</string>
+
+    <!-- Auth Screen & ViewModel -->
+    <string name="auth_btn_continue_offline">오프라인으로 계속</string>
+    <string name="auth_hero_sign_in_title">주방 선반 동기화</string>
+    <string name="auth_hero_create_title">식료품 계정 만들기</string>
+    <string name="auth_hero_reauth_title">로그인 확인</string>
+    <string name="auth_hero_sign_in_subtitle">선택적으로 로그인해 기기 간에 식료품, 장보기 목록, 학습된 바코드를 백업하세요.</string>
+    <string name="auth_hero_create_subtitle">ShelfMind는 오프라인에서도 수량 제한 없이 작동합니다. 클라우드 계정은 언제든 추가할 수 있습니다.</string>
+    <string name="auth_hero_reauth_subtitle">클라우드 백업과 계정을 삭제하기 전에 본인 확인을 진행하세요.</string>
+    <string name="auth_tab_sign_in">로그인</string>
+    <string name="auth_tab_create_account">계정 만들기</string>
+    <string name="auth_btn_google">Google로 계속</string>
+    <string name="auth_btn_google_reauth">Google로 확인</string>
+    <string name="auth_divider_or_email">또는 이메일로</string>
+    <string name="auth_field_display_name">표시 이름 (선택)</string>
+    <string name="auth_field_email">이메일 주소</string>
+    <string name="auth_confirm_password_for_format">%1$s 비밀번호 확인</string>
+    <string name="auth_field_password">비밀번호</string>
+    <string name="auth_password_hint">6자 이상</string>
+    <string name="auth_cd_show_password">비밀번호 표시</string>
+    <string name="auth_cd_hide_password">비밀번호 숨기기</string>
+    <string name="auth_btn_forgot_password">비밀번호를 잊으셨나요?</string>
+    <string name="auth_btn_sign_in_email">이메일로 로그인</string>
+    <string name="auth_btn_create_account">계정 만들기</string>
+    <string name="auth_btn_verify_delete">확인 및 계정 삭제</string>
+    <string name="auth_btn_continue_without">계정 없이 계속</string>
+    <string name="auth_btn_cancel_deletion">계정 삭제 취소</string>
+    <string name="auth_msg_signed_in_synced">로그인 및 클라우드 백업 동기화 완료</string>
+    <string name="auth_msg_signed_in_retry">로그인됨; 온라인 연결 시 동기화를 다시 시도합니다</string>
+    <string name="auth_msg_account_deleted">계정과 클라우드 데이터가 영구 삭제되었습니다. 로컬 목록은 유지됩니다.</string>
+    <string name="auth_err_invalid_email">유효한 이메일 주소를 입력하세요.</string>
+    <string name="auth_err_empty_password">비밀번호를 입력하세요.</string>
+    <string name="auth_err_short_password">비밀번호는 최소 6자 이상이어야 합니다.</string>
+    <string name="auth_err_google_signin">Google 로그인을 완료할 수 없습니다.</string>
+    <string name="auth_err_email_signin">이메일로 로그인할 수 없습니다.</string>
+    <string name="auth_err_create_account">계정을 만들 수 없습니다.</string>
+    <string name="auth_err_reset_enter_email">재설정 링크를 받으려면 위에 이메일 주소를 입력하세요.</string>
+    <string name="auth_info_reset_sent_format">%1$s(으)로 비밀번호 재설정 안내를 보냈습니다.</string>
+    <string name="auth_err_reset_failed">비밀번호 재설정 이메일을 보낼 수 없습니다.</string>
+    <string name="auth_err_reauth_failed">확인에 실패했습니다. 다시 확인 후 시도해 주세요.</string>
+
+    <!-- Subscription Screen & ViewModel -->
+    <string name="sub_title">요금제 및 ShelfMind Pro</string>
+    <string name="sub_badge_pro">ShelfMind Pro</string>
+    <string name="sub_badge_free">무료 플랜</string>
+    <string name="sub_hero_pro_title">모든 스마트 주방 기능 잠금 해제</string>
+    <string name="sub_hero_free_title">무료 버전은 평생 무제한</string>
+    <string name="sub_hero_pro_body">듀얼 HUD, 일괄 스캔, 구조 셰프, 영수증 가져오기가 기기에서 작동 중입니다.</string>
+    <string name="sub_hero_free_body">수량 제한과 광고가 전혀 없습니다. OCR, 구조 셰프, 일괄 도구를 원할 때 업그레이드하세요.</string>
+    <string name="sub_matrix_title">무료 vs. Pro</string>
+    <string name="sub_matrix_col_capability">기능</string>
+    <string name="sub_matrix_col_free">무료</string>
+    <string name="sub_matrix_col_pro">Pro</string>
+    <string name="sub_matrix_val_unlimited">무제한</string>
+    <string name="sub_matrix_val_included">포함</string>
+    <string name="sub_matrix_val_barcode_only">바코드만</string>
+    <string name="sub_matrix_val_full_hud">전체 HUD</string>
+    <string name="sub_matrix_val_none">—</string>
+    <string name="sub_row_items">실온, 냉장 및 냉동 식품 관리</string>
+    <string name="sub_row_barcodes">오프라인 바코드 + 기본 식품 144종</string>
+    <string name="sub_row_fifo">선입선출 타임라인, 알림 및 Glance 위젯</string>
+    <string name="sub_row_backup">이동식 JSON 및 CSV 백업</string>
+    <string name="sub_row_hud">듀얼 타겟 라이브 HUD (바코드 + 만료일)</string>
+    <string name="sub_row_batch">장바구니 및 사진 일괄 스캐너</string>
+    <string name="sub_row_chef">기기 내 구조 셰프 (48시간 식단)</string>
+    <string name="sub_row_receipt">영수증 사진 및 텍스트 일괄 가져오기</string>
+    <string name="sub_choose_plan">요금제 선택</string>
+    <string name="sub_cta_pro_active">ShelfMind Pro가 활성화되었습니다</string>
+    <string name="sub_cta_preview_settings">설정에서 Pro 미리보기</string>
+    <string name="sub_cta_continue_format">%1$s 계속하기 · %2$s</string>
+    <string name="sub_btn_restore">구매 내역 복원</string>
+    <string name="sub_btn_manage_play">Play에서 관리</string>
+    <string name="sub_footer_note">Google Play에서 언제든 해지할 수 있습니다. 모든 데이터는 오프라인에 안전하게 유지됩니다.</string>
+    <string name="sub_msg_already_pro">이 기기에서는 이미 ShelfMind Pro가 활성화되어 있습니다.</string>
+    <string name="sub_msg_foss_preview">FOSS 빌드에는 Play 결제가 포함되지 않습니다. 설정 → 개발자 및 미리보기에서 모든 Pro 도구를 체험하세요.</string>
+    <string name="sub_msg_checkout_starting_format">%1$s Play 스토어 결제를 시작합니다…</string>
+    <string name="sub_msg_checkout_soon">Google Play 결제가 곧 열립니다. 설정 → 개발자 및 미리보기에서 모든 Pro 도구를 체험해 보세요.</string>
+    <string name="sub_msg_restored_pro">ShelfMind Pro 권한이 복원되었습니다.</string>
+    <string name="sub_msg_restored_free">구매 내역을 확인했습니다 — 현재 무료 플랜입니다.</string>
+    <string name="sub_msg_restore_failed">지금 구매 내역을 확인할 수 없습니다. 다시 시도해 주세요.</string>
+    <string name="sub_msg_no_play_store">Google Play 스토어 → 결제 및 정기 결제에서 요금제를 관리하세요.</string>
+
+    <!-- Settings Screen, Sections & ViewModel -->
+    <string name="settings_title">설정</string>
+    <string name="settings_foss_card_title" formatted="false">100% 오프라인 및 개인정보 보호 (FOSS)</string>
+    <string name="settings_foss_vault_title">기기 내 주방 보관함</string>
+    <string name="settings_foss_vault_body">인터넷 권한, Google 서비스, 추적이 전혀 없습니다. 아래에서 언제든 JSON 또는 CSV로 백업하세요.</string>
+    <string name="settings_account_card_title">계정 및 클라우드 백업</string>
+    <string name="settings_account_signed_out_title">선택적 무료 클라우드 백업</string>
+    <string name="settings_account_signed_out_body" formatted="false">ShelfMind는 100% 오프라인으로 작동합니다. Google 또는 이메일로 로그인해 기기 간에 동기화하세요.</string>
+    <string name="settings_btn_sign_in_create">로그인 또는 계정 만들기</string>
+    <string name="settings_sync_details_format">최근 동기화 %1$s · %2$d개 항목 · %3$s</string>
+    <string name="settings_sync_ready_format">%1$s(으)로 로그인됨 · 지금 동기화를 눌러 백업하세요</string>
+    <string name="settings_btn_sync_now">지금 동기화</string>
+    <string name="settings_btn_log_out">로그아웃</string>
+    <string name="settings_btn_delete_account">계정 삭제</string>
+    <string name="settings_deleting_account">계정 삭제 중…</string>
+    <string name="settings_plan_card_title">구독 및 요금제</string>
+    <string name="settings_plan_pro_title">ShelfMind Pro 활성</string>
+    <string name="settings_plan_free_title">무료 플랜 (항목 무제한)</string>
+    <string name="settings_plan_pro_body">듀얼 HUD, 일괄 스캐너, 구조 셰프 및 영수증 가져오기가 잠금 해제되었습니다.</string>
+    <string name="settings_plan_free_body">듀얼 비전 HUD, 구조 셰프 및 일괄 도구를 위해 언제든 업그레이드하세요.</string>
+    <string name="settings_tier_pro">PRO</string>
+    <string name="settings_tier_free">무료</string>
+    <string name="settings_btn_manage_plan">요금제 관리 및 기능 비교</string>
+    <string name="settings_prefs_card_title">앱 환경설정</string>
+    <string name="settings_theme_label">테마</string>
+    <string name="settings_default_zone_label">기본 보관 구역</string>
+    <string name="settings_alerts_title">매일 만료 알림</string>
+    <string name="settings_alerts_subtitle">알림 작업: 소비 완료, 냉동실 +30일, 장보기 추가</string>
+    <string name="settings_alert_hour_title">알림 시간</string>
+    <string name="settings_alert_hour_format">%1$d:00</string>
+    <string name="settings_warn_ahead_title">미리 알림</string>
+    <string name="settings_warn_ahead_format">%1$d일</string>
+    <string name="settings_btn_test_alert">미리보기 알림 보내기</string>
+    <string name="settings_dynamic_color_title">다이내믹 컬러</string>
+    <string name="settings_dynamic_color_subtitle">Organic Calm 대신 배경화면 색상 사용</string>
+    <string name="settings_haptics_title">햅틱 피드백</string>
+    <string name="settings_haptics_subtitle">스와이프 및 스캔 고정 시 진동 피드백</string>
+    <string name="settings_cd_decrease_format">%1$s 줄이기</string>
+    <string name="settings_cd_increase_format">%1$s 늘리기</string>
+    <string name="settings_data_card_title">데이터 및 개인정보</string>
+    <string name="settings_data_card_subtitle">모든 데이터는 이 기기에 저장됩니다. 자유롭게 내보내고 가져오세요.</string>
+    <string name="settings_btn_export_json">JSON 내보내기</string>
+    <string name="settings_btn_export_csv">CSV 내보내기</string>
+    <string name="settings_btn_import_backup">JSON / CSV 가져오기</string>
+    <string name="settings_btn_barcodes_count_format">바코드 %1$d개</string>
+    <string name="settings_row_clear_cache_title">임시 캐시 지우기</string>
+    <string name="settings_row_clear_cache_subtitle">저장된 식료품은 유지한 채 임시 파일만 삭제</string>
+    <string name="settings_row_privacy_policy">개인정보 처리방침</string>
+    <string name="settings_row_terms_of_service">이용약관</string>
+    <string name="settings_barcodes_title">개인 바코드 메모리</string>
+    <string name="settings_barcodes_empty">아직 학습된 바코드가 없습니다. 모르는 제품을 한 번 스캔해 저장하세요.</string>
+    <string name="settings_barcode_meta_format">%1$s · %2$s · %3$d일</string>
+    <string name="settings_cd_forget_format">%1$s 지우기</string>
+    <string name="settings_about_card_title">정보 및 공유</string>
+    <string name="settings_row_rate_title">ShelfMind 평가하기</string>
+    <string name="settings_row_rate_subtitle">광고 없는 주방 관리 앱을 다른 사용자에게 알려주세요</string>
+    <string name="settings_row_share_title">ShelfMind 공유</string>
+    <string name="settings_row_share_subtitle">가족이나 룸메이트와 함께 음식 낭비를 줄여보세요</string>
+    <string name="settings_row_feedback_title">피드백 보내기</string>
+    <string name="settings_row_feedback_subtitle">문제 신고 또는 기본 식재료 추가 요청</string>
+    <string name="settings_row_licenses_title">버전 및 오픈소스 라이선스</string>
+    <string name="settings_row_licenses_subtitle_format">v%1$s · %2$s · %3$s</string>
+    <string name="settings_dev_title">개발자 및 미리보기</string>
+    <string name="settings_dev_pro_active">미리보기 모드: Pro 활성</string>
+    <string name="settings_dev_free_active">미리보기 모드: 무료 등급</string>
+    <string name="settings_dev_cd_collapse">개발자 미리보기 접기</string>
+    <string name="settings_dev_cd_expand">개발자 미리보기 펼치기</string>
+    <string name="settings_dev_toggle_title">Pro 미리보기</string>
+    <string name="settings_dev_toggle_subtitle">듀얼 HUD, 일괄 스캔, 구조 셰프 및 영수증 가져오기 테스트</string>
+    <string name="settings_dev_note">Play 결제 출시 전 무료와 Pro 등급을 자유롭게 전환해 보세요.</string>
+
+    <!-- Settings Dialogs & External Actions -->
+    <string name="settings_dialog_logout_title">ShelfMind에서 로그아웃할까요?</string>
+    <string name="settings_dialog_logout_body">다시 로그인할 때까지 클라우드 동기화가 일시 중지됩니다. 기기에 저장된 식재료, 장보기, 바코드는 안전하게 유지됩니다.</string>
+    <string name="settings_dialog_logout_confirm">로그아웃</string>
+    <string name="settings_dialog_logout_dismiss">로그인 유지</string>
+    <string name="settings_dialog_clear_cache_title">임시 캐시를 지울까요?</string>
+    <string name="settings_dialog_clear_cache_body">저장된 식료품, 장보기 목록, 바코드를 건드리지 않고 임시 파일만 지웁니다.</string>
+    <string name="settings_dialog_clear_cache_confirm">캐시 지우기</string>
+    <string name="settings_dialog_delete_step1_title">클라우드 계정을 삭제할까요?</string>
+    <string name="settings_dialog_delete_step1_body">계정을 삭제하면 ShelfMind 로그인과 클라우드 백업이 영구 삭제됩니다. 로컬 선반 데이터는 오프라인으로 계속 유지됩니다.</string>
+    <string name="settings_dialog_delete_step1_dismiss">계정 유지</string>
+    <string name="settings_dialog_delete_step2_title">영구 삭제 확인</string>
+    <string name="settings_dialog_delete_step2_body">이 작업은 되돌릴 수 없습니다. 계정에 연결된 모든 클라우드 백업과 환경설정이 영구적으로 삭제됩니다.</string>
+    <string name="settings_dialog_delete_step2_confirm">영구 삭제</string>
+    <string name="settings_msg_exported_json">JSON 백업을 내보냈습니다</string>
+    <string name="settings_msg_exported_csv">CSV를 내보냈습니다</string>
+    <string name="settings_msg_export_failed">내보내기 파일을 저장할 수 없습니다</string>
+    <string name="settings_msg_read_backup_failed">해당 백업 파일을 읽을 수 없습니다</string>
+    <string name="settings_msg_imported_format">%1$d개 항목을 가져왔습니다</string>
+    <string name="settings_msg_no_browser">이 기기에서 사용할 수 있는 브라우저나 스토어 앱이 없습니다</string>
+    <string name="settings_share_text">오프라인으로 유통기한을 스캔하고 음식 낭비를 줄여보세요 — ShelfMind: https://github.com/maansinghsidhu/shelf-mind</string>
+    <string name="settings_share_chooser">ShelfMind 공유</string>
+    <string name="settings_msg_no_share_app">ShelfMind를 공유할 수 있는 앱이 없습니다</string>
+    <string name="settings_feedback_subject_format">ShelfMind 피드백 (v%1$s)</string>
+    <string name="settings_msg_no_email_app">이메일 앱이 없습니다 — github.com/maansinghsidhu/shelf-mind 로 문의해 주세요</string>
+    <string name="settings_msg_test_alert_sent">대화형 알림을 보냈습니다 — 알림창을 확인하세요</string>
+    <string name="settings_msg_test_alert_permission">알림을 미리 보려면 알림 권한을 허용하세요</string>
+    <string name="settings_msg_forgot_barcode_format">저장된 바코드 %1$s을(를) 삭제했습니다</string>
+    <string name="settings_msg_sign_in_to_sync">기기 간에 동기화하려면 로그인하세요</string>
+    <string name="settings_msg_cloud_up_to_date">클라우드 백업이 최신 상태입니다</string>
+    <string name="settings_msg_cloud_sync_failed">지금 클라우드 동기화를 완료할 수 없습니다</string>
+    <string name="settings_msg_signed_out">로그아웃되었습니다. 로컬 식료품 목록은 오프라인에서 안전합니다.</string>
+    <string name="settings_msg_cache_cleared_kb_format">임시 캐시 %1$d KB 삭제됨; 식료품 기록 유지됨</string>
+    <string name="settings_msg_cache_cleared">캐시를 지웠습니다; 식료품 기록은 유지됩니다</string>
+
+    <!-- Legal Sheets -->
+    <string name="legal_privacy_title">개인정보 처리방침</string>
+    <string name="legal_privacy_effective_format">ShelfMind %1$s (%2$s) 적용</string>
+    <string name="legal_privacy_sec1">1. 로컬 우선 데이터 보관\n식료품, 만료일, 장보기 목록, 학습된 바코드 및 설정은 기기에 로컬 저장됩니다. 카메라 프레임, 스캔 및 OCR은 기기 내에서만 처리되며 외부 서버로 업로드되지 않습니다.</string>
+    <string name="legal_privacy_sec2">2. 광고 및 추적 없음\nShelfMind에는 광고 SDK, 앱 간 추적 및 데이터 브로커가 전혀 없습니다. 오픈소스 FOSS 에디션은 인터넷 권한 자체를 제거합니다.</string>
+    <string name="legal_privacy_sec3">3. 선택적 클라우드 동기화 (Google Play 에디션)\nGoogle Play 버전에서 Google 또는 이메일로 로그인할 경우 ShelfMind 전용 Identity Platform 테넌트(shelf-mind-vovp2)로 인증되며 전용 데이터베이스(shelf-mind)에만 백업됩니다.</string>
+    <string name="legal_privacy_sec4">4. 내보내기 및 영구 계정 삭제\n설정에서 언제든 JSON 또는 CSV로 모든 데이터를 내보낼 수 있습니다. 클라우드 계정이 있는 경우 설정 → 계정 및 클라우드 백업 → 계정 삭제에서 영구 삭제할 수 있습니다.</string>
+    <string name="legal_terms_title">이용약관</string>
+    <string name="legal_terms_subtitle">ShelfMind — 주방 및 유통기한 관리 도우미</string>
+    <string name="legal_terms_sec1">1. 주방 안내 및 식품 안전\nShelfMind의 보관 기한 추정, FIFO 정렬, OCR 날짜 추출 및 로컬 레시피 제안은 정리 보조용입니다. 부패하기 쉬운 식품은 섭취 전 항상 눈과 냄새로 상태를 확인하세요.</string>
+    <string name="legal_terms_sec2">2. 데이터 소유권 및 오픈소스\nShelfMind는 Apache License 2.0 오픈소스 소프트웨어입니다. 귀하는 데이터의 완전한 소유권을 가지며 언제든 내보내거나 삭제할 수 있습니다.</string>
+    <string name="legal_terms_sec3">3. 선택적 요금제 및 클라우드 서비스\n기본 추적 기능은 수량 제한 없이 무료입니다. Google Play에서의 Pro 업그레이드 및 클라우드 백업은 Google Play 결제 및 환불 정책의 적용을 받습니다.</string>
+    <string name="legal_licenses_title">오픈소스 라이선스</string>
+    <string name="legal_licenses_subtitle_format">ShelfMind %1$s · %2$s</string>
+    <string name="legal_licenses_body_format">• ShelfMind 앱 소스 — Apache License 2.0\n• Jetpack Compose, Material 3, Room, DataStore, Glance, CameraX &amp; WorkManager — Apache 2.0\n• Kotlin Coroutines &amp; kotlinx.serialization — Apache 2.0\n• 활성 비전 엔진: %1$s\n• FOSS OCR &amp; 바코드: Tesseract4Android &amp; ZXing Core — Apache 2.0\n• 글꼴: Newsreader &amp; Atkinson Hyperlegible — SIL Open Font License (OFL 1.1)</string>
+
+    <!-- Notifications & Glance Widget -->
+    <string name="notif_channel_name">만료 알림</string>
+    <string name="notif_channel_desc">곧 사용해야 하는 식품을 위한 일일 알림</string>
+    <string name="notif_content_format">%1$s · %2$s</string>
+    <string name="notif_action_consumed">소비 완료</string>
+    <string name="notif_action_freeze">냉동실 +30일</string>
+    <string name="notif_action_readd">장보기 추가</string>
+    <string name="notif_preview_item_name">어린 시금치 (미리보기)</string>
+    <string name="widget_header_title">오늘 / 48시간</string>
+    <string name="widget_btn_scan">+ 스캔</string>
+    <string name="widget_count_today_suffix">\u0020오늘</string>
+    <string name="widget_count_48h_suffix">\u002048시간 내</string>
+    <string name="widget_next_format">다음: %1$s · %2$s</string>
+    <string name="widget_all_fresh">선반의 모든 식품이 신선합니다.</string>
+    <string name="widget_row_format">%1$s · %2$s (%3$s)</string>
+</resources>

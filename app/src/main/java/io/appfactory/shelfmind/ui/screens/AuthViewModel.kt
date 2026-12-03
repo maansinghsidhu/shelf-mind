@@ -4,9 +4,11 @@ import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.appfactory.shelfmind.AppContainer
+import io.appfactory.shelfmind.R
 import io.appfactory.shelfmind.platform.AccountState
 import io.appfactory.shelfmind.platform.AuthProvider
 import io.appfactory.shelfmind.platform.DeleteAccountResult
+import io.appfactory.shelfmind.platform.LocalizedStrings
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -100,13 +102,20 @@ class AuthViewModel(
         val current = _uiState.value
         if (current.isLoading) return
         viewModelScope.launch {
+            val localized = LocalizedStrings.localizedContext(container.appContext)
             _uiState.update { it.copy(isLoading = true, errorMessage = null, infoMessage = null) }
             if (current.mode == AuthMode.REAUTH) {
                 val reauthRes = container.auth.reauthenticateWithGoogle(activityContext)
-                applyReauthCompletion(container, _uiState, reauthRes)
+                applyReauthCompletion(container, localized, _uiState, reauthRes)
             } else {
                 val res = container.auth.signInWithGoogle(activityContext)
-                applySignInResult(container, _uiState, res, "Unable to complete Google Sign-In.")
+                applySignInResult(
+                    container,
+                    localized,
+                    _uiState,
+                    res,
+                    localized.getString(R.string.auth_err_google_signin),
+                )
             }
         }
     }
@@ -114,8 +123,9 @@ class AuthViewModel(
     fun submitEmailForm() {
         val current = _uiState.value
         if (current.isLoading) return
+        val localized = LocalizedStrings.localizedContext(container.appContext)
         val cleanEmail = current.email.trim()
-        val validationError = validateAuthForm(current, cleanEmail)
+        val validationError = validateAuthForm(localized, current, cleanEmail)
         if (validationError != null) {
             _uiState.update { it.copy(errorMessage = validationError) }
             return
@@ -126,19 +136,26 @@ class AuthViewModel(
                 AuthMode.SIGN_IN ->
                     applySignInResult(
                         container,
+                        localized,
                         _uiState,
                         container.auth.signInWithEmail(cleanEmail, current.password),
-                        "Unable to sign in with email.",
+                        localized.getString(R.string.auth_err_email_signin),
                     )
                 AuthMode.CREATE_ACCOUNT ->
                     applySignInResult(
                         container,
+                        localized,
                         _uiState,
                         container.auth.createAccountWithEmail(current.displayName, cleanEmail, current.password),
-                        "Unable to create account.",
+                        localized.getString(R.string.auth_err_create_account),
                     )
                 AuthMode.REAUTH ->
-                    applyReauthCompletion(container, _uiState, container.auth.reauthenticateWithEmail(current.password))
+                    applyReauthCompletion(
+                        container,
+                        localized,
+                        _uiState,
+                        container.auth.reauthenticateWithEmail(current.password),
+                    )
             }
         }
     }
@@ -146,10 +163,11 @@ class AuthViewModel(
     fun sendPasswordReset() {
         val current = _uiState.value
         if (current.isLoading) return
+        val localized = LocalizedStrings.localizedContext(container.appContext)
         val cleanEmail = current.email.trim()
         if (!EMAIL_REGEX.matches(cleanEmail)) {
             _uiState.update {
-                it.copy(errorMessage = "Enter your email address above so we can send a reset link.")
+                it.copy(errorMessage = localized.getString(R.string.auth_err_reset_enter_email))
             }
             return
         }
@@ -161,7 +179,7 @@ class AuthViewModel(
                     _uiState.update {
                         it.copy(
                             isLoading = false,
-                            infoMessage = "Password reset instructions sent to $cleanEmail.",
+                            infoMessage = localized.getString(R.string.auth_info_reset_sent_format, cleanEmail),
                         )
                     }
                 },
@@ -169,7 +187,7 @@ class AuthViewModel(
                     _uiState.update {
                         it.copy(
                             isLoading = false,
-                            errorMessage = err.message ?: "Unable to send password reset email.",
+                            errorMessage = err.message ?: localized.getString(R.string.auth_err_reset_failed),
                         )
                     }
                 },
@@ -191,18 +209,19 @@ class AuthViewModel(
 private const val MIN_PASSWORD_LEN = 6
 private val EMAIL_REGEX = Regex("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")
 
-private fun validateAuthForm(state: AuthUiState, cleanEmail: String): String? = when {
+private fun validateAuthForm(context: Context, state: AuthUiState, cleanEmail: String): String? = when {
     state.mode != AuthMode.REAUTH && !EMAIL_REGEX.matches(cleanEmail) ->
-        "Please enter a valid email address."
+        context.getString(R.string.auth_err_invalid_email)
     state.password.isBlank() ->
-        "Please enter your password."
+        context.getString(R.string.auth_err_empty_password)
     state.mode == AuthMode.CREATE_ACCOUNT && state.password.length < MIN_PASSWORD_LEN ->
-        "Password must be at least 6 characters."
+        context.getString(R.string.auth_err_short_password)
     else -> null
 }
 
 private suspend fun applySignInResult(
     container: AppContainer,
+    context: Context,
     stateFlow: MutableStateFlow<AuthUiState>,
     result: Result<AccountState.SignedIn>,
     fallbackError: String,
@@ -211,11 +230,9 @@ private suspend fun applySignInResult(
         onSuccess = { signedIn ->
             val syncRes = container.cloudSync.syncNow(signedIn.uid)
             val notice =
-                if (syncRes.isSuccess) {
-                    "Signed in and cloud backup synced"
-                } else {
-                    "Signed in; cloud sync will retry when online"
-                }
+                context.getString(
+                    if (syncRes.isSuccess) R.string.auth_msg_signed_in_synced else R.string.auth_msg_signed_in_retry,
+                )
             stateFlow.update {
                 it.copy(
                     isLoading = false,
@@ -238,6 +255,7 @@ private suspend fun applySignInResult(
 
 private suspend fun applyReauthCompletion(
     container: AppContainer,
+    context: Context,
     stateFlow: MutableStateFlow<AuthUiState>,
     reauthResult: Result<Unit>,
 ) {
@@ -247,7 +265,7 @@ private suspend fun applyReauthCompletion(
                 isLoading = false,
                 errorMessage =
                 reauthResult.exceptionOrNull()?.message
-                    ?: "Verification failed. Please double-check and try again.",
+                    ?: context.getString(R.string.auth_err_reauth_failed),
             )
         }
         return

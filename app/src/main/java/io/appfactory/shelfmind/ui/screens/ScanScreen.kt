@@ -7,12 +7,14 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -42,14 +44,18 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.appfactory.shelfmind.R
 import io.appfactory.shelfmind.domain.DemoBench
 import io.appfactory.shelfmind.domain.FreshnessCalculator
 import io.appfactory.shelfmind.domain.ReceiptParser
+import io.appfactory.shelfmind.platform.LocalizedStrings
 import io.appfactory.shelfmind.ui.components.LiveScannerCard
 import io.appfactory.shelfmind.ui.components.ProLockedCard
 import io.appfactory.shelfmind.ui.components.SectionTitle
@@ -89,7 +95,7 @@ fun ScanScreen(
         contentPadding = PaddingValues(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 88.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        item { Text("Add food", style = MaterialTheme.typography.displaySmall) }
+        item { Text(stringResource(R.string.scan_title), style = MaterialTheme.typography.displaySmall) }
         item {
             LiveScannerCard(
                 pro = pro,
@@ -100,10 +106,10 @@ fun ScanScreen(
             )
         }
         item { DraftCard(state.draft, state.isSaving, viewModel) }
-        item { SectionTitle("Batch & receipt tools") }
+        item { SectionTitle(stringResource(R.string.scan_section_batch_receipt)) }
         item { BatchCard(pro, tools, toolState, onUnlockPro) }
         item { ReceiptCard(pro, tools, toolState, onUnlockPro) }
-        item { SectionTitle("Try without a camera") }
+        item { SectionTitle(stringResource(R.string.scan_section_demo_bench)) }
         item { DemoBenchCard(viewModel) }
     }
 }
@@ -117,17 +123,23 @@ private fun DemoBenchCard(viewModel: ScanViewModel) {
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("Demo Barcode / Expiry Bench", style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.scan_demo_title), style = MaterialTheme.typography.titleLarge)
             Text(
-                "Try barcode + stamped date recognition without a camera.",
+                stringResource(R.string.scan_demo_subtitle),
                 style = MaterialTheme.typography.hintItalic,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 DemoBench.barcodes.forEach { b ->
+                    val label =
+                        stringResource(
+                            R.string.scan_demo_barcode_chip_format,
+                            stringResource(b.nameRes),
+                            b.code.takeLast(4),
+                        )
                     AssistChip(
                         onClick = { viewModel.onBarcode(b.code) },
-                        label = { Text("${b.name} ${b.code.takeLast(4)}") },
+                        label = { Text(label) },
                         modifier = Modifier.heightIn(min = 48.dp),
                     )
                 }
@@ -146,12 +158,12 @@ private fun DemoBenchCard(viewModel: ScanViewModel) {
                     value = manual,
                     onValueChange = { manual = it },
                     modifier = Modifier.weight(1f),
-                    label = { Text("Barcode number") },
+                    label = { Text(stringResource(R.string.scan_field_barcode_number)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 )
                 Button(onClick = { viewModel.onBarcode(manual) }, modifier = Modifier.heightIn(min = 48.dp)) {
-                    Text("Look up")
+                    Text(stringResource(R.string.scan_btn_lookup))
                 }
             }
         }
@@ -168,13 +180,13 @@ private fun DraftCard(draft: Draft, isSaving: Boolean, viewModel: ScanViewModel)
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("New item", style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.scan_draft_title), style = MaterialTheme.typography.titleLarge)
             draft.note?.let { Text(it, style = MaterialTheme.typography.hintItalic) }
             OutlinedTextField(
                 value = draft.name,
                 onValueChange = { viewModel.onNameChanged(it) },
                 modifier = Modifier.fillMaxWidth(),
-                label = { Text("Name") },
+                label = { Text(stringResource(R.string.shelf_field_name)) },
                 singleLine = true,
             )
             if (draft.suggestions.isNotEmpty()) {
@@ -183,9 +195,15 @@ private fun DraftCard(draft: Draft, isSaving: Boolean, viewModel: ScanViewModel)
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     draft.suggestions.forEach { staple ->
+                        val chipText =
+                            stringResource(
+                                R.string.scan_draft_staple_chip_format,
+                                staple.name,
+                                stringResource(staple.zone.labelRes),
+                            )
                         AssistChip(
                             onClick = { viewModel.onNameChanged(staple.name, overrideZone = staple.zone) },
-                            label = { Text("${staple.name} · ${staple.zone.label}") },
+                            label = { Text(chipText) },
                             modifier = Modifier.heightIn(min = 48.dp),
                         )
                     }
@@ -206,35 +224,41 @@ private fun DraftCard(draft: Draft, isSaving: Boolean, viewModel: ScanViewModel)
                 onClick = viewModel::save,
                 enabled = !isSaving,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-            ) { Text("Save to shelf") }
+            ) { Text(stringResource(R.string.scan_btn_save_shelf)) }
         }
     }
 }
 
 @Composable
 private fun DraftExpiryControls(today: Long, expiresDay: Long, daysLeft: Long, onSetExpiry: (Long) -> Unit) {
+    val context = LocalContext.current
+    val decCd = stringResource(R.string.scan_cd_decrease_expiry)
+    val incCd = stringResource(R.string.scan_cd_increase_expiry)
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         IconButton(
             onClick = { onSetExpiry(expiresDay - 1) },
-            modifier = Modifier.size(48.dp).semantics { contentDescription = "Decrease expiry by one day" },
+            modifier = Modifier.size(48.dp).semantics { contentDescription = decCd },
         ) { Icon(Icons.Filled.Remove, contentDescription = null) }
         Column(Modifier.weight(1f)) {
             Text(
-                "Expires ${FreshnessCalculator.safeDate(expiresDay)}",
+                stringResource(R.string.shelf_expires_format, FreshnessCalculator.safeDate(expiresDay).toString()),
                 style = MaterialTheme.typography.titleMedium.tabular(),
             )
-            Text(FreshnessCalculator.describe(daysLeft), style = MaterialTheme.typography.bodySmall.tabular())
+            Text(
+                LocalizedStrings.describeFreshness(context, daysLeft),
+                style = MaterialTheme.typography.bodySmall.tabular(),
+            )
         }
         IconButton(
             onClick = { onSetExpiry(expiresDay + 1) },
-            modifier = Modifier.size(48.dp).semantics { contentDescription = "Increase expiry by one day" },
+            modifier = Modifier.size(48.dp).semantics { contentDescription = incCd },
         ) { Icon(Icons.Filled.Add, contentDescription = null) }
     }
     Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         listOf(3, 7, 14, 30).forEach { offset ->
             AssistChip(
                 onClick = { onSetExpiry(today + offset) },
-                label = { Text("+${offset}d") },
+                label = { Text(stringResource(R.string.shelf_delta_plus_days_format, offset)) },
                 modifier = Modifier.heightIn(min = 48.dp),
             )
         }
@@ -243,11 +267,17 @@ private fun DraftExpiryControls(today: Long, expiresDay: Long, daysLeft: Long, o
 
 @Composable
 private fun DraftQuantityControls(quantity: Int, onSetQuantity: (Int) -> Unit) {
+    val decCd = stringResource(R.string.shelf_cd_decrease_qty)
+    val incCd = stringResource(R.string.shelf_cd_increase_qty)
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Text("Quantity $quantity", Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge.tabular())
+        Text(
+            stringResource(R.string.shelf_quantity_format, quantity),
+            Modifier.weight(1f),
+            style = MaterialTheme.typography.bodyLarge.tabular(),
+        )
         OutlinedButton(
             onClick = { onSetQuantity(quantity - 1) },
-            modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = "Decrease quantity" },
+            modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = decCd },
         ) { Icon(Icons.Filled.Remove, contentDescription = null) }
         OutlinedButton(
             onClick = { onSetQuantity(quantity + 1) },
@@ -255,7 +285,7 @@ private fun DraftQuantityControls(quantity: Int, onSetQuantity: (Int) -> Unit) {
             Modifier
                 .padding(start = 8.dp)
                 .heightIn(min = 48.dp)
-                .semantics { contentDescription = "Increase quantity" },
+                .semantics { contentDescription = incCd },
         ) { Icon(Icons.Filled.Add, contentDescription = null) }
     }
 }
@@ -264,8 +294,8 @@ private fun DraftQuantityControls(quantity: Int, onSetQuantity: (Int) -> Unit) {
 private fun BatchCard(pro: Boolean, tools: ProToolsViewModel, state: ProToolsUiState, onUnlock: () -> Unit) {
     if (!pro) {
         ProLockedCard(
-            title = "Grocery bag & shelf batch scanner",
-            body = "Scan a grocery photo or paste your haul. Each item gets a zone-aware shelf-life estimate.",
+            title = stringResource(R.string.scan_batch_title),
+            body = stringResource(R.string.scan_batch_locked_body),
             onUnlock = onUnlock,
         )
         return
@@ -277,14 +307,15 @@ private fun BatchCard(pro: Boolean, tools: ProToolsViewModel, state: ProToolsUiS
     val selectedCount = state.batchPreview.count { it.selected }
     Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(28.dp)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("Grocery bag & shelf batch scanner", style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.scan_batch_title), style = MaterialTheme.typography.titleLarge)
             if (state.isScanningPhoto) LinearProgressIndicator(Modifier.fillMaxWidth())
             ZoneChips(state.batchZone, { it?.let { z -> tools.previewBatch(state.batchText, z) } })
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 DemoBench.haulPresets.forEach { (label, preset) ->
+                    val labelText = DemoBench.haulPresetLabelRes(label)?.let { stringResource(it) } ?: label
                     AssistChip(
                         onClick = { tools.previewBatch(preset, state.batchZone) },
-                        label = { Text(label) },
+                        label = { Text(labelText) },
                         modifier = Modifier.heightIn(min = 48.dp),
                     )
                 }
@@ -293,7 +324,7 @@ private fun BatchCard(pro: Boolean, tools: ProToolsViewModel, state: ProToolsUiS
                 value = state.batchText,
                 onValueChange = { tools.previewBatch(it, state.batchZone) },
                 modifier = Modifier.fillMaxWidth(),
-                label = { Text("Items (comma or line separated)") },
+                label = { Text(stringResource(R.string.scan_batch_field_items)) },
                 minLines = 2,
             )
             if (state.batchPreview.isNotEmpty()) {
@@ -305,7 +336,15 @@ private fun BatchCard(pro: Boolean, tools: ProToolsViewModel, state: ProToolsUiS
                         FilterChip(
                             selected = candidate.selected,
                             onClick = { tools.toggleBatchCandidate(idx) },
-                            label = { Text("${candidate.name} · ${candidate.shelfLifeDays}d") },
+                            label = {
+                                Text(
+                                    stringResource(
+                                        R.string.scan_batch_chip_format,
+                                        candidate.name,
+                                        candidate.shelfLifeDays,
+                                    ),
+                                )
+                            },
                             modifier = Modifier.heightIn(min = 48.dp),
                         )
                     }
@@ -317,13 +356,14 @@ private fun BatchCard(pro: Boolean, tools: ProToolsViewModel, state: ProToolsUiS
                     modifier = Modifier.heightIn(min = 48.dp),
                 ) {
                     Icon(Icons.Filled.PhotoLibrary, null)
-                    Text("  Scan photo")
+                    Spacer(Modifier.width(6.dp))
+                    Text(stringResource(R.string.scan_btn_scan_photo))
                 }
                 Button(
                     onClick = { tools.addBatch() },
                     enabled = selectedCount > 0 && !state.isSavingBatch,
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                ) { Text("Add $selectedCount items") }
+                ) { Text(stringResource(R.string.scan_btn_add_items_format, selectedCount)) }
             }
         }
     }
@@ -333,8 +373,8 @@ private fun BatchCard(pro: Boolean, tools: ProToolsViewModel, state: ProToolsUiS
 private fun ReceiptCard(pro: Boolean, tools: ProToolsViewModel, state: ProToolsUiState, onUnlock: () -> Unit) {
     if (!pro) {
         ProLockedCard(
-            title = "Receipt-to-Pantry importer",
-            body = "Scan a receipt photo or paste text to stock your whole shop in one tap.",
+            title = stringResource(R.string.scan_receipt_locked_title),
+            body = stringResource(R.string.scan_receipt_locked_body),
             onUnlock = onUnlock,
         )
         return
@@ -345,26 +385,27 @@ private fun ReceiptCard(pro: Boolean, tools: ProToolsViewModel, state: ProToolsU
         }
     Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(28.dp)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("Receipt-to-Pantry", style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.scan_receipt_title), style = MaterialTheme.typography.titleLarge)
             if (state.isScanningPhoto) LinearProgressIndicator(Modifier.fillMaxWidth())
             OutlinedTextField(
                 value = state.receiptRawText,
                 onValueChange = { tools.previewReceipt(it) },
                 modifier = Modifier.fillMaxWidth(),
-                label = { Text("Receipt text") },
+                label = { Text(stringResource(R.string.scan_receipt_field_text)) },
                 minLines = 3,
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(
                     onClick = { tools.previewReceipt(DemoBench.demoReceipt) },
                     modifier = Modifier.heightIn(min = 48.dp),
-                ) { Text("Demo receipt") }
+                ) { Text(stringResource(R.string.scan_btn_demo_receipt)) }
                 OutlinedButton(
                     onClick = { picker.launch("image/*") },
                     modifier = Modifier.heightIn(min = 48.dp),
                 ) {
                     Icon(Icons.Filled.PhotoLibrary, null)
-                    Text("  Scan photo")
+                    Spacer(Modifier.width(6.dp))
+                    Text(stringResource(R.string.scan_btn_scan_photo))
                 }
             }
             state.receiptPreview.forEachIndexed { idx, line ->
@@ -379,7 +420,7 @@ private fun ReceiptCard(pro: Boolean, tools: ProToolsViewModel, state: ProToolsU
                 enabled = state.receiptPreview.isNotEmpty() && !state.isImportingReceipt,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
             ) {
-                Text("Import ${state.receiptPreview.size} items")
+                Text(stringResource(R.string.scan_btn_import_items_format, state.receiptPreview.size))
             }
         }
     }
@@ -387,20 +428,21 @@ private fun ReceiptCard(pro: Boolean, tools: ProToolsViewModel, state: ProToolsU
 
 @Composable
 private fun ReceiptLineRow(line: ReceiptParser.ReceiptLine, onCycleZone: () -> Unit, onRemove: () -> Unit) {
+    val removeCd = stringResource(R.string.scan_cd_remove_item_format, line.name)
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(
-            "${line.name} (${line.shelfLifeDays}d)",
+            stringResource(R.string.scan_receipt_line_format, line.name, line.shelfLifeDays),
             Modifier.weight(1f),
             style = MaterialTheme.typography.bodySmall.tabular(),
         )
         AssistChip(
             onClick = onCycleZone,
-            label = { Text(line.zone.label) },
+            label = { Text(stringResource(line.zone.labelRes)) },
             modifier = Modifier.heightIn(min = 48.dp),
         )
         IconButton(
             onClick = onRemove,
-            modifier = Modifier.size(48.dp).semantics { contentDescription = "Remove ${line.name}" },
+            modifier = Modifier.size(48.dp).semantics { contentDescription = removeCd },
         ) {
             Icon(Icons.Filled.Close, null)
         }

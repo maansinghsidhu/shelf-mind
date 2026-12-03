@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -16,6 +17,7 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
@@ -63,14 +65,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.appfactory.shelfmind.R
 import io.appfactory.shelfmind.domain.FreshnessCalculator
 import io.appfactory.shelfmind.domain.model.FreshnessBucket
 import io.appfactory.shelfmind.domain.model.PantryItem
+import io.appfactory.shelfmind.platform.LocalizedStrings
 import io.appfactory.shelfmind.ui.components.BotanicalEmptyGarden
 import io.appfactory.shelfmind.ui.components.FreshnessArc
 import io.appfactory.shelfmind.ui.components.SectionTitle
@@ -95,11 +101,12 @@ fun ShelfScreen(
         editingItemId?.let { id -> state.items.firstOrNull { it.id == id } }
     }
 
+    val undoLabel = stringResource(R.string.action_undo)
     LaunchedEffect(snackEvent) {
         snackEvent?.let { ev ->
             val undoId = ev.undoItemId
             if (undoId != null) {
-                onSnack(ev.text, "Undo") { viewModel.restore(undoId) }
+                onSnack(ev.text, undoLabel) { viewModel.restore(undoId) }
             } else {
                 onSnack(ev.text, null, null)
             }
@@ -183,7 +190,13 @@ private fun ShelfGrid(
                 val bucketItems = grouped[bucket].orEmpty()
                 if (bucketItems.isNotEmpty()) {
                     item(span = { GridItemSpan(maxLineSpan) }) {
-                        SectionTitle("${bucket.title} (${bucketItems.size})")
+                        SectionTitle(
+                            stringResource(
+                                R.string.shelf_bucket_header_format,
+                                stringResource(bucket.titleRes),
+                                bucketItems.size,
+                            ),
+                        )
                     }
                     items(bucketItems, key = { it.id }) { item ->
                         SwipeToConsume(onConsume = { viewModel.consume(item.id) }) {
@@ -212,9 +225,9 @@ private fun ShelfGrid(
 @Composable
 private fun ShelfHeader(state: ShelfUiState, viewModel: ShelfViewModel) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("Your shelf", style = MaterialTheme.typography.displaySmall)
+        Text(stringResource(R.string.shelf_title), style = MaterialTheme.typography.displaySmall)
         Text(
-            "${state.totalCount} tracked · unlimited · FIFO order",
+            stringResource(R.string.shelf_subtitle_format, state.totalCount),
             style = MaterialTheme.typography.bodyMedium.tabular(),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -223,7 +236,7 @@ private fun ShelfHeader(state: ShelfUiState, viewModel: ShelfViewModel) {
             value = state.query,
             onValueChange = viewModel::setQuery,
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("Search your food or category") },
+            placeholder = { Text(stringResource(R.string.shelf_search_placeholder)) },
             leadingIcon = { Icon(Icons.Filled.Search, null) },
             singleLine = true,
             shape = RoundedCornerShape(28.dp),
@@ -241,7 +254,7 @@ private fun SummaryRow(state: ShelfUiState, onToggleBucket: (FreshnessBucket) ->
         modifier = Modifier.fillMaxWidth(),
     ) {
         StatCard(
-            label = "Use today",
+            label = stringResource(R.string.shelf_stat_use_today),
             value = state.useToday,
             selected = state.bucketFilter == FreshnessBucket.USE_TODAY,
             container = MaterialTheme.colorScheme.tertiaryContainer,
@@ -249,7 +262,7 @@ private fun SummaryRow(state: ShelfUiState, onToggleBucket: (FreshnessBucket) ->
             modifier = Modifier.weight(1f).widthIn(min = 96.dp),
         )
         StatCard(
-            label = "Within 48h",
+            label = stringResource(R.string.shelf_stat_within_48h),
             value = state.use48h,
             selected = state.bucketFilter == FreshnessBucket.NEXT_48H,
             container = MaterialTheme.colorScheme.secondaryContainer,
@@ -257,7 +270,7 @@ private fun SummaryRow(state: ShelfUiState, onToggleBucket: (FreshnessBucket) ->
             modifier = Modifier.weight(1f).widthIn(min = 96.dp),
         )
         StatCard(
-            label = "This week",
+            label = stringResource(R.string.shelf_stat_this_week),
             value = state.thisWeek,
             selected = state.bucketFilter == FreshnessBucket.THIS_WEEK,
             container = MaterialTheme.colorScheme.primaryContainer,
@@ -315,16 +328,17 @@ private fun EmptyShelf(firstRun: Boolean, onScan: () -> Unit, onLoadSample: () -
         ) {
             BotanicalEmptyGarden()
             Text(
-                text = if (firstRun) "A calm, empty shelf" else "Nothing matches those filters",
+                text =
+                stringResource(
+                    if (firstRun) R.string.shelf_empty_first_title else R.string.shelf_empty_filtered_title,
+                ),
                 style = MaterialTheme.typography.titleLarge,
             )
             Text(
                 text =
-                if (firstRun) {
-                    "Add your first item by barcode, photo, or quick entry. No account or item caps."
-                } else {
-                    "Try clearing your search or switching zones."
-                },
+                stringResource(
+                    if (firstRun) R.string.shelf_empty_first_body else R.string.shelf_empty_filtered_body,
+                ),
                 style = MaterialTheme.typography.hintItalic,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -334,14 +348,14 @@ private fun EmptyShelf(firstRun: Boolean, onScan: () -> Unit, onLoadSample: () -
             ) {
                 if (firstRun) {
                     Button(onClick = onScan, modifier = Modifier.heightIn(min = 48.dp)) {
-                        Text("Add food")
+                        Text(stringResource(R.string.shelf_btn_add_food))
                     }
                     OutlinedButton(onClick = onLoadSample, modifier = Modifier.heightIn(min = 48.dp)) {
-                        Text("Load sample kitchen")
+                        Text(stringResource(R.string.shelf_btn_load_sample))
                     }
                 } else {
                     OutlinedButton(onClick = onClearFilters, modifier = Modifier.heightIn(min = 48.dp)) {
-                        Text("Clear filters")
+                        Text(stringResource(R.string.shelf_btn_clear_filters))
                     }
                 }
             }
@@ -362,13 +376,13 @@ private fun ItemCard(
     val left = FreshnessCalculator.daysLeft(item, today)
     val freshness = FreshnessCalculator.status(left)
     var menu by remember { mutableStateOf(false) }
-    val qtySuffix = if (item.quantity > 1) " · x${item.quantity}" else ""
-    val arcLabel =
-        when {
-            left < 0L -> "!"
-            left > 99L -> "99+d"
-            else -> "${left}d"
-        }
+    val arcLabel = when {
+        left < 0L -> "!"
+        left > 99L -> "99+d"
+        else -> "${left}d"
+    }
+    val consumeCd = stringResource(R.string.shelf_cd_consume_format, item.name)
+    val moreCd = stringResource(R.string.shelf_cd_more_format, item.name)
     Card(
         Modifier.fillMaxWidth().clickable(onClick = onEdit),
         shape = RoundedCornerShape(24.dp),
@@ -379,54 +393,62 @@ private fun ItemCard(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            FreshnessArc(
-                fraction = FreshnessCalculator.remainingFraction(item, today),
-                freshness = freshness,
-                label = arcLabel,
-            )
-            Column(Modifier.weight(1f)) {
-                Text(
-                    text = item.name,
-                    style = MaterialTheme.typography.titleMedium,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Text(
-                    text = "${FreshnessCalculator.describe(left)} · ${item.zone.label}$qtySuffix",
-                    style = MaterialTheme.typography.bodySmall.tabular(),
-                    color = freshnessColor(freshness),
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Text(
-                    text = item.category,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
+            FreshnessArc(FreshnessCalculator.remainingFraction(item, today), freshness, arcLabel)
+            ItemCardDetails(item = item, left = left, freshness = freshness, modifier = Modifier.weight(1f))
             IconButton(
                 onClick = onConsume,
-                modifier = Modifier.size(48.dp).semantics { contentDescription = "Consume ${item.name}" },
-            ) {
-                Icon(Icons.Filled.Check, null, tint = MaterialTheme.colorScheme.primary)
-            }
+                modifier = Modifier.size(48.dp).semantics { contentDescription = consumeCd },
+            ) { Icon(Icons.Filled.Check, null, tint = MaterialTheme.colorScheme.primary) }
             IconButton(
                 onClick = { menu = true },
-                modifier = Modifier.size(48.dp).semantics { contentDescription = "More for ${item.name}" },
+                modifier = Modifier.size(48.dp).semantics { contentDescription = moreCd },
             ) {
                 Icon(Icons.Filled.MoreVert, null)
-                ItemOverflowMenu(
-                    expanded = menu,
-                    onDismiss = { menu = false },
-                    onEdit = onEdit,
-                    onFreeze = onFreeze,
-                    onReadd = onReadd,
-                    onDelete = onDelete,
-                )
+                ItemOverflowMenu(menu, { menu = false }, onEdit, onFreeze, onReadd, onDelete)
             }
         }
+    }
+}
+
+@Composable
+private fun ItemCardDetails(
+    item: PantryItem,
+    left: Long,
+    freshness: io.appfactory.shelfmind.domain.model.Freshness,
+    modifier: Modifier = Modifier,
+) {
+    val context = LocalContext.current
+    val freshnessText = LocalizedStrings.describeFreshness(context, left)
+    val zoneLabel = stringResource(item.zone.labelRes)
+    val metaText =
+        if (item.quantity > 1) {
+            stringResource(R.string.shelf_item_meta_qty_format, freshnessText, zoneLabel, item.quantity)
+        } else {
+            stringResource(R.string.shelf_item_meta_format, freshnessText, zoneLabel)
+        }
+    val categoryLabel =
+        LocalizedStrings.categoryLabelRes(item.category)?.let { stringResource(it) } ?: item.category
+    Column(modifier) {
+        Text(
+            text = item.name,
+            style = MaterialTheme.typography.titleMedium,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+        )
+        Text(
+            text = metaText,
+            style = MaterialTheme.typography.bodySmall.tabular(),
+            color = freshnessColor(freshness),
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+        )
+        Text(
+            text = categoryLabel,
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 
@@ -441,7 +463,7 @@ private fun ItemOverflowMenu(
 ) {
     DropdownMenu(expanded, onDismiss) {
         DropdownMenuItem(
-            text = { Text("Edit details") },
+            text = { Text(stringResource(R.string.shelf_menu_edit)) },
             leadingIcon = { Icon(Icons.Filled.Edit, null) },
             onClick = {
                 onDismiss()
@@ -449,7 +471,7 @@ private fun ItemOverflowMenu(
             },
         )
         DropdownMenuItem(
-            text = { Text("Move to Freezer +30d") },
+            text = { Text(stringResource(R.string.shelf_menu_freeze)) },
             leadingIcon = { Icon(Icons.Filled.AcUnit, null) },
             onClick = {
                 onDismiss()
@@ -457,7 +479,7 @@ private fun ItemOverflowMenu(
             },
         )
         DropdownMenuItem(
-            text = { Text("Re-add to Restock") },
+            text = { Text(stringResource(R.string.shelf_menu_readd)) },
             leadingIcon = { Icon(Icons.Filled.AddShoppingCart, null) },
             onClick = {
                 onDismiss()
@@ -465,7 +487,7 @@ private fun ItemOverflowMenu(
             },
         )
         DropdownMenuItem(
-            text = { Text("Delete") },
+            text = { Text(stringResource(R.string.action_delete)) },
             leadingIcon = { Icon(Icons.Filled.Delete, null) },
             onClick = {
                 onDismiss()
@@ -478,7 +500,7 @@ private fun ItemOverflowMenu(
 @Composable
 private fun RecentlyConsumedSection(items: List<PantryItem>, onRestore: (Long) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        SectionTitle("Recently finished")
+        SectionTitle(stringResource(R.string.shelf_recently_finished))
         items.take(4).forEach { item ->
             Row(
                 Modifier.fillMaxWidth().padding(horizontal = 4.dp),
@@ -487,7 +509,8 @@ private fun RecentlyConsumedSection(items: List<PantryItem>, onRestore: (Long) -
                 Text(item.name, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
                 TextButton(onClick = { onRestore(item.id) }, Modifier.heightIn(min = 48.dp)) {
                     Icon(Icons.Filled.Restore, null)
-                    Text("  Restore")
+                    Spacer(Modifier.width(6.dp))
+                    Text(stringResource(R.string.action_restore))
                 }
             }
         }
@@ -519,7 +542,7 @@ private fun ItemDetailSheet(
             .padding(horizontal = 24.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Edit item", style = MaterialTheme.typography.headlineMedium)
+        Text(stringResource(R.string.shelf_edit_title), style = MaterialTheme.typography.headlineMedium)
         OutlinedTextField(
             value = name,
             onValueChange = {
@@ -527,9 +550,9 @@ private fun ItemDetailSheet(
                 if (it.isNotBlank()) showNameError = false
             },
             modifier = Modifier.fillMaxWidth(),
-            label = { Text("Name") },
+            label = { Text(stringResource(R.string.shelf_field_name)) },
             isError = showNameError,
-            supportingText = if (showNameError) ({ Text("Give this item a name") }) else null,
+            supportingText = if (showNameError) ({ Text(stringResource(R.string.shelf_field_name_error)) }) else null,
             singleLine = true,
         )
         ZoneChips(selected = zone, onSelect = { it?.let { z -> zone = z } })
@@ -548,54 +571,73 @@ private fun ItemDetailSheet(
                 }
             },
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-        ) { Text("Save changes") }
+        ) { Text(stringResource(R.string.shelf_btn_save_changes)) }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
             OutlinedButton(onClick = onFreeze, Modifier.weight(1f).heightIn(min = 48.dp)) {
-                Text("Freezer +30d")
+                Text(stringResource(R.string.shelf_btn_freezer_30d))
             }
             OutlinedButton(onClick = onConsume, Modifier.weight(1f).heightIn(min = 48.dp)) {
-                Text("Consume")
+                Text(stringResource(R.string.shelf_btn_consume))
             }
         }
         TextButton(onClick = onDelete, Modifier.align(Alignment.CenterHorizontally).heightIn(min = 48.dp)) {
-            Text("Delete item", color = MaterialTheme.colorScheme.tertiary)
+            Text(stringResource(R.string.shelf_btn_delete_item), color = MaterialTheme.colorScheme.tertiary)
         }
     }
 }
 
 @Composable
 private fun DetailExpirySection(expiresDay: Long, daysLeft: Long, onAdjust: (Long) -> Unit) {
+    val context = LocalContext.current
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
-            "Expires ${FreshnessCalculator.safeDate(expiresDay)}",
+            stringResource(R.string.shelf_expires_format, FreshnessCalculator.safeDate(expiresDay).toString()),
             style = MaterialTheme.typography.titleMedium.tabular(),
         )
         Text(
-            FreshnessCalculator.describe(daysLeft),
+            LocalizedStrings.describeFreshness(context, daysLeft),
             style = MaterialTheme.typography.bodySmall.tabular(),
         )
         Row(
             Modifier.horizontalScroll(rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            AssistChip(onClick = { onAdjust(-1L) }, label = { Text("-1d") }, modifier = Modifier.heightIn(48.dp))
-            AssistChip(onClick = { onAdjust(3L) }, label = { Text("+3d") }, modifier = Modifier.heightIn(48.dp))
-            AssistChip(onClick = { onAdjust(7L) }, label = { Text("+7d") }, modifier = Modifier.heightIn(48.dp))
+            AssistChip(
+                onClick = { onAdjust(-1L) },
+                label = { Text(stringResource(R.string.shelf_delta_minus_1d)) },
+                modifier = Modifier.heightIn(48.dp),
+            )
+            AssistChip(
+                onClick = { onAdjust(3L) },
+                label = { Text(stringResource(R.string.shelf_delta_plus_days_format, 3)) },
+                modifier = Modifier.heightIn(48.dp),
+            )
+            AssistChip(
+                onClick = { onAdjust(7L) },
+                label = { Text(stringResource(R.string.shelf_delta_plus_days_format, 7)) },
+                modifier = Modifier.heightIn(48.dp),
+            )
         }
     }
 }
 
 @Composable
 private fun DetailQuantityRow(quantity: Int, onDecrement: () -> Unit, onIncrement: () -> Unit) {
+    val decCd = stringResource(R.string.shelf_cd_decrease_qty)
+    val incCd = stringResource(R.string.shelf_cd_increase_qty)
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("Quantity $quantity", Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge.tabular())
+        Text(
+            stringResource(R.string.shelf_quantity_format, quantity),
+            Modifier.weight(1f),
+            style = MaterialTheme.typography.bodyLarge.tabular(),
+        )
         OutlinedButton(
             onClick = onDecrement,
-            modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = "Decrease quantity" },
+            modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = decCd },
         ) { Icon(Icons.Filled.Remove, contentDescription = null) }
         OutlinedButton(
             onClick = onIncrement,
-            modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = "Increase quantity" },
+            modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = incCd },
         ) { Icon(Icons.Filled.Add, contentDescription = null) }
     }
 }

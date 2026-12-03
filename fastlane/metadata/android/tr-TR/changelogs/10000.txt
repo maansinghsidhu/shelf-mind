@@ -1,0 +1,7 @@
+ShelfMind v1.0.0:
+• Sınırsız çevrimdışı Buzdolabı, Dondurucu ve Kiler SKT takibi
+• Yerel ürün hafızalı ve 144 temel gıda DB'li çevrimdışı barkod tarayıcı
+• FIFO zaman çizelgesi, alışveriş listesi, JSON/CSV dışa aktarma ve Glance widget
+• Etkileşimli bildirim eylemleri (Tüketildi, Dondurucuya Taşı +30g, Listeye Ekle)
+• Çift Görüş HUD, Toplu/Fotoğraf tarama, Kurtarıcı Şef ve Fiş Aktarıcı (Pro + Önizleme)
+• İsteğe bağlı Google/E-posta bulut yedekleme ve hesap silme (Play)

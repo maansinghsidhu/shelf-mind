@@ -1,0 +1,25 @@
+Deja de tirar comida olvidada. ShelfMind es un gestor tranquilo y offline para nevera, congelador y despensa, diseñado para consumir lo que compras antes de que caduque.
+
+Ya sea producto fresco en la nevera, compras al por mayor en el congelador o básicos de despensa, ShelfMind ordena todo por urgencia FIFO (primero en entrar, primero en salir) para que nada se pierda al fondo.
+
+GRATIS PARA SIEMPRE — SIN LÍMITE DE PRODUCTOS
+• Artículos y zonas ilimitados: Registra toda tu compra en Nevera, Congelador y Despensa sin muros de pago ni límites.
+• Código de barras offline y memoria local: Escanea códigos EAN/UPC al instante con reconocimiento local y una base integrada de 144 básicos.
+• Línea FIFO y lista de reposición: Prioridades Usar hoy, 48h y Esta semana, con reposición automática en tu lista de la compra al consumir un producto.
+• Control total de tus datos: Exporta y restaura tu inventario en cualquier momento en formato JSON o CSV.
+
+SHELFMIND PRO (MEJORA OPCIONAL Y VISTA PREVIA EN LA APP)
+• HUD de visión dual en vivo: Escanea a la vez el código de barras y fechas impresas BEST BY, EXP, MHD o BB con resaltado AR en tiempo real.
+• Escáner por foto y lote rápido: Extrae fechas desde fotos de envases o registra toda la compra en segundos.
+• Chef de Rescate local: Ideas prácticas de cocina con tus ingredientes que caducan en 48h, calculadas 100% en tu teléfono.
+• Importador de tickets a despensa: Analiza tickets de supermercado en el dispositivo para llenar tu inventario sin esfuerzo.
+
+FUNCIONES NATIVAS DE ANDROID
+• Widget Glance redimensionable: Consulta tus artículos de Usar hoy y 48h desde la pantalla de inicio.
+• Acciones en notificaciones: Toca Marcar consumido, Mover al congelador (+30d) o Añadir a la lista desde el aviso.
+• Accesos rápidos y Compartir: Mantén pulsado el icono para Escanear o abrir Chef de Rescate, o comparte fotos y texto hacia ShelfMind.
+
+PRIVACIDAD Y CUENTA OPCIONAL
+• Sin registro obligatorio: Empieza en segundos sin crear cuenta.
+• Copia en la nube opcional (Google Play): Inicia sesión con Google o correo para sincronizar y borra tu cuenta cuando quieras en Ajustes.
+• Sin anuncios y opción 100% FOSS: Sin SDK de publicidad, sin telemetría y con compilación offline para F-Droid.

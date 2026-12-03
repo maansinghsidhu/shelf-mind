@@ -1,5 +1,6 @@
 package io.appfactory.shelfmind
 
+import android.content.Context
 import android.content.Intent
 import android.graphics.Color
 import android.net.Uri
@@ -17,6 +18,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import io.appfactory.shelfmind.data.AppSettings
 import io.appfactory.shelfmind.data.AppThemeMode
+import io.appfactory.shelfmind.platform.AppLocaleManager
 import io.appfactory.shelfmind.ui.AppRoot
 import io.appfactory.shelfmind.ui.ShelfTab
 import io.appfactory.shelfmind.ui.theme.AppFactoryTheme
@@ -31,6 +33,10 @@ data class LaunchDirective(
 class MainActivity : ComponentActivity() {
     private var directive by mutableStateOf(LaunchDirective())
     private var nextEventId = 1L
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLocaleManager.wrapContext(newBase))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

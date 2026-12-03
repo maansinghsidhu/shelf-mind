@@ -7,12 +7,14 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -40,11 +42,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.appfactory.shelfmind.R
 import io.appfactory.shelfmind.domain.model.GroceryEntry
 import io.appfactory.shelfmind.domain.model.StorageZone
 import io.appfactory.shelfmind.ui.components.BotanicalEmptyGarden
@@ -73,14 +77,15 @@ fun GroceryScreen(viewModel: GroceryViewModel, onSnack: (String) -> Unit, modifi
                             type = "text/plain"
                             putExtra(Intent.EXTRA_TEXT, shareText)
                         }
-                    runCatching { context.startActivity(Intent.createChooser(send, "Share restock list")) }
-                        .onFailure { onSnack("No app available to share list") }
+                    val title = context.getString(R.string.grocery_share_title)
+                    runCatching { context.startActivity(Intent.createChooser(send, title)) }
+                        .onFailure { onSnack(context.getString(R.string.grocery_share_failed)) }
                 },
             )
         }
         item {
             Text(
-                "Consumed food lands here automatically. Tap Restock to move back to your shelf.",
+                stringResource(R.string.grocery_subtitle),
                 style = MaterialTheme.typography.hintItalic,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -106,7 +111,8 @@ fun GroceryScreen(viewModel: GroceryViewModel, onSnack: (String) -> Unit, modifi
                 onToggle = { viewModel.toggle(entry.id, it) },
                 onRestock = { zone ->
                     viewModel.stock(entry.id, entry.name, zone)
-                    onSnack("Restocked ${entry.name} into ${zone.label}")
+                    val zoneLabel = context.getString(zone.labelRes)
+                    onSnack(context.getString(R.string.grocery_restocked_format, entry.name, zoneLabel))
                 },
                 onDelete = { viewModel.delete(entry.id) },
             )
@@ -114,7 +120,7 @@ fun GroceryScreen(viewModel: GroceryViewModel, onSnack: (String) -> Unit, modifi
         if (entries.any { it.checked }) {
             item {
                 OutlinedButton(onClick = viewModel::clearChecked, Modifier.heightIn(min = 48.dp)) {
-                    Text("Clear checked")
+                    Text(stringResource(R.string.grocery_btn_clear_checked))
                 }
             }
         }
@@ -123,12 +129,17 @@ fun GroceryScreen(viewModel: GroceryViewModel, onSnack: (String) -> Unit, modifi
 
 @Composable
 private fun GroceryHeaderRow(hasEntries: Boolean, onShare: () -> Unit) {
+    val shareCd = stringResource(R.string.grocery_share_title)
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text("Restock list", Modifier.weight(1f), style = MaterialTheme.typography.displaySmall)
+        Text(
+            stringResource(R.string.grocery_title),
+            Modifier.weight(1f),
+            style = MaterialTheme.typography.displaySmall,
+        )
         if (hasEntries) {
             IconButton(
                 onClick = onShare,
-                modifier = Modifier.size(48.dp).semantics { contentDescription = "Share restock list" },
+                modifier = Modifier.size(48.dp).semantics { contentDescription = shareCd },
             ) { Icon(Icons.Filled.Share, null) }
         }
     }
@@ -147,9 +158,9 @@ private fun EmptyGroceryCard() {
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             BotanicalEmptyGarden()
-            Text("A calm, empty restock list", style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.grocery_empty_title), style = MaterialTheme.typography.titleLarge)
             Text(
-                "Items you consume on your shelf land here automatically.",
+                stringResource(R.string.grocery_empty_body),
                 style = MaterialTheme.typography.hintItalic,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -174,10 +185,12 @@ private fun GroceryAddRow(
                 value = newName,
                 onValueChange = onNameChange,
                 modifier = Modifier.weight(1f),
-                label = { Text("Add to list") },
+                label = { Text(stringResource(R.string.grocery_field_add)) },
                 singleLine = true,
             )
-            Button(onClick = onAdd, modifier = Modifier.heightIn(min = 48.dp)) { Text("Add") }
+            Button(onClick = onAdd, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text(stringResource(R.string.grocery_btn_add))
+            }
         }
         ZoneChips(selected = newZone, onSelect = { it?.let(onZoneChange) })
     }
@@ -192,6 +205,8 @@ private fun GroceryRowCard(
     onDelete: () -> Unit,
 ) {
     var targetZone by rememberSaveable(entry.id) { mutableStateOf(entry.zone) }
+    val removeCd = stringResource(R.string.scan_cd_remove_item_format, entry.name)
+    val restockCd = stringResource(R.string.grocery_cd_restock_format, entry.name)
     Card(
         Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(24.dp),
@@ -212,7 +227,7 @@ private fun GroceryRowCard(
                 )
                 IconButton(
                     onClick = onDelete,
-                    modifier = Modifier.size(48.dp).semantics { contentDescription = "Remove ${entry.name}" },
+                    modifier = Modifier.size(48.dp).semantics { contentDescription = removeCd },
                 ) { Icon(Icons.Filled.Delete, null) }
             }
             FlowRow(
@@ -225,7 +240,7 @@ private fun GroceryRowCard(
                         val zones = StorageZone.entries
                         targetZone = zones[(targetZone.ordinal + 1) % zones.size]
                     },
-                    label = { Text(targetZone.label) },
+                    label = { Text(stringResource(targetZone.labelRes)) },
                     modifier = Modifier.heightIn(min = 48.dp),
                 )
                 FilledTonalButton(
@@ -233,10 +248,11 @@ private fun GroceryRowCard(
                     modifier =
                     Modifier
                         .heightIn(min = 48.dp)
-                        .semantics { contentDescription = "Restock ${entry.name}" },
+                        .semantics { contentDescription = restockCd },
                 ) {
                     Icon(Icons.Filled.Inventory2, contentDescription = null)
-                    Text("  Restock")
+                    Spacer(Modifier.width(6.dp))
+                    Text(stringResource(R.string.grocery_btn_restock))
                 }
             }
         }

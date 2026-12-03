@@ -1,0 +1,495 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">शेल्फमाइंड</string>
+    <string name="widget_description">आज और अगले 48 घंटों में उपयोग करने योग्य खाद्य सामग्री</string>
+    <string name="shortcut_scan">भोजन स्कैन</string>
+    <string name="shortcut_chef">रेस्क्यू शेफ</string>
+
+    <!-- Navigation Tabs -->
+    <string name="nav_shelf">शेल्फ़</string>
+    <string name="nav_add">जोड़ें</string>
+    <string name="nav_chef">शेफ</string>
+    <string name="nav_restock">खरीदारी</string>
+    <string name="nav_settings">सेटिंग्स</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="action_back">वापस</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_continue">जारी रखें</string>
+    <string name="action_delete">हटाएं</string>
+    <string name="action_done">पूर्ण</string>
+    <string name="action_not_now">अभी नहीं</string>
+    <string name="action_restore">पुनर्स्थापित करें</string>
+    <string name="action_undo">पूर्ववत करें</string>
+    <string name="zone_all">सभी</string>
+
+    <!-- Storage Zones -->
+    <string name="zone_fridge">फ़्रिज</string>
+    <string name="zone_freezer">फ़्रीज़र</string>
+    <string name="zone_pantry">पैंट्री</string>
+
+    <!-- Freshness Buckets -->
+    <string name="bucket_use_today">आज उपयोग करें व समाप्त</string>
+    <string name="bucket_next_48h">अगले 48 घंटे</string>
+    <string name="bucket_this_week">इस सप्ताह</string>
+    <string name="bucket_fresh">ताज़ा और सुरक्षित</string>
+
+    <!-- Freshness Labels & Arc -->
+    <string name="freshness_expired_days_ago_format">%1$d दिन पहले समाप्त</string>
+    <string name="freshness_expired_yesterday">कल समाप्त हुआ</string>
+    <string name="freshness_use_today">आज उपयोग करें</string>
+    <string name="freshness_tomorrow">कल</string>
+    <string name="freshness_days_left_format">%1$d दिन शेष</string>
+    <string name="freshness_arc_days_format">%1$dदि</string>
+    <string name="freshness_arc_days_max">99+दि</string>
+    <string name="freshness_arc_cd_expired">समाप्त</string>
+    <string name="freshness_arc_cd_remaining_format">ताज़गी: %1$s शेष</string>
+    <string name="freshness_arc_cd_format">ताज़गी: %1$s</string>
+    <string name="swipe_release_to_consume">उपभोग के लिए छोड़ें</string>
+    <string name="swipe_to_consume">उपभोग के लिए स्वाइप करें</string>
+
+    <!-- Categories -->
+    <string name="category_general">सामान्य</string>
+    <string name="category_produce">फल और सब्ज़ियाँ</string>
+    <string name="category_dairy">डेयरी</string>
+    <string name="category_eggs">अंडे</string>
+    <string name="category_bakery">बेकरी</string>
+    <string name="category_frozen">फ़्रोज़न</string>
+    <string name="category_grains">अनाज</string>
+    <string name="category_meat">मांस</string>
+    <string name="category_seafood">समुद्री भोजन</string>
+    <string name="category_canned">डिब्बाबंद</string>
+    <string name="category_condiments">मसाले व सॉस</string>
+    <string name="category_snacks">नाश्ता</string>
+    <string name="category_spices">मसाले</string>
+    <string name="category_beverages">पेय पदार्थ</string>
+    <string name="category_leftovers">बचा हुआ भोजन</string>
+
+    <!-- Sample Pantry & Demo Bench Items -->
+    <string name="demo_barcode_whole_milk">फुल क्रीम दूध</string>
+    <string name="demo_barcode_greek_yogurt">ग्रीक दही</string>
+    <string name="demo_barcode_large_eggs">बड़े अंडे</string>
+    <string name="demo_barcode_sourdough_bread">सावरडो ब्रेड</string>
+    <string name="demo_barcode_rolled_oats">रोल्ड ओट्स</string>
+    <string name="sample_item_baby_spinach">बेबी पालक</string>
+    <string name="sample_item_whole_milk">फुल क्रीम दूध</string>
+    <string name="sample_item_large_eggs">बड़े अंडे</string>
+    <string name="sample_item_sourdough_loaf">सावरडो लोफ़</string>
+    <string name="sample_item_frozen_blueberries">फ़्रोज़न ब्लूबेरी</string>
+    <string name="sample_item_rolled_oats">रोल्ड ओट्स</string>
+    <string name="haul_preset_dairy_run">डेयरी खरीदारी</string>
+    <string name="haul_preset_produce_bag">सब्ज़ी बैग</string>
+    <string name="haul_preset_freezer_restock">फ़्रीज़र रीस्टॉक</string>
+
+    <!-- Chef Filters -->
+    <string name="chef_filter_all">सभी</string>
+    <string name="chef_filter_quick">झटपट &lt;=15मि</string>
+    <string name="chef_filter_vegetarian">शाकाहारी</string>
+    <string name="chef_filter_one_pan">वन-पैन</string>
+
+    <!-- Theme Modes -->
+    <string name="theme_system">सिस्टम</string>
+    <string name="theme_light">लाइट</string>
+    <string name="theme_dark">डार्क</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">सिस्टम डिफ़ॉल्ट</string>
+    <string name="settings_language_title">भाषा</string>
+    <string name="settings_language_change">बदलें</string>
+    <string name="settings_language_dialog_title">भाषा चुनें</string>
+
+    <!-- Auth Providers & Cloud Sync Status -->
+    <string name="auth_provider_offline">ऑफ़लाइन</string>
+    <string name="auth_provider_preview">प्रीव्यू सत्र</string>
+    <string name="auth_provider_google">Google</string>
+    <string name="auth_provider_email">ईमेल</string>
+    <string name="sync_status_ready">तैयार</string>
+    <string name="sync_status_syncing">सिंक हो रहा है</string>
+    <string name="sync_status_synced">सिंक पूर्ण</string>
+    <string name="sync_status_error">ध्यान दें</string>
+    <string name="sync_status_offline_only">केवल ऑफ़लाइन</string>
+
+    <!-- Billing Plans -->
+    <string name="plan_monthly_title">मासिक</string>
+    <string name="plan_monthly_price">$2.99 / माह</string>
+    <string name="plan_monthly_subtitle">लचीला मासिक एक्सेस</string>
+    <string name="plan_yearly_title">वार्षिक</string>
+    <string name="plan_yearly_price">$19.99 / वर्ष</string>
+    <string name="plan_yearly_badge" formatted="false">44% बचत</string>
+    <string name="plan_yearly_subtitle">वार्षिक बिलिंग पर मात्र $1.67 / माह</string>
+    <string name="plan_lifetime_title">आजीवन</string>
+    <string name="plan_lifetime_price">$39.99 एक बार</string>
+    <string name="plan_lifetime_badge">एक-बार भुगतान</string>
+    <string name="plan_lifetime_subtitle">एक बार भुगतान करें, ShelfMind Pro हमेशा के लिए पाएं</string>
+
+    <!-- AppRoot & Pro Preview Sheet -->
+    <string name="app_engine_free">केवल बारकोड (निःशुल्क)</string>
+    <string name="pro_sheet_title">ShelfMind Pro</string>
+    <string name="pro_sheet_bullet_hud">• डुअल-टारगेट लाइव HUD: बारकोड और BEST BY / EXP / MHD / BB तिथि एक साथ स्कैन करें</string>
+    <string name="pro_sheet_bullet_batch">• ग्रॉसरी बैग और फोटो बैच स्कैनर (ज़ोन के अनुसार शेल्फ़-लाइफ़ अनुमान सहित)</string>
+    <string name="pro_sheet_bullet_chef">• ऑन-डिवाइस रेस्क्यू शेफ: 48 घंटे में समाप्त होने वाली सामग्री के लिए व्यंजन व विकल्प</string>
+    <string name="pro_sheet_bullet_receipt">• रसीद फोटो व टेक्स्ट से बल्क पैंट्री इम्पोर्टर</string>
+    <string name="pro_sheet_free_note">निःशुल्क प्लान हमेशा असीमित रहेगा: आइटम की कोई सीमा नहीं।</string>
+    <string name="pro_sheet_btn_enable">Pro प्रीव्यू चालू करें</string>
+    <string name="pro_sheet_btn_compare">प्लान और कीमतों की तुलना करें</string>
+    <string name="pro_locked_btn_preview">Pro प्रीव्यू देखें</string>
+
+    <!-- Shelf Screen -->
+    <string name="shelf_title">आपका शेल्फ़</string>
+    <string name="shelf_subtitle_format">%1$d ट्रैक किए गए · असीमित · FIFO क्रम</string>
+    <string name="shelf_search_placeholder">भोजन या श्रेणी खोजें</string>
+    <string name="shelf_stat_use_today">आज उपयोग</string>
+    <string name="shelf_stat_within_48h">48 घंटे में</string>
+    <string name="shelf_stat_this_week">इस सप्ताह</string>
+    <string name="shelf_bucket_header_format">%1$s (%2$d)</string>
+    <string name="shelf_empty_first_title">शांत और खाली शेल्फ़</string>
+    <string name="shelf_empty_filtered_title">इन फ़िल्टर से कुछ नहीं मिला</string>
+    <string name="shelf_empty_first_body">बारकोड, फोटो या त्वरित प्रविष्टि से पहला आइटम जोड़ें। कोई खाता या सीमा नहीं।</string>
+    <string name="shelf_empty_filtered_body">खोज साफ़ करें या ज़ोन बदलकर देखें।</string>
+    <string name="shelf_btn_add_food">भोजन जोड़ें</string>
+    <string name="shelf_btn_load_sample">नमूना रसोई लोड करें</string>
+    <string name="shelf_btn_clear_filters">फ़िल्टर साफ़ करें</string>
+    <string name="shelf_item_meta_format">%1$s · %2$s</string>
+    <string name="shelf_item_meta_qty_format">%1$s · %2$s · x%3$d</string>
+    <string name="shelf_cd_consume_format">%1$s का उपयोग करें</string>
+    <string name="shelf_cd_more_format">%1$s के लिए और विकल्प</string>
+    <string name="shelf_menu_edit">विवरण संपादित करें</string>
+    <string name="shelf_menu_freeze">फ़्रीज़र में भेजें +30दि</string>
+    <string name="shelf_menu_readd">खरीदारी सूची में जोड़ें</string>
+    <string name="shelf_recently_finished">हाल ही में समाप्त</string>
+    <string name="shelf_edit_title">आइटम संपादित करें</string>
+    <string name="shelf_field_name">नाम</string>
+    <string name="shelf_field_name_error">इस आइटम का नाम लिखें</string>
+    <string name="shelf_btn_save_changes">बदलाव सहेजें</string>
+    <string name="shelf_btn_freezer_30d">फ़्रीज़र +30दि</string>
+    <string name="shelf_btn_consume">उपयोग किया</string>
+    <string name="shelf_btn_delete_item">आइटम हटाएं</string>
+    <string name="shelf_expires_format">समाप्ति तिथि %1$s</string>
+    <string name="shelf_delta_minus_1d">-1दि</string>
+    <string name="shelf_delta_plus_days_format">+%1$dदि</string>
+    <string name="shelf_quantity_format">मात्रा %1$d</string>
+    <string name="shelf_cd_decrease_qty">मात्रा घटाएं</string>
+    <string name="shelf_cd_increase_qty">मात्रा बढ़ाएं</string>
+
+    <!-- Shelf ViewModel Messages -->
+    <string name="shelf_snack_consumed_format">%1$s उपयोग किया गया · खरीदारी सूची में जोड़ा गया</string>
+    <string name="shelf_snack_restored_format">%1$s को %2$s में पुनर्स्थापित किया गया</string>
+    <string name="shelf_snack_frozen_format">%1$s को फ़्रीज़र में ले जाया गया (+30दि)</string>
+    <string name="shelf_snack_updated_format">%1$s अपडेट किया गया</string>
+    <string name="shelf_snack_readded">खरीदारी सूची में जोड़ा गया</string>
+    <string name="shelf_snack_loaded_samples_format">%1$d नमूना रसोई आइटम लोड किए गए</string>
+
+    <!-- Scan / Add Screen & Scanner Components -->
+    <string name="scan_title">भोजन जोड़ें</string>
+    <string name="scan_section_batch_receipt">बैच व रसीद टूल</string>
+    <string name="scan_section_demo_bench">कैमरे के बिना आज़माएं</string>
+    <string name="scan_hud_title_pro">डुअल-टारगेट विज़न HUD</string>
+    <string name="scan_hud_title_free">बारकोड स्कैनर</string>
+    <string name="scan_hud_subtitle_pro">उत्पाद बारकोड और मुद्रित BEST BY / EXP / MHD / BB तिथियों को एक साथ पढ़ता है।</string>
+    <string name="scan_hud_subtitle_free" formatted="false">बारकोड पर कैमरा रखें या लेबल फोटो चुनें। 100% ऑफ़लाइन काम करता है।</string>
+    <string name="scan_camera_unavailable">यहाँ कैमरा उपलब्ध नहीं है — गैलरी फोटो या नीचे डेमो बेंच का उपयोग करें।</string>
+    <string name="scan_btn_close_camera">कैमरा बंद करें</string>
+    <string name="scan_btn_live_camera">लाइव कैमरा</string>
+    <string name="scan_btn_photo">फोटो</string>
+    <string name="scan_engine_footer_format">इंजन: %1$s · %2$d फ़्रेम</string>
+    <string name="scan_engine_footer_locked_format">इंजन: %1$s · %2$d फ़्रेम · डुअल लॉक!</string>
+    <string name="scan_chip_barcode_label">बारकोड</string>
+    <string name="scan_chip_barcode_scanning">स्कैन हो रहा है…</string>
+    <string name="scan_chip_date_label">तिथि</string>
+    <string name="scan_chip_date_hunting">खोज जारी…</string>
+    <string name="scan_chip_format">%1$s: %2$s</string>
+    <string name="scan_cd_resume_camera">कैमरा फिर चालू करें</string>
+    <string name="scan_cd_pause_camera">कैमरा रोकें</string>
+    <string name="scan_cd_torch">टॉर्च</string>
+    <string name="scan_demo_title">डेमो बारकोड / समाप्ति बेंच</string>
+    <string name="scan_demo_subtitle">कैमरे के बिना बारकोड और तिथि पहचान का परीक्षण करें।</string>
+    <string name="scan_demo_barcode_chip_format">%1$s %2$s</string>
+    <string name="scan_field_barcode_number">बारकोड नंबर</string>
+    <string name="scan_btn_lookup">खोजें</string>
+    <string name="scan_draft_title">नया आइटम</string>
+    <string name="scan_draft_staple_chip_format">%1$s · %2$s</string>
+    <string name="scan_cd_decrease_expiry">समाप्ति एक दिन घटाएं</string>
+    <string name="scan_cd_increase_expiry">समाप्ति एक दिन बढ़ाएं</string>
+    <string name="scan_btn_save_shelf">शेल्फ़ में सहेजें</string>
+    <string name="scan_batch_title">ग्रॉसरी बैग और शेल्फ़ बैच स्कैनर</string>
+    <string name="scan_batch_locked_body">किराने की फोटो स्कैन करें या सूची पेस्ट करें। हर आइटम को ज़ोन के अनुसार शेल्फ़-लाइफ़ अनुमान मिलता है।</string>
+    <string name="scan_batch_field_items">आइटम (कॉमा या नई पंक्ति से अलग)</string>
+    <string name="scan_batch_chip_format">%1$s · %2$dदि</string>
+    <string name="scan_btn_scan_photo">फोटो स्कैन</string>
+    <string name="scan_btn_add_items_format">%1$d आइटम जोड़ें</string>
+    <string name="scan_receipt_locked_title">रसीद-से-पैंट्री इम्पोर्टर</string>
+    <string name="scan_receipt_locked_body">एक टैप में पूरी खरीदारी जोड़ने के लिए रसीद की फोटो स्कैन करें या टेक्स्ट पेस्ट करें।</string>
+    <string name="scan_receipt_title">रसीद से पैंट्री</string>
+    <string name="scan_receipt_field_text">रसीद टेक्स्ट</string>
+    <string name="scan_btn_demo_receipt">डेमो रसीद</string>
+    <string name="scan_btn_import_items_format">%1$d आइटम आयात करें</string>
+    <string name="scan_receipt_line_format">%1$s (%2$dदि)</string>
+    <string name="scan_cd_remove_item_format">%1$s हटाएं</string>
+
+    <!-- Scan & ProTools ViewModel Messages -->
+    <string name="scan_note_personal_memory">आपकी व्यक्तिगत बारकोड मेमोरी से पहचाना गया</string>
+    <string name="scan_note_staples_dict">अंतर्निहित मुख्य सामग्री शब्दकोश से पहचाना गया</string>
+    <string name="scan_note_unknown_barcode">नया बारकोड — एक बार नाम दें और ShelfMind इसे याद रखेगा</string>
+    <string name="scan_note_parsed_date_format">लेबल से \"%1$s\" %2$s पढ़ा गया</string>
+    <string name="scan_note_parsed_date_default_keyword">तिथि</string>
+    <string name="scan_msg_open_image_failed">वह छवि खोली नहीं जा सकी</string>
+    <string name="scan_msg_no_barcode_or_date">फोटो में कोई बारकोड या तिथि नहीं मिली</string>
+    <string name="scan_msg_name_required">पहले नाम लिखें</string>
+    <string name="scan_msg_saved_format">%1$s को %2$s में सहेजा गया</string>
+    <string name="pro_msg_open_photo_failed">वह फोटो खोली नहीं जा सकी</string>
+    <string name="pro_msg_batch_added_format">शेल्फ़ में %1$d आइटम जोड़े गए</string>
+    <string name="pro_msg_receipt_imported_format">रसीद से %1$d आइटम आयात किए गए</string>
+    <string name="pro_msg_chef_empty">पहले कुछ भोजन जोड़ें, फिर शेफ उसे बचाएगा</string>
+    <string name="pro_msg_chef_rescued_format">%2$s के साथ %1$d आइटम बचाए गए!</string>
+    <string name="pro_msg_batch_no_staples">फोटो में कोई ज्ञात सामग्री नहीं मिली — टाइप करें या प्रीसेट चुनें</string>
+    <string name="pro_msg_batch_spotted_format">फोटो में %1$d सामग्री मिलीं</string>
+    <string name="pro_msg_receipt_no_lines">मूल्य वाली कोई रसीद पंक्ति नहीं मिली — टेक्स्ट सुधारें या पेस्ट करें</string>
+    <string name="pro_msg_receipt_parsed_format">रसीद फोटो से %1$d आइटम पढ़े गए</string>
+
+    <!-- Chef Screen -->
+    <string name="chef_title">रेस्क्यू शेफ</string>
+    <string name="chef_subtitle_format">48 घंटों में %1$d आइटम का उपयोग करना है। व्यंजन बिना इंटरनेट के डिवाइस पर बनते हैं।</string>
+    <string name="chef_locked_title">ऑन-डिवाइस AI रेस्क्यू शेफ</string>
+    <string name="chef_locked_body">48 घंटे में समाप्त होने वाली सामग्री को प्राथमिकता देने वाले ज़ीरो-वेस्ट व्यंजन व विकल्प।</string>
+    <string name="chef_btn_compose">रेस्क्यू व्यंजन बनाएं</string>
+    <string name="chef_empty_hint">जल्द समाप्त होने वाली सामग्री से भोजन बनाने के लिए ऊपर टैप करें।</string>
+    <string name="chef_prep_minutes_format">%1$d मि</string>
+    <string name="chef_uses_format">उपयोग: %1$s</string>
+    <string name="chef_step_format">%1$d. %2$s</string>
+    <string name="chef_substitutions_title">ऑफ़लाइन पैंट्री विकल्प</string>
+    <string name="chef_substitution_bullet_format">• %1$s</string>
+    <string name="chef_btn_cooked">पका लिया! उपयोग की गई सामग्री चिह्नित करें</string>
+
+    <!-- Grocery / Restock Screen -->
+    <string name="grocery_title">खरीदारी सूची</string>
+    <string name="grocery_subtitle">उपयोग किए गए खाद्य पदार्थ अपने आप यहाँ आते हैं। शेल्फ़ पर वापस रखने के लिए रीस्टॉक दबाएं।</string>
+    <string name="grocery_share_title">खरीदारी सूची साझा करें</string>
+    <string name="grocery_share_failed">सूची साझा करने के लिए कोई ऐप उपलब्ध नहीं है</string>
+    <string name="grocery_restocked_format">%1$s को %2$s में रीस्टॉक किया गया</string>
+    <string name="grocery_btn_clear_checked">चिह्नित हटाएं</string>
+    <string name="grocery_empty_title">शांत और खाली खरीदारी सूची</string>
+    <string name="grocery_empty_body">शेल्फ़ पर उपयोग किए गए आइटम अपने आप यहाँ जुड़ जाते हैं।</string>
+    <string name="grocery_field_add">सूची में जोड़ें</string>
+    <string name="grocery_btn_add">जोड़ें</string>
+    <string name="grocery_cd_restock_format">%1$s रीस्टॉक करें</string>
+    <string name="grocery_btn_restock">रीस्टॉक</string>
+
+    <!-- Auth Screen & ViewModel -->
+    <string name="auth_btn_continue_offline">ऑफ़लाइन जारी रखें</string>
+    <string name="auth_hero_sign_in_title">अपना शेल्फ़ सिंक रखें</string>
+    <string name="auth_hero_create_title">अपना पैंट्री खाता बनाएं</string>
+    <string name="auth_hero_reauth_title">अपनी पहचान सत्यापित करें</string>
+    <string name="auth_hero_sign_in_subtitle">डिवाइसों के बीच पैंट्री, खरीदारी सूची और बारकोड बैकअप के लिए वैकल्पिक साइन इन।</string>
+    <string name="auth_hero_create_subtitle">ShelfMind हमेशा ऑफ़लाइन और बिना किसी सीमा के काम करता है। कभी भी क्लाउड खाता जोड़ें।</string>
+    <string name="auth_hero_reauth_subtitle">ShelfMind द्वारा आपका क्लाउड बैकअप और खाता हटाने से पहले अपनी पहचान सत्यापित करें।</string>
+    <string name="auth_tab_sign_in">साइन इन</string>
+    <string name="auth_tab_create_account">खाता बनाएं</string>
+    <string name="auth_btn_google">Google से जारी रखें</string>
+    <string name="auth_btn_google_reauth">Google से सत्यापित करें</string>
+    <string name="auth_divider_or_email">या ईमेल से</string>
+    <string name="auth_field_display_name">प्रदर्शित नाम (वैकल्पिक)</string>
+    <string name="auth_field_email">ईमेल पता</string>
+    <string name="auth_confirm_password_for_format">%1$s के लिए पासवर्ड की पुष्टि करें</string>
+    <string name="auth_field_password">पासवर्ड</string>
+    <string name="auth_password_hint">कम से कम 6 अक्षर</string>
+    <string name="auth_cd_show_password">पासवर्ड दिखाएं</string>
+    <string name="auth_cd_hide_password">पासवर्ड छिपाएं</string>
+    <string name="auth_btn_forgot_password">पासवर्ड भूल गए?</string>
+    <string name="auth_btn_sign_in_email">ईमेल से साइन इन</string>
+    <string name="auth_btn_create_account">खाता बनाएं</string>
+    <string name="auth_btn_verify_delete">सत्यापित करें और खाता हटाएं</string>
+    <string name="auth_btn_continue_without">खाते के बिना जारी रखें</string>
+    <string name="auth_btn_cancel_deletion">हटाना रद्द करें</string>
+    <string name="auth_msg_signed_in_synced">साइन इन हुआ और क्लाउड बैकअप सिंक हो गया</string>
+    <string name="auth_msg_signed_in_retry">साइन इन हुआ; ऑनलाइन होने पर क्लाउड सिंक फिर प्रयास करेगा</string>
+    <string name="auth_msg_account_deleted">खाता और क्लाउड डेटा स्थायी रूप से हटा दिए गए। स्थानीय पैंट्री ऑफ़लाइन सुरक्षित है।</string>
+    <string name="auth_err_invalid_email">कृपया एक मान्य ईमेल पता दर्ज करें।</string>
+    <string name="auth_err_empty_password">कृपया अपना पासवर्ड दर्ज करें।</string>
+    <string name="auth_err_short_password">पासवर्ड कम से कम 6 अक्षरों का होना चाहिए।</string>
+    <string name="auth_err_google_signin">Google साइन-इन पूरा नहीं हो सका।</string>
+    <string name="auth_err_email_signin">ईमेल से साइन इन नहीं हो सका।</string>
+    <string name="auth_err_create_account">खाता बनाया नहीं जा सका।</string>
+    <string name="auth_err_reset_enter_email">रीसेट लिंक भेजने के लिए ऊपर अपना ईमेल दर्ज करें।</string>
+    <string name="auth_info_reset_sent_format">पासवर्ड रीसेट निर्देश %1$s पर भेजे गए।</string>
+    <string name="auth_err_reset_failed">पासवर्ड रीसेट ईमेल नहीं भेजा जा सका।</string>
+    <string name="auth_err_reauth_failed">सत्यापन विफल रहा। कृपया जांचकर फिर प्रयास करें।</string>
+
+    <!-- Subscription Screen & ViewModel -->
+    <string name="sub_title">प्लान और ShelfMind Pro</string>
+    <string name="sub_badge_pro">ShelfMind Pro</string>
+    <string name="sub_badge_free">निःशुल्क प्लान</string>
+    <string name="sub_hero_pro_title">सभी स्मार्ट रसोई सुविधाएं अनलॉक हैं</string>
+    <string name="sub_hero_free_title">निःशुल्क प्लान हमेशा असीमित रहेगा</string>
+    <string name="sub_hero_pro_body">डुअल HUD, बैच स्कैन, रेस्क्यू शेफ और रसीद आयात डिवाइस पर सक्रिय हैं।</string>
+    <string name="sub_hero_free_body">कोई आइटम सीमा नहीं, कोई विज्ञापन नहीं। कैमरा OCR और रेस्क्यू शेफ के लिए कभी भी अपग्रेड करें।</string>
+    <string name="sub_matrix_title">निःशुल्क बनाम Pro</string>
+    <string name="sub_matrix_col_capability">सुविधा</string>
+    <string name="sub_matrix_col_free">निःशुल्क</string>
+    <string name="sub_matrix_col_pro">Pro</string>
+    <string name="sub_matrix_val_unlimited">असीमित</string>
+    <string name="sub_matrix_val_included">शामिल</string>
+    <string name="sub_matrix_val_barcode_only">केवल बारकोड</string>
+    <string name="sub_matrix_val_full_hud">पूर्ण HUD</string>
+    <string name="sub_matrix_val_none">—</string>
+    <string name="sub_row_items">पैंट्री, फ़्रिज व फ़्रीज़र आइटम</string>
+    <string name="sub_row_barcodes">ऑफ़लाइन बारकोड + 144 मुख्य आइटम</string>
+    <string name="sub_row_fifo">FIFO समयरेखा, अलर्ट व Glance विजेट</string>
+    <string name="sub_row_backup">पोर्टेबल JSON और CSV बैकअप</string>
+    <string name="sub_row_hud">डुअल-टारगेट लाइव विज़न HUD (बारकोड + समाप्ति)</string>
+    <string name="sub_row_batch">ग्रॉसरी बैग और फोटो बैच स्कैनर</string>
+    <string name="sub_row_chef">ऑन-डिवाइस रेस्क्यू शेफ (48h भोजन प्लान)</string>
+    <string name="sub_row_receipt">रसीद फोटो व टेक्स्ट इम्पोर्टर</string>
+    <string name="sub_choose_plan">प्लान चुनें</string>
+    <string name="sub_cta_pro_active">ShelfMind Pro सक्रिय है</string>
+    <string name="sub_cta_preview_settings">सेटिंग्स में Pro देखें</string>
+    <string name="sub_cta_continue_format">%1$s के साथ जारी रखें · %2$s</string>
+    <string name="sub_btn_restore">खरीदारी पुनर्स्थापित करें</string>
+    <string name="sub_btn_manage_play">Play पर प्रबंधित करें</string>
+    <string name="sub_footer_note">Google Play में कभी भी रद्द करें। आपके सभी पैंट्री रिकॉर्ड ऑफ़लाइन आपके पास रहते हैं।</string>
+    <string name="sub_msg_already_pro">इस डिवाइस पर ShelfMind Pro पहले से सक्रिय है।</string>
+    <string name="sub_msg_foss_preview">FOSS बिल्ड में Play बिलिंग नहीं है। सेटिंग्स → डेवलपर व प्रीव्यू में सभी Pro टूल आज़माएं।</string>
+    <string name="sub_msg_checkout_starting_format">%1$s के लिए Play Store चेकआउट शुरू हो रहा है…</string>
+    <string name="sub_msg_checkout_soon">Google Play चेकआउट जल्द शुरू होगा। सेटिंग्स → डेवलपर व प्रीव्यू में हर Pro टूल आज़माएं।</string>
+    <string name="sub_msg_restored_pro">ShelfMind Pro एक्सेस पुनर्स्थापित हो गया।</string>
+    <string name="sub_msg_restored_free">खरीदारी की जांच हो गई — अभी निःशुल्क प्लान पर हैं।</string>
+    <string name="sub_msg_restore_failed">अभी खरीदारी सत्यापित नहीं हो सकी। कृपया फिर प्रयास करें।</string>
+    <string name="sub_msg_no_play_store">प्लान प्रबंधित करने के लिए Google Play Store → भुगतान और सदस्यताएं खोलें।</string>
+
+    <!-- Settings Screen, Sections & ViewModel -->
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_foss_card_title" formatted="false">100% ऑफ़लाइन और निजी (FOSS)</string>
+    <string name="settings_foss_vault_title">ऑन-डिवाइस किचन वॉल्ट</string>
+    <string name="settings_foss_vault_body">कोई इंटरनेट अनुमति नहीं, कोई Google सेवा नहीं, और कोई ट्रैकिंग नहीं। नीचे JSON या CSV बैकअप कभी भी उपयोग करें।</string>
+    <string name="settings_account_card_title">खाता और क्लाउड बैकअप</string>
+    <string name="settings_account_signed_out_title">वैकल्पिक निःशुल्क क्लाउड बैकअप</string>
+    <string name="settings_account_signed_out_body" formatted="false">ShelfMind 100% ऑफ़लाइन काम करता है। डिवाइसों में सिंक के लिए Google या ईमेल से साइन इन करें।</string>
+    <string name="settings_btn_sign_in_create">साइन इन या खाता बनाएं</string>
+    <string name="settings_sync_details_format">अंतिम सिंक %1$s · %2$d आइटम · %3$s</string>
+    <string name="settings_sync_ready_format">%1$s से साइन इन · बैकअप के लिए अभी सिंक करें टैप करें</string>
+    <string name="settings_btn_sync_now">अभी सिंक करें</string>
+    <string name="settings_btn_log_out">लॉग आउट</string>
+    <string name="settings_btn_delete_account">खाता हटाएं</string>
+    <string name="settings_deleting_account">खाता हटाया जा रहा है…</string>
+    <string name="settings_plan_card_title">सदस्यता और प्लान</string>
+    <string name="settings_plan_pro_title">ShelfMind Pro सक्रिय</string>
+    <string name="settings_plan_free_title">निःशुल्क प्लान (असीमित आइटम)</string>
+    <string name="settings_plan_pro_body">डुअल HUD, बैच स्कैनर, रेस्क्यू शेफ व रसीद इम्पोर्टर अनलॉक हैं।</string>
+    <string name="settings_plan_free_body">डुअल विज़न HUD, रेस्क्यू शेफ और बैच टूल के लिए कभी भी अपग्रेड करें।</string>
+    <string name="settings_tier_pro">PRO</string>
+    <string name="settings_tier_free">निःशुल्क</string>
+    <string name="settings_btn_manage_plan">प्लान प्रबंधित करें व तुलना करें</string>
+    <string name="settings_prefs_card_title">ऐप प्राथमिकताएं</string>
+    <string name="settings_theme_label">थीम</string>
+    <string name="settings_default_zone_label">डिफ़ॉल्ट भंडारण ज़ोन</string>
+    <string name="settings_alerts_title">दैनिक समाप्ति अलर्ट</string>
+    <string name="settings_alerts_subtitle">सूचना क्रियाएं: उपयोग किया, फ़्रीज़र +30दि, खरीदारी सूची में जोड़ें</string>
+    <string name="settings_alert_hour_title">अलर्ट समय</string>
+    <string name="settings_alert_hour_format">%1$d:00</string>
+    <string name="settings_warn_ahead_title">पहले चेतावनी</string>
+    <string name="settings_warn_ahead_format">%1$d दिन</string>
+    <string name="settings_btn_test_alert">प्रीव्यू सूचना भेजें</string>
+    <string name="settings_dynamic_color_title">डायनामिक रंग</string>
+    <string name="settings_dynamic_color_subtitle">Organic Calm की जगह वॉलपेपर रंग उपयोग करें</string>
+    <string name="settings_haptics_title">हैप्टिक फ़ीडबैक</string>
+    <string name="settings_haptics_subtitle">स्वाइप और स्कैन लॉक होने पर स्पर्श कंपन</string>
+    <string name="settings_cd_decrease_format">%1$s घटाएं</string>
+    <string name="settings_cd_increase_format">%1$s बढ़ाएं</string>
+    <string name="settings_data_card_title">डेटा और गोपनीयता</string>
+    <string name="settings_data_card_subtitle">सब कुछ इसी डिवाइस पर रहता है। स्वतंत्र रूप से निर्यात व आयात करें।</string>
+    <string name="settings_btn_export_json">JSON निर्यात</string>
+    <string name="settings_btn_export_csv">CSV निर्यात</string>
+    <string name="settings_btn_import_backup">JSON / CSV आयात</string>
+    <string name="settings_btn_barcodes_count_format">%1$d बारकोड</string>
+    <string name="settings_row_clear_cache_title">अस्थायी कैश साफ़ करें</string>
+    <string name="settings_row_clear_cache_subtitle">पैंट्री सुरक्षित रखते हुए कैश फ़ाइलें हटाता है</string>
+    <string name="settings_row_privacy_policy">गोपनीयता नीति</string>
+    <string name="settings_row_terms_of_service">सेवा की शर्तें</string>
+    <string name="settings_barcodes_title">व्यक्तिगत बारकोड मेमोरी</string>
+    <string name="settings_barcodes_empty">अभी कोई सीखा हुआ बारकोड नहीं है। किसी अज्ञात आइटम को एक बार स्कैन कर सहेजें।</string>
+    <string name="settings_barcode_meta_format">%1$s · %2$s · %3$dदि</string>
+    <string name="settings_cd_forget_format">%1$s भूल जाएं</string>
+    <string name="settings_about_card_title">जानकारी और साझाकरण</string>
+    <string name="settings_row_rate_title">ShelfMind को रेट करें</string>
+    <string name="settings_row_rate_subtitle">बिना विज्ञापन वाली किचन ट्रैकिंग खोजने में मदद करें</string>
+    <string name="settings_row_share_title">ShelfMind साझा करें</string>
+    <string name="settings_row_share_subtitle">कम भोजन बर्बाद करने के लिए परिवार या रूममेट को आमंत्रित करें</string>
+    <string name="settings_row_feedback_title">फ़ीडबैक भेजें</string>
+    <string name="settings_row_feedback_subtitle">समस्या बताएं या नई सामग्री का अनुरोध करें</string>
+    <string name="settings_row_licenses_title">संस्करण और ओपन-सोर्स लाइसेंस</string>
+    <string name="settings_row_licenses_subtitle_format">v%1$s · %2$s · %3$s</string>
+    <string name="settings_dev_title">डेवलपर और प्रीव्यू</string>
+    <string name="settings_dev_pro_active">प्रीव्यू मोड: Pro सक्रिय</string>
+    <string name="settings_dev_free_active">प्रीव्यू मोड: निःशुल्क</string>
+    <string name="settings_dev_cd_collapse">डेवलपर प्रीव्यू समेटें</string>
+    <string name="settings_dev_cd_expand">डेवलपर प्रीव्यू खोलें</string>
+    <string name="settings_dev_toggle_title">Pro प्रीव्यू</string>
+    <string name="settings_dev_toggle_subtitle">डुअल HUD, बैच स्कैनर, रेस्क्यू शेफ व रसीद आयात टेस्ट करें</string>
+    <string name="settings_dev_note">Play बिलिंग शुरू होने से पहले Free और Pro के बीच स्वतंत्र रूप से स्विच करें।</string>
+
+    <!-- Settings Dialogs & External Actions -->
+    <string name="settings_dialog_logout_title">ShelfMind से लॉग आउट करें?</string>
+    <string name="settings_dialog_logout_body">दोबारा साइन इन करने तक क्लाउड सिंक रुक जाएगा। इस डिवाइस पर सहेजे गए सभी आइटम, सूची और बारकोड सुरक्षित रहेंगे।</string>
+    <string name="settings_dialog_logout_confirm">लॉग आउट</string>
+    <string name="settings_dialog_logout_dismiss">साइन इन रहें</string>
+    <string name="settings_dialog_clear_cache_title">अस्थायी कैश साफ़ करें?</string>
+    <string name="settings_dialog_clear_cache_body">सहेजी गई पैंट्री, खरीदारी सूची या बारकोड को छुए बिना अस्थायी फ़ाइलें साफ़ करता है।</string>
+    <string name="settings_dialog_clear_cache_confirm">कैश साफ़ करें</string>
+    <string name="settings_dialog_delete_step1_title">क्लाउड खाता हटाएं?</string>
+    <string name="settings_dialog_delete_step1_body">खाता हटाने से आपका ShelfMind लॉगिन और क्लाउड बैकअप स्थायी रूप से मिट जाएंगे। आपकी स्थानीय पैंट्री ऑफ़लाइन उपलब्ध रहेगी।</string>
+    <string name="settings_dialog_delete_step1_dismiss">खाता रखें</string>
+    <string name="settings_dialog_delete_step2_title">स्थायी विलोपन की पुष्टि करें</string>
+    <string name="settings_dialog_delete_step2_body">यह क्रिया पूर्ववत नहीं की जा सकती। आपके खाते से जुड़े सभी क्लाउड बैकअप और प्राथमिकताएं स्थायी रूप से हट जाएंगी।</string>
+    <string name="settings_dialog_delete_step2_confirm">स्थायी रूप से हटाएं</string>
+    <string name="settings_msg_exported_json">JSON बैकअप निर्यात किया गया</string>
+    <string name="settings_msg_exported_csv">CSV निर्यात किया गया</string>
+    <string name="settings_msg_export_failed">निर्यात फ़ाइल सहेजी नहीं जा सकी</string>
+    <string name="settings_msg_read_backup_failed">वह बैकअप फ़ाइल पढ़ी नहीं जा सकी</string>
+    <string name="settings_msg_imported_format">%1$d आइटम आयात किए गए</string>
+    <string name="settings_msg_no_browser">इस डिवाइस पर कोई ब्राउज़र या स्टोर ऐप उपलब्ध नहीं है</string>
+    <string name="settings_share_text">ShelfMind के साथ ऑफ़लाइन समाप्ति तिथि ट्रैक करें और भोजन बचाएं: https://github.com/maansinghsidhu/shelf-mind</string>
+    <string name="settings_share_chooser">ShelfMind साझा करें</string>
+    <string name="settings_msg_no_share_app">ShelfMind साझा करने के लिए कोई ऐप उपलब्ध नहीं है</string>
+    <string name="settings_feedback_subject_format">ShelfMind फ़ीडबैक (v%1$s)</string>
+    <string name="settings_msg_no_email_app">कोई ईमेल ऐप नहीं मिला — github.com/maansinghsidhu/shelf-mind पर संपर्क करें</string>
+    <string name="settings_msg_test_alert_sent">इंटरैक्टिव अलर्ट भेजा गया — अपनी सूचना पट्टी देखें</string>
+    <string name="settings_msg_test_alert_permission">अलर्ट देखने के लिए सूचना अनुमति सक्षम करें</string>
+    <string name="settings_msg_forgot_barcode_format">सहेजा गया बारकोड %1$s हटाया गया</string>
+    <string name="settings_msg_sign_in_to_sync">डिवाइसों के बीच पैंट्री सिंक करने के लिए साइन इन करें</string>
+    <string name="settings_msg_cloud_up_to_date">क्लाउड बैकअप अद्यतन है</string>
+    <string name="settings_msg_cloud_sync_failed">क्लाउड सिंक अभी पूरा नहीं हो सका</string>
+    <string name="settings_msg_signed_out">साइन आउट हो गया। आपकी स्थानीय पैंट्री ऑफ़लाइन सुरक्षित है।</string>
+    <string name="settings_msg_cache_cleared_kb_format">%1$d KB अस्थायी कैश साफ़ किया गया; पैंट्री रिकॉर्ड सुरक्षित</string>
+    <string name="settings_msg_cache_cleared">कैश साफ़ हुआ; पैंट्री रिकॉर्ड सुरक्षित</string>
+
+    <!-- Legal Sheets -->
+    <string name="legal_privacy_title">गोपनीयता नीति</string>
+    <string name="legal_privacy_effective_format">ShelfMind %1$s (%2$s) के लिए प्रभावी</string>
+    <string name="legal_privacy_sec1">1. स्थानीय-प्रथम पैंट्री डेटा\nआपके आइटम, समाप्ति तिथियां, खरीदारी सूची, सीखे हुए बारकोड और प्राथमिकताएं डिवाइस पर स्थानीय रूप से संग्रहीत रहती हैं। कैमरा फ़्रेम, स्कैन और OCR केवल डिवाइस पर चलते हैं।</string>
+    <string name="legal_privacy_sec2">2. कोई विज्ञापन और कोई ट्रैकर नहीं\nShelfMind में कोई विज्ञापन SDK, क्रॉस-ऐप ट्रैकिंग या डेटा ब्रोकर नहीं हैं। ओपन-सोर्स FOSS संस्करण इंटरनेट अनुमति को पूरी तरह हटा देता है।</string>
+    <string name="legal_privacy_sec3">3. वैकल्पिक क्लाउड सिंक (Google Play संस्करण)\nयदि आप Google Play बिल्ड में Google या ईमेल से साइन इन चुनते हैं, तो आपका खाता ShelfMind के पृथक Identity Platform टैनेंट (shelf-mind-vovp2) से प्रमाणित होता है और केवल समर्पित डेटाबेस (shelf-mind) में बैकअप रखता है।</string>
+    <string name="legal_privacy_sec4">4. निर्यात और स्थायी खाता विलोपन\nआप सेटिंग्स से कभी भी JSON या CSV में डेटा निर्यात कर सकते हैं। क्लाउड खाते को सेटिंग्स → खाता और क्लाउड बैकअप → खाता हटाएं से स्थायी रूप से मिटाया जा सकता है।</string>
+    <string name="legal_terms_title">सेवा की शर्तें</string>
+    <string name="legal_terms_subtitle">ShelfMind — पैंट्री और समाप्ति साथी</string>
+    <string name="legal_terms_sec1">1. रसोई मार्गदर्शन और खाद्य सुरक्षा\nShelfMind शेल्फ़-लाइफ़ अनुमान, FIFO छंटाई, OCR तिथि पहचान और स्थानीय व्यंजन सुझाव केवल व्यवस्थित सहायता के रूप में देता है। खराब होने वाली वस्तुओं के सेवन से पहले उन्हें देखकर और सूंघकर अवश्य जांचें।</string>
+    <string name="legal_terms_sec2">2. आपका स्वामित्व और ओपन सोर्स\nShelfMind Apache License 2.0 के अंतर्गत ओपन-सोर्स सॉफ़्टवेयर है। आपके डेटा का पूर्ण स्वामित्व आपका है और आप इसे कभी भी निर्यात या हटा सकते हैं।</string>
+    <string name="legal_terms_sec3">3. वैकल्पिक प्लान और क्लाउड सेवाएं\nमुख्य ट्रैकिंग बिना किसी सीमा के निःशुल्क है। Google Play पर वैकल्पिक Pro अपग्रेड और क्लाउड बैकअप Google Play बिलिंग और रिफंड नीतियों के अधीन हैं।</string>
+    <string name="legal_licenses_title">ओपन-सोर्स लाइसेंस</string>
+    <string name="legal_licenses_subtitle_format">ShelfMind %1$s · %2$s</string>
+    <string name="legal_licenses_body_format">• ShelfMind ऐप स्रोत — Apache License 2.0\n• Jetpack Compose, Material 3, Room, DataStore, Glance, CameraX &amp; WorkManager — Apache 2.0\n• Kotlin Coroutines &amp; kotlinx.serialization — Apache 2.0\n• सक्रिय विज़न इंजन: %1$s\n• FOSS OCR व बारकोड: Tesseract4Android &amp; ZXing Core — Apache 2.0\n• फ़ॉन्ट: Newsreader &amp; Atkinson Hyperlegible — SIL Open Font License (OFL 1.1)</string>
+
+    <!-- Notifications & Glance Widget -->
+    <string name="notif_channel_name">समाप्ति अलर्ट</string>
+    <string name="notif_channel_desc">जल्द उपयोग होने वाले भोजन के लिए दैनिक रिमाइंडर</string>
+    <string name="notif_content_format">%1$s · %2$s</string>
+    <string name="notif_action_consumed">उपयोग किया</string>
+    <string name="notif_action_freeze">फ़्रीज़र +30दि</string>
+    <string name="notif_action_readd">सूची में जोड़ें</string>
+    <string name="notif_preview_item_name">बेबी पालक (प्रीव्यू)</string>
+    <string name="widget_header_title">आज / 48 घंटे</string>
+    <string name="widget_btn_scan">+ स्कैन</string>
+    <string name="widget_count_today_suffix">\u0020आज</string>
+    <string name="widget_count_48h_suffix">\u002048h में</string>
+    <string name="widget_next_format">अगला: %1$s · %2$s</string>
+    <string name="widget_all_fresh">आपके शेल्फ़ पर सब कुछ ताज़ा है।</string>
+    <string name="widget_row_format">%1$s · %2$s (%3$s)</string>
+</resources>

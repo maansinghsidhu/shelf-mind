@@ -38,6 +38,7 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import io.appfactory.shelfmind.MainActivity
+import io.appfactory.shelfmind.R
 import io.appfactory.shelfmind.ShelfMindApplication
 import io.appfactory.shelfmind.domain.FreshnessCalculator
 import io.appfactory.shelfmind.domain.model.PantryItem
@@ -89,6 +90,7 @@ class UseTodayWidget : GlanceAppWidget() {
 
 @Composable
 private fun WidgetBody(context: Context, items: List<PantryItem>) {
+    val localized = LocalizedStrings.localizedContext(context)
     val size = LocalSize.current
     val today = FreshnessCalculator.today()
     val useToday = FreshnessCalculator.useWithin(items, 0, today)
@@ -113,18 +115,19 @@ private fun WidgetBody(context: Context, items: List<PantryItem>) {
             .padding(14.dp)
             .clickable(actionStartActivity(openShelf)),
     ) {
-        WidgetHeader(showAddPill = size.width >= 180.dp, onAddIntent = openScan)
+        WidgetHeader(context = localized, showAddPill = size.width >= 180.dp, onAddIntent = openScan)
         Spacer(GlanceModifier.height(6.dp))
-        WidgetCounters(todayCount = useToday.size, soonCount = use48.size)
+        WidgetCounters(context = localized, todayCount = useToday.size, soonCount = use48.size)
         if (size.height >= 160.dp) {
             Spacer(GlanceModifier.height(8.dp))
-            WidgetUrgentList(use48 = use48, today = today)
+            WidgetUrgentList(context = localized, use48 = use48, today = today)
         } else if (use48.isNotEmpty() && size.width >= 180.dp) {
             Spacer(GlanceModifier.height(4.dp))
             val top = use48.first()
             val left = FreshnessCalculator.daysLeft(top, today)
+            val freshnessText = LocalizedStrings.describeFreshness(localized, left)
             Text(
-                text = "Next: ${top.name} · ${FreshnessCalculator.describe(left)}",
+                text = localized.getString(R.string.widget_next_format, top.name, freshnessText),
                 style = TextStyle(color = GlanceTheme.colors.onSurface, fontSize = 12.sp),
                 maxLines = 1,
             )
@@ -133,13 +136,13 @@ private fun WidgetBody(context: Context, items: List<PantryItem>) {
 }
 
 @Composable
-private fun WidgetHeader(showAddPill: Boolean, onAddIntent: Intent) {
+private fun WidgetHeader(context: Context, showAddPill: Boolean, onAddIntent: Intent) {
     Row(
         modifier = GlanceModifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = "Use Today / 48h",
+            text = context.getString(R.string.widget_header_title),
             style = TextStyle(color = GlanceTheme.colors.primary, fontWeight = FontWeight.Bold, fontSize = 13.sp),
             modifier = GlanceModifier.defaultWeight(),
         )
@@ -153,7 +156,7 @@ private fun WidgetHeader(showAddPill: Boolean, onAddIntent: Intent) {
                     .clickable(actionStartActivity(onAddIntent)),
             ) {
                 Text(
-                    text = "+ Scan",
+                    text = context.getString(R.string.widget_btn_scan),
                     style =
                     TextStyle(
                         color = GlanceTheme.colors.onPrimaryContainer,
@@ -167,27 +170,33 @@ private fun WidgetHeader(showAddPill: Boolean, onAddIntent: Intent) {
 }
 
 @Composable
-private fun WidgetCounters(todayCount: Int, soonCount: Int) {
+private fun WidgetCounters(context: Context, todayCount: Int, soonCount: Int) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(
             text = "$todayCount",
             style = TextStyle(color = GlanceTheme.colors.secondary, fontWeight = FontWeight.Bold, fontSize = 26.sp),
         )
-        Text(" today", style = TextStyle(color = GlanceTheme.colors.onSurface, fontSize = 12.sp))
+        Text(
+            text = context.getString(R.string.widget_count_today_suffix),
+            style = TextStyle(color = GlanceTheme.colors.onSurface, fontSize = 12.sp),
+        )
         Spacer(GlanceModifier.width(10.dp))
         Text(
             text = "$soonCount",
             style = TextStyle(color = GlanceTheme.colors.primary, fontWeight = FontWeight.Bold, fontSize = 26.sp),
         )
-        Text(" in 48h", style = TextStyle(color = GlanceTheme.colors.onSurface, fontSize = 12.sp))
+        Text(
+            text = context.getString(R.string.widget_count_48h_suffix),
+            style = TextStyle(color = GlanceTheme.colors.onSurface, fontSize = 12.sp),
+        )
     }
 }
 
 @Composable
-private fun WidgetUrgentList(use48: List<PantryItem>, today: Long) {
+private fun WidgetUrgentList(context: Context, use48: List<PantryItem>, today: Long) {
     if (use48.isEmpty()) {
         Text(
-            text = "Everything on your shelf is fresh.",
+            text = context.getString(R.string.widget_all_fresh),
             style = TextStyle(color = GlanceTheme.colors.onSurface, fontSize = 12.sp),
         )
         return
@@ -195,8 +204,10 @@ private fun WidgetUrgentList(use48: List<PantryItem>, today: Long) {
     LazyColumn(modifier = GlanceModifier.fillMaxWidth()) {
         items(use48.take(MAX_ROWS)) { item ->
             val left = FreshnessCalculator.daysLeft(item, today)
+            val freshnessText = LocalizedStrings.describeFreshness(context, left)
+            val zoneLabel = context.getString(item.zone.labelRes)
             Text(
-                text = "${item.name} · ${FreshnessCalculator.describe(left)} (${item.zone.label})",
+                text = context.getString(R.string.widget_row_format, item.name, freshnessText, zoneLabel),
                 style = TextStyle(color = GlanceTheme.colors.onSurface, fontSize = 12.sp),
                 modifier = GlanceModifier.padding(vertical = 2.dp),
                 maxLines = 1,

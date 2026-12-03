@@ -1,0 +1,1 @@
+Control offline de despensa y caducidad con escáner y OCR. Sin anuncios.

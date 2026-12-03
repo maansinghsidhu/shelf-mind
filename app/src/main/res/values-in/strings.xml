@@ -1,0 +1,495 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ShelfMind</string>
+    <string name="widget_description">Bahan yang harus dipakai hari ini dan dalam 48 jam</string>
+    <string name="shortcut_scan">Pindai makanan</string>
+    <string name="shortcut_chef">Koki Penyelamat</string>
+
+    <!-- Navigation Tabs -->
+    <string name="nav_shelf">Rak</string>
+    <string name="nav_add">Tambah</string>
+    <string name="nav_chef">Koki</string>
+    <string name="nav_restock">Belanja</string>
+    <string name="nav_settings">Setelan</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="action_back">Kembali</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_continue">Lanjut</string>
+    <string name="action_delete">Hapus</string>
+    <string name="action_done">Selesai</string>
+    <string name="action_not_now">Nanti saja</string>
+    <string name="action_restore">Pulihkan</string>
+    <string name="action_undo">Urungkan</string>
+    <string name="zone_all">Semua</string>
+
+    <!-- Storage Zones -->
+    <string name="zone_fridge">Kulkas</string>
+    <string name="zone_freezer">Freezer</string>
+    <string name="zone_pantry">Dapur</string>
+
+    <!-- Freshness Buckets -->
+    <string name="bucket_use_today">Pakai Hari Ini &amp; Lewat</string>
+    <string name="bucket_next_48h">48 Jam Berikutnya</string>
+    <string name="bucket_this_week">Minggu Ini</string>
+    <string name="bucket_fresh">Segar &amp; Tersedia</string>
+
+    <!-- Freshness Labels & Arc -->
+    <string name="freshness_expired_days_ago_format">Kedaluwarsa %1$d hari lalu</string>
+    <string name="freshness_expired_yesterday">Kedaluwarsa kemarin</string>
+    <string name="freshness_use_today">Pakai hari ini</string>
+    <string name="freshness_tomorrow">Besok</string>
+    <string name="freshness_days_left_format">%1$d hari lagi</string>
+    <string name="freshness_arc_days_format">%1$dh</string>
+    <string name="freshness_arc_days_max">99+h</string>
+    <string name="freshness_arc_cd_expired">Kedaluwarsa</string>
+    <string name="freshness_arc_cd_remaining_format">Kesegaran: sisa %1$s</string>
+    <string name="freshness_arc_cd_format">Kesegaran: %1$s</string>
+    <string name="swipe_release_to_consume">Lepas untuk tandai habis</string>
+    <string name="swipe_to_consume">Geser untuk tandai habis</string>
+
+    <!-- Categories -->
+    <string name="category_general">Umum</string>
+    <string name="category_produce">Sayur &amp; Buah</string>
+    <string name="category_dairy">Susu &amp; Olahan</string>
+    <string name="category_eggs">Telur</string>
+    <string name="category_bakery">Roti &amp; Kue</string>
+    <string name="category_frozen">Beku</string>
+    <string name="category_grains">Biji-bijian</string>
+    <string name="category_meat">Daging</string>
+    <string name="category_seafood">Seafood</string>
+    <string name="category_canned">Kalengan</string>
+    <string name="category_condiments">Bumbu &amp; Saus</string>
+    <string name="category_snacks">Camilan</string>
+    <string name="category_spices">Rempah</string>
+    <string name="category_beverages">Minuman</string>
+    <string name="category_leftovers">Sisa Makanan</string>
+
+    <!-- Sample Pantry & Demo Bench Items -->
+    <string name="demo_barcode_whole_milk">Susu Murni</string>
+    <string name="demo_barcode_greek_yogurt">Yogurt Yunani</string>
+    <string name="demo_barcode_large_eggs">Telur Besar</string>
+    <string name="demo_barcode_sourdough_bread">Roti Sourdough</string>
+    <string name="demo_barcode_rolled_oats">Oatmeal</string>
+    <string name="sample_item_baby_spinach">Bayam Muda</string>
+    <string name="sample_item_whole_milk">Susu Murni</string>
+    <string name="sample_item_large_eggs">Telur Besar</string>
+    <string name="sample_item_sourdough_loaf">Roti Sourdough</string>
+    <string name="sample_item_frozen_blueberries">Blueberry Beku</string>
+    <string name="sample_item_rolled_oats">Oatmeal</string>
+    <string name="haul_preset_dairy_run">Belanja Susu</string>
+    <string name="haul_preset_produce_bag">Tas Sayur</string>
+    <string name="haul_preset_freezer_restock">Stok Freezer</string>
+
+    <!-- Chef Filters -->
+    <string name="chef_filter_all">Semua</string>
+    <string name="chef_filter_quick">Cepat &lt;=15m</string>
+    <string name="chef_filter_vegetarian">Vegetarian</string>
+    <string name="chef_filter_one_pan">Satu Wajan</string>
+
+    <!-- Theme Modes -->
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Terang</string>
+    <string name="theme_dark">Gelap</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">Default Sistem</string>
+    <string name="settings_language_title">Bahasa</string>
+    <string name="settings_language_change">Ubah</string>
+    <string name="settings_language_dialog_title">Pilih Bahasa</string>
+
+    <!-- Auth Providers & Cloud Sync Status -->
+    <string name="auth_provider_offline">Offline</string>
+    <string name="auth_provider_preview">Sesi Pratinjau</string>
+    <string name="auth_provider_google">Google</string>
+    <string name="auth_provider_email">Email</string>
+    <string name="sync_status_ready">Siap</string>
+    <string name="sync_status_syncing">Menyinkronkan</string>
+    <string name="sync_status_synced">Tersinkron</string>
+    <string name="sync_status_error">Perlu Perhatian</string>
+    <string name="sync_status_offline_only">Hanya Offline</string>
+
+    <!-- Billing Plans -->
+    <string name="plan_monthly_title">Bulanan</string>
+    <string name="plan_monthly_price">$2.99 / bln</string>
+    <string name="plan_monthly_subtitle">Akses bulanan yang fleksibel</string>
+    <string name="plan_yearly_title">Tahunan</string>
+    <string name="plan_yearly_price">$19.99 / thn</string>
+    <string name="plan_yearly_badge" formatted="false">Hemat 44%</string>
+    <string name="plan_yearly_subtitle">Hanya $1.67 / bulan ditagih tahunan</string>
+    <string name="plan_lifetime_title">Seumur Hidup</string>
+    <string name="plan_lifetime_price">$39.99 sekali</string>
+    <string name="plan_lifetime_badge">Sekali bayar</string>
+    <string name="plan_lifetime_subtitle">Bayar sekali, miliki ShelfMind Pro selamanya</string>
+
+    <!-- AppRoot & Pro Preview Sheet -->
+    <string name="app_engine_free">Hanya barcode (Gratis)</string>
+    <string name="pro_sheet_title">ShelfMind Pro</string>
+    <string name="pro_sheet_bullet_hud">• HUD Langsung Ganda: baca barcode + tanggal BEST BY / EXP / MHD / BB sekaligus</string>
+    <string name="pro_sheet_bullet_batch">• Pemindai massal tas belanja &amp; foto dengan estimasi daya simpan per zona</string>
+    <string name="pro_sheet_bullet_chef">• Koki Penyelamat di perangkat dengan resep prioritas 48 jam &amp; bahan pengganti</string>
+    <string name="pro_sheet_bullet_receipt">• Pengimpor struk belanja dari foto maupun teks ke dapur</string>
+    <string name="pro_sheet_free_note">Versi gratis tetap tanpa batas: nol batas item selamanya.</string>
+    <string name="pro_sheet_btn_enable">Aktifkan Pratinjau Pro</string>
+    <string name="pro_sheet_btn_compare">Bandingkan paket &amp; harga</string>
+    <string name="pro_locked_btn_preview">Pratinjau Pro</string>
+
+    <!-- Shelf Screen -->
+    <string name="shelf_title">Rak Anda</string>
+    <string name="shelf_subtitle_format">%1$d item · tanpa batas · urutan FIFO</string>
+    <string name="shelf_search_placeholder">Cari makanan atau kategori</string>
+    <string name="shelf_stat_use_today">Pakai hari ini</string>
+    <string name="shelf_stat_within_48h">Dalam 48j</string>
+    <string name="shelf_stat_this_week">Minggu ini</string>
+    <string name="shelf_bucket_header_format">%1$s (%2$d)</string>
+    <string name="shelf_empty_first_title">Rak yang tenang dan kosong</string>
+    <string name="shelf_empty_filtered_title">Tidak ada yang cocok dengan filter</string>
+    <string name="shelf_empty_first_body">Tambahkan item pertama lewat barcode, foto, atau input cepat. Tanpa akun dan tanpa batas.</string>
+    <string name="shelf_empty_filtered_body">Coba hapus pencarian atau ganti zona.</string>
+    <string name="shelf_btn_add_food">Tambah makanan</string>
+    <string name="shelf_btn_load_sample">Muat contoh dapur</string>
+    <string name="shelf_btn_clear_filters">Hapus filter</string>
+    <string name="shelf_item_meta_format">%1$s · %2$s</string>
+    <string name="shelf_item_meta_qty_format">%1$s · %2$s · x%3$d</string>
+    <string name="shelf_cd_consume_format">Habiskan %1$s</string>
+    <string name="shelf_cd_more_format">Opsi lainnya untuk %1$s</string>
+    <string name="shelf_menu_edit">Edit detail</string>
+    <string name="shelf_menu_freeze">Pindah ke Freezer +30h</string>
+    <string name="shelf_menu_readd">Tambah ke Daftar Belanja</string>
+    <string name="shelf_recently_finished">Baru saja habis</string>
+    <string name="shelf_edit_title">Edit item</string>
+    <string name="shelf_field_name">Nama</string>
+    <string name="shelf_field_name_error">Beri nama untuk item ini</string>
+    <string name="shelf_btn_save_changes">Simpan perubahan</string>
+    <string name="shelf_btn_freezer_30d">Freezer +30h</string>
+    <string name="shelf_btn_consume">Habis</string>
+    <string name="shelf_btn_delete_item">Hapus item</string>
+    <string name="shelf_expires_format">Kedaluwarsa %1$s</string>
+    <string name="shelf_delta_minus_1d">-1h</string>
+    <string name="shelf_delta_plus_days_format">+%1$dh</string>
+    <string name="shelf_quantity_format">Jumlah %1$d</string>
+    <string name="shelf_cd_decrease_qty">Kurangi jumlah</string>
+    <string name="shelf_cd_increase_qty">Tambah jumlah</string>
+
+    <!-- Shelf ViewModel Messages -->
+    <string name="shelf_snack_consumed_format">%1$s habis · ditambahkan ke daftar belanja</string>
+    <string name="shelf_snack_restored_format">%1$s dipulihkan ke %2$s</string>
+    <string name="shelf_snack_frozen_format">%1$s dipindah ke freezer (+30h)</string>
+    <string name="shelf_snack_updated_format">%1$s diperbarui</string>
+    <string name="shelf_snack_readded">Ditambahkan ke daftar belanja</string>
+    <string name="shelf_snack_loaded_samples_format">Memuat %1$d contoh item dapur</string>
+
+    <!-- Scan / Add Screen & Scanner Components -->
+    <string name="scan_title">Tambah makanan</string>
+    <string name="scan_section_batch_receipt">Alat batch &amp; struk</string>
+    <string name="scan_section_demo_bench">Coba tanpa kamera</string>
+    <string name="scan_hud_title_pro">HUD Visi Ganda</string>
+    <string name="scan_hud_title_free">Pemindai Barcode</string>
+    <string name="scan_hud_subtitle_pro">Membaca barcode produk dan tanggal cetak BEST BY / EXP / MHD / BB sekaligus.</string>
+    <string name="scan_hud_subtitle_free" formatted="false">Arahkan ke barcode produk atau pilih foto label. Bekerja 100% offline.</string>
+    <string name="scan_camera_unavailable">Kamera tidak tersedia di sini — gunakan foto galeri atau Meja Demo di bawah.</string>
+    <string name="scan_btn_close_camera">Tutup kamera</string>
+    <string name="scan_btn_live_camera">Kamera langsung</string>
+    <string name="scan_btn_photo">Foto</string>
+    <string name="scan_engine_footer_format">Mesin: %1$s · %2$d bingkai</string>
+    <string name="scan_engine_footer_locked_format">Mesin: %1$s · %2$d bingkai · Kunci ganda!</string>
+    <string name="scan_chip_barcode_label">Barcode</string>
+    <string name="scan_chip_barcode_scanning">memindai…</string>
+    <string name="scan_chip_date_label">Tanggal</string>
+    <string name="scan_chip_date_hunting">mencari…</string>
+    <string name="scan_chip_format">%1$s: %2$s</string>
+    <string name="scan_cd_resume_camera">Lanjutkan kamera</string>
+    <string name="scan_cd_pause_camera">Jeda kamera</string>
+    <string name="scan_cd_torch">Senter</string>
+    <string name="scan_demo_title">Meja Demo Barcode / Tanggal</string>
+    <string name="scan_demo_subtitle">Uji pengenalan barcode &amp; tanggal kedaluwarsa tanpa kamera.</string>
+    <string name="scan_demo_barcode_chip_format">%1$s %2$s</string>
+    <string name="scan_field_barcode_number">Nomor barcode</string>
+    <string name="scan_btn_lookup">Cari</string>
+    <string name="scan_draft_title">Item baru</string>
+    <string name="scan_draft_staple_chip_format">%1$s · %2$s</string>
+    <string name="scan_cd_decrease_expiry">Kurangi kedaluwarsa satu hari</string>
+    <string name="scan_cd_increase_expiry">Tambah kedaluwarsa satu hari</string>
+    <string name="scan_btn_save_shelf">Simpan ke rak</string>
+    <string name="scan_batch_title">Pemindai batch tas belanja &amp; rak</string>
+    <string name="scan_batch_locked_body">Pindai foto belanjaan atau tempel daftar Anda. Tiap item otomatis mendapat estimasi masa simpan.</string>
+    <string name="scan_batch_field_items">Item (pisahkan dengan koma atau baris)</string>
+    <string name="scan_batch_chip_format">%1$s · %2$dh</string>
+    <string name="scan_btn_scan_photo">Pindai foto</string>
+    <string name="scan_btn_add_items_format">Tambah %1$d item</string>
+    <string name="scan_receipt_locked_title">Pengimpor Struk-ke-Dapur</string>
+    <string name="scan_receipt_locked_body">Pindai foto struk atau tempel teks untuk mengisi seluruh belanjaan dalam satu ketukan.</string>
+    <string name="scan_receipt_title">Struk ke Dapur</string>
+    <string name="scan_receipt_field_text">Teks struk</string>
+    <string name="scan_btn_demo_receipt">Contoh struk</string>
+    <string name="scan_btn_import_items_format">Impor %1$d item</string>
+    <string name="scan_receipt_line_format">%1$s (%2$dh)</string>
+    <string name="scan_cd_remove_item_format">Hapus %1$s</string>
+
+    <!-- Scan & ProTools ViewModel Messages -->
+    <string name="scan_note_personal_memory">Dikenali dari memori barcode pribadi Anda</string>
+    <string name="scan_note_staples_dict">Dikenali dari kamus bahan pokok bawaan</string>
+    <string name="scan_note_unknown_barcode">Barcode baru — beri nama sekali dan ShelfMind akan mengingatnya</string>
+    <string name="scan_note_parsed_date_format">Terbaca \"%1$s\" %2$s dari label</string>
+    <string name="scan_note_parsed_date_default_keyword">tanggal</string>
+    <string name="scan_msg_open_image_failed">Tidak dapat membuka gambar itu</string>
+    <string name="scan_msg_no_barcode_or_date">Tidak ada barcode atau tanggal yang terdeteksi di foto</string>
+    <string name="scan_msg_name_required">Beri nama terlebih dahulu</string>
+    <string name="scan_msg_saved_format">%1$s disimpan ke %2$s</string>
+    <string name="pro_msg_open_photo_failed">Tidak dapat membuka foto itu</string>
+    <string name="pro_msg_batch_added_format">%1$d item ditambahkan ke rak</string>
+    <string name="pro_msg_receipt_imported_format">%1$d item diimpor dari struk</string>
+    <string name="pro_msg_chef_empty">Tambahkan bahan makanan dulu agar koki bisa mengolahnya</string>
+    <string name="pro_msg_chef_rescued_format">%1$d item diselamatkan dengan %2$s!</string>
+    <string name="pro_msg_batch_no_staples">Tidak ada bahan dikenal di foto — ketik atau pilih preset</string>
+    <string name="pro_msg_batch_spotted_format">%1$d bahan ditemukan di foto</string>
+    <string name="pro_msg_receipt_no_lines">Tidak ada baris harga ditemukan — sesuaikan atau tempel teks struk</string>
+    <string name="pro_msg_receipt_parsed_format">%1$d item terbaca dari foto struk</string>
+
+    <!-- Chef Screen -->
+    <string name="chef_title">Koki Penyelamat</string>
+    <string name="chef_subtitle_format">%1$d item perlu dipakai dalam 48 jam. Resep disusun di perangkat — tanpa internet.</string>
+    <string name="chef_locked_title">Koki Penyelamat AI di Perangkat</string>
+    <string name="chef_locked_body">Resep anti-mubazir langkah demi langkah yang memprioritaskan bahan 48 jam, lengkap dengan pengganti.</string>
+    <string name="chef_btn_compose">Buat resep penyelamat</string>
+    <string name="chef_empty_hint">Ketuk di atas untuk mengubah bahan yang hampir kedaluwarsa menjadi hidangan.</string>
+    <string name="chef_prep_minutes_format">%1$d mnt</string>
+    <string name="chef_uses_format">Menggunakan: %1$s</string>
+    <string name="chef_step_format">%1$d. %2$s</string>
+    <string name="chef_substitutions_title">Pengganti bahan dapur offline</string>
+    <string name="chef_substitution_bullet_format">• %1$s</string>
+    <string name="chef_btn_cooked">Sudah dimasak! Tandai bahan habis</string>
+
+    <!-- Grocery / Restock Screen -->
+    <string name="grocery_title">Daftar belanja</string>
+    <string name="grocery_subtitle">Makanan yang habis otomatis masuk sini. Ketuk Stok Ulang untuk mengembalikan ke rak.</string>
+    <string name="grocery_share_title">Bagikan daftar belanja</string>
+    <string name="grocery_share_failed">Tidak ada aplikasi untuk membagikan daftar</string>
+    <string name="grocery_restocked_format">%1$s distok ulang ke %2$s</string>
+    <string name="grocery_btn_clear_checked">Hapus yang dicentang</string>
+    <string name="grocery_empty_title">Daftar belanja tenang dan kosong</string>
+    <string name="grocery_empty_body">Item yang Anda habiskan dari rak otomatis muncul di sini.</string>
+    <string name="grocery_field_add">Tambah ke daftar</string>
+    <string name="grocery_btn_add">Tambah</string>
+    <string name="grocery_cd_restock_format">Stok ulang %1$s</string>
+    <string name="grocery_btn_restock">Stok Ulang</string>
+
+    <!-- Auth Screen & ViewModel -->
+    <string name="auth_btn_continue_offline">Lanjut offline</string>
+    <string name="auth_hero_sign_in_title">Sinkronkan rak Anda</string>
+    <string name="auth_hero_create_title">Buat akun dapur Anda</string>
+    <string name="auth_hero_reauth_title">Verifikasi login Anda</string>
+    <string name="auth_hero_sign_in_subtitle">Masuk secara opsional untuk mencadangkan dapur, daftar belanja, dan barcode antar perangkat.</string>
+    <string name="auth_hero_create_subtitle">ShelfMind selalu bekerja offline tanpa batas item. Tambahkan akun cloud kapan saja.</string>
+    <string name="auth_hero_reauth_subtitle">Verifikasi identitas Anda sebelum ShelfMind menghapus cadangan cloud dan akun Anda.</string>
+    <string name="auth_tab_sign_in">Masuk</string>
+    <string name="auth_tab_create_account">Buat akun</string>
+    <string name="auth_btn_google">Lanjutkan dengan Google</string>
+    <string name="auth_btn_google_reauth">Verifikasi dengan Google</string>
+    <string name="auth_divider_or_email">atau dengan email</string>
+    <string name="auth_field_display_name">Nama tampilan (opsional)</string>
+    <string name="auth_field_email">Alamat email</string>
+    <string name="auth_confirm_password_for_format">Konfirmasi kata sandi untuk %1$s</string>
+    <string name="auth_field_password">Kata sandi</string>
+    <string name="auth_password_hint">Minimal 6 karakter</string>
+    <string name="auth_cd_show_password">Tampilkan kata sandi</string>
+    <string name="auth_cd_hide_password">Sembunyikan kata sandi</string>
+    <string name="auth_btn_forgot_password">Lupa kata sandi?</string>
+    <string name="auth_btn_sign_in_email">Masuk dengan email</string>
+    <string name="auth_btn_create_account">Buat akun</string>
+    <string name="auth_btn_verify_delete">Verifikasi &amp; hapus akun</string>
+    <string name="auth_btn_continue_without">Lanjut tanpa akun</string>
+    <string name="auth_btn_cancel_deletion">Batalkan penghapusan</string>
+    <string name="auth_msg_signed_in_synced">Berhasil masuk dan cadangan cloud tersinkron</string>
+    <string name="auth_msg_signed_in_retry">Berhasil masuk; sinkronisasi cloud akan dicoba lagi saat online</string>
+    <string name="auth_msg_account_deleted">Akun dan data cloud dihapus permanen. Dapur lokal tetap tersedia offline.</string>
+    <string name="auth_err_invalid_email">Masukkan alamat email yang valid.</string>
+    <string name="auth_err_empty_password">Masukkan kata sandi Anda.</string>
+    <string name="auth_err_short_password">Kata sandi minimal 6 karakter.</string>
+    <string name="auth_err_google_signin">Tidak dapat menyelesaikan Login Google.</string>
+    <string name="auth_err_email_signin">Tidak dapat masuk dengan email.</string>
+    <string name="auth_err_create_account">Tidak dapat membuat akun.</string>
+    <string name="auth_err_reset_enter_email">Masukkan email Anda di atas agar kami bisa mengirim tautan reset.</string>
+    <string name="auth_info_reset_sent_format">Petunjuk reset kata sandi dikirim ke %1$s.</string>
+    <string name="auth_err_reset_failed">Tidak dapat mengirim email reset kata sandi.</string>
+    <string name="auth_err_reauth_failed">Verifikasi gagal. Periksa kembali dan coba lagi.</string>
+
+    <!-- Subscription Screen & ViewModel -->
+    <string name="sub_title">Paket &amp; ShelfMind Pro</string>
+    <string name="sub_badge_pro">ShelfMind Pro</string>
+    <string name="sub_badge_free">Paket Gratis</string>
+    <string name="sub_hero_pro_title">Semua kecerdasan dapur terbuka</string>
+    <string name="sub_hero_free_title">Gratis tanpa batas selamanya</string>
+    <string name="sub_hero_pro_body">HUD Ganda, Pindai Batch, Koki Penyelamat &amp; Impor Struk aktif di perangkat.</string>
+    <string name="sub_hero_free_body">Tanpa batas item, tanpa iklan. Tingkatkan kapan saja untuk OCR kamera, Koki Penyelamat &amp; alat batch.</string>
+    <string name="sub_matrix_title">Gratis vs. Pro</string>
+    <string name="sub_matrix_col_capability">Fitur</string>
+    <string name="sub_matrix_col_free">Gratis</string>
+    <string name="sub_matrix_col_pro">Pro</string>
+    <string name="sub_matrix_val_unlimited">Tanpa batas</string>
+    <string name="sub_matrix_val_included">Termasuk</string>
+    <string name="sub_matrix_val_barcode_only">Hanya barcode</string>
+    <string name="sub_matrix_val_full_hud">HUD Penuh</string>
+    <string name="sub_matrix_val_none">—</string>
+    <string name="sub_row_items">Item Dapur, Kulkas &amp; Freezer</string>
+    <string name="sub_row_barcodes">Barcode offline + 144 bahan pokok</string>
+    <string name="sub_row_fifo">Linimasa FIFO, peringatan &amp; widget Glance</string>
+    <string name="sub_row_backup">Cadangan portabel JSON &amp; CSV</string>
+    <string name="sub_row_hud">HUD Visi Ganda Langsung (Barcode + Tanggal)</string>
+    <string name="sub_row_batch">Pemindai batch tas belanja &amp; foto</string>
+    <string name="sub_row_chef">Koki Penyelamat di perangkat (menu 48j)</string>
+    <string name="sub_row_receipt">Pengimpor foto &amp; teks struk ke dapur</string>
+    <string name="sub_choose_plan">Pilih paket</string>
+    <string name="sub_cta_pro_active">ShelfMind Pro aktif</string>
+    <string name="sub_cta_preview_settings">Pratinjau Pro di Setelan</string>
+    <string name="sub_cta_continue_format">Lanjutkan dengan %1$s · %2$s</string>
+    <string name="sub_btn_restore">Pulihkan pembelian</string>
+    <string name="sub_btn_manage_play">Kelola di Play</string>
+    <string name="sub_footer_note">Batalkan kapan saja di Google Play. Semua catatan dapur tetap milik Anda secara offline.</string>
+    <string name="sub_msg_already_pro">ShelfMind Pro sudah aktif di perangkat ini.</string>
+    <string name="sub_msg_foss_preview">Build FOSS tidak menyertakan Play Billing. Coba semua fitur Pro di Setelan → Pengembang &amp; Pratinjau.</string>
+    <string name="sub_msg_checkout_starting_format">Memulai pembayaran Play Store untuk %1$s…</string>
+    <string name="sub_msg_checkout_soon">Pembayaran Google Play segera hadir. Uji semua fitur Pro di Setelan → Pengembang &amp; Pratinjau.</string>
+    <string name="sub_msg_restored_pro">Akses ShelfMind Pro dipulihkan.</string>
+    <string name="sub_msg_restored_free">Pembelian diperiksa — saat ini menggunakan Paket Gratis.</string>
+    <string name="sub_msg_restore_failed">Tidak dapat memverifikasi pembelian sekarang. Silakan coba lagi.</string>
+    <string name="sub_msg_no_play_store">Buka Google Play Store → Pembayaran &amp; langganan untuk mengelola paket.</string>
+
+    <!-- Settings Screen, Sections & ViewModel -->
+    <string name="settings_title">Setelan</string>
+    <string name="settings_foss_card_title" formatted="false">100% Offline &amp; Privat (FOSS)</string>
+    <string name="settings_foss_vault_title">Brankas dapur di perangkat</string>
+    <string name="settings_foss_vault_body">Nol izin internet, nol layanan Google, dan nol pelacakan. Gunakan cadangan JSON atau CSV di bawah kapan saja.</string>
+    <string name="settings_account_card_title">Akun &amp; Cadangan Cloud</string>
+    <string name="settings_account_signed_out_title">Cadangan cloud gratis opsional</string>
+    <string name="settings_account_signed_out_body" formatted="false">ShelfMind bekerja 100% offline. Masuk dengan Google atau email untuk sinkronisasi antar perangkat.</string>
+    <string name="settings_btn_sign_in_create">Masuk atau buat akun</string>
+    <string name="settings_sync_details_format">Sinkronisasi terakhir %1$s · %2$d item · %3$s</string>
+    <string name="settings_sync_ready_format">Masuk via %1$s · Ketuk Sinkronkan sekarang untuk mencadangkan</string>
+    <string name="settings_btn_sync_now">Sinkronkan</string>
+    <string name="settings_btn_log_out">Keluar</string>
+    <string name="settings_btn_delete_account">Hapus akun</string>
+    <string name="settings_deleting_account">Menghapus akun…</string>
+    <string name="settings_plan_card_title">Langganan &amp; Paket</string>
+    <string name="settings_plan_pro_title">ShelfMind Pro aktif</string>
+    <string name="settings_plan_free_title">Paket Gratis (Item Tanpa Batas)</string>
+    <string name="settings_plan_pro_body">HUD Ganda, Pemindai Batch, Koki Penyelamat &amp; Impor Struk terbuka.</string>
+    <string name="settings_plan_free_body">Tingkatkan kapan saja untuk HUD Visi Ganda, Koki Penyelamat &amp; alat batch.</string>
+    <string name="settings_tier_pro">PRO</string>
+    <string name="settings_tier_free">GRATIS</string>
+    <string name="settings_btn_manage_plan">Kelola paket &amp; bandingkan fitur</string>
+    <string name="settings_prefs_card_title">Preferensi Aplikasi</string>
+    <string name="settings_theme_label">Tema</string>
+    <string name="settings_default_zone_label">Zona penyimpanan default</string>
+    <string name="settings_alerts_title">Peringatan kedaluwarsa harian</string>
+    <string name="settings_alerts_subtitle">Aksi notifikasi: Tandai Habis, Freezer +30h, Tambah ke Daftar</string>
+    <string name="settings_alert_hour_title">Jam pengingat</string>
+    <string name="settings_alert_hour_format">%1$d:00</string>
+    <string name="settings_warn_ahead_title">Ingatkan sebelumnya</string>
+    <string name="settings_warn_ahead_format">%1$d hari</string>
+    <string name="settings_btn_test_alert">Kirim notifikasi pratinjau</string>
+    <string name="settings_dynamic_color_title">Warna dinamis</string>
+    <string name="settings_dynamic_color_subtitle">Gunakan palet wallpaper alih-alih Organic Calm</string>
+    <string name="settings_haptics_title">Haptik</string>
+    <string name="settings_haptics_subtitle">Getaran halus saat menggeser dan mengunci pemindaian</string>
+    <string name="settings_cd_decrease_format">Kurangi %1$s</string>
+    <string name="settings_cd_increase_format">Tambah %1$s</string>
+    <string name="settings_data_card_title">Data &amp; Privasi</string>
+    <string name="settings_data_card_subtitle">Semua data tersimpan di perangkat ini. Ekspor dan impor dengan bebas.</string>
+    <string name="settings_btn_export_json">Ekspor JSON</string>
+    <string name="settings_btn_export_csv">Ekspor CSV</string>
+    <string name="settings_btn_import_backup">Impor JSON / CSV</string>
+    <string name="settings_btn_barcodes_count_format">%1$d barcode</string>
+    <string name="settings_row_clear_cache_title">Hapus cache sementara</string>
+    <string name="settings_row_clear_cache_subtitle">Bersihkan file sementara; data dapur tetap aman</string>
+    <string name="settings_row_privacy_policy">Kebijakan Privasi</string>
+    <string name="settings_row_terms_of_service">Ketentuan Layanan</string>
+    <string name="settings_barcodes_title">Memori barcode pribadi</string>
+    <string name="settings_barcodes_empty">Belum ada barcode tersimpan. Pindai item baru sekali lalu simpan.</string>
+    <string name="settings_barcode_meta_format">%1$s · %2$s · %3$dh</string>
+    <string name="settings_cd_forget_format">Lupakan %1$s</string>
+    <string name="settings_about_card_title">Tentang &amp; Berbagi</string>
+    <string name="settings_row_rate_title">Beri nilai ShelfMind</string>
+    <string name="settings_row_rate_subtitle">Bantu orang lain menemukan pelacak dapur tanpa iklan</string>
+    <string name="settings_row_share_title">Bagikan ShelfMind</string>
+    <string name="settings_row_share_subtitle">Ajak keluarga atau teman kos mengurangi sisa makanan</string>
+    <string name="settings_row_feedback_title">Kirim masukan</string>
+    <string name="settings_row_feedback_subtitle">Laporkan masalah atau minta bahan pokok</string>
+    <string name="settings_row_licenses_title">Versi &amp; Lisensi Sumber Terbuka</string>
+    <string name="settings_row_licenses_subtitle_format">v%1$s · %2$s · %3$s</string>
+    <string name="settings_dev_title">Pengembang &amp; Pratinjau</string>
+    <string name="settings_dev_pro_active">Mode pratinjau: Pro aktif</string>
+    <string name="settings_dev_free_active">Mode pratinjau: Tingkat Gratis</string>
+    <string name="settings_dev_cd_collapse">Ciutkan Pratinjau Pengembang</string>
+    <string name="settings_dev_cd_expand">Bentangkan Pratinjau Pengembang</string>
+    <string name="settings_dev_toggle_title">Pratinjau Pro</string>
+    <string name="settings_dev_toggle_subtitle">Uji HUD Visi Ganda, Pemindai Batch, Koki Penyelamat &amp; Impor Struk</string>
+    <string name="settings_dev_note">Beralih bebas antara Gratis dan Pro sebelum Play Billing diluncurkan.</string>
+
+    <!-- Settings Dialogs & External Actions -->
+    <string name="settings_dialog_logout_title">Keluar dari ShelfMind?</string>
+    <string name="settings_dialog_logout_body">Sinkronisasi cloud dijeda sampai Anda masuk lagi. Semua item, daftar belanja, dan barcode di perangkat ini tetap aman.</string>
+    <string name="settings_dialog_logout_confirm">Keluar</string>
+    <string name="settings_dialog_logout_dismiss">Tetap masuk</string>
+    <string name="settings_dialog_clear_cache_title">Hapus cache sementara?</string>
+    <string name="settings_dialog_clear_cache_body">Menghapus file sementara tanpa menyentuh item dapur, daftar belanja, atau barcode Anda.</string>
+    <string name="settings_dialog_clear_cache_confirm">Hapus cache</string>
+    <string name="settings_dialog_delete_step1_title">Hapus akun cloud?</string>
+    <string name="settings_dialog_delete_step1_body">Menghapus akun akan menghapus login ShelfMind dan cadangan cloud secara permanen. Dapur lokal Anda tetap tersedia offline.</string>
+    <string name="settings_dialog_delete_step1_dismiss">Pertahankan akun</string>
+    <string name="settings_dialog_delete_step2_title">Konfirmasi penghapusan permanen</string>
+    <string name="settings_dialog_delete_step2_body">Tindakan ini tidak dapat dibatalkan. Semua snapshot cadangan cloud dan preferensi akun Anda akan dihapus permanen.</string>
+    <string name="settings_dialog_delete_step2_confirm">Hapus permanen</string>
+    <string name="settings_msg_exported_json">Cadangan JSON diekspor</string>
+    <string name="settings_msg_exported_csv">CSV diekspor</string>
+    <string name="settings_msg_export_failed">Tidak dapat menyimpan file ekspor</string>
+    <string name="settings_msg_read_backup_failed">Tidak dapat membaca file cadangan itu</string>
+    <string name="settings_msg_imported_format">%1$d item diimpor</string>
+    <string name="settings_msg_no_browser">Tidak ada browser atau aplikasi toko tersedia di perangkat ini</string>
+    <string name="settings_share_text">Lacak belanjaan, pindai tanggal kedaluwarsa offline, dan kurangi limbah makanan dengan ShelfMind: https://github.com/maansinghsidhu/shelf-mind</string>
+    <string name="settings_share_chooser">Bagikan ShelfMind</string>
+    <string name="settings_msg_no_share_app">Tidak ada aplikasi untuk membagikan ShelfMind</string>
+    <string name="settings_feedback_subject_format">Masukan ShelfMind (v%1$s)</string>
+    <string name="settings_msg_no_email_app">Tidak ada aplikasi email — hubungi kami melalui github.com/maansinghsidhu/shelf-mind</string>
+    <string name="settings_msg_test_alert_sent">Notifikasi interaktif terkirim — periksa panel notifikasi</string>
+    <string name="settings_msg_test_alert_permission">Aktifkan izin notifikasi untuk melihat pratinjau</string>
+    <string name="settings_msg_forgot_barcode_format">Barcode tersimpan %1$s dihapus</string>
+    <string name="settings_msg_sign_in_to_sync">Masuk untuk menyinkronkan dapur antar perangkat</string>
+    <string name="settings_msg_cloud_up_to_date">Cadangan cloud sudah mutakhir</string>
+    <string name="settings_msg_cloud_sync_failed">Sinkronisasi cloud tidak dapat diselesaikan saat ini</string>
+    <string name="settings_msg_signed_out">Berhasil keluar. Dapur lokal Anda tetap aman offline.</string>
+    <string name="settings_msg_cache_cleared_kb_format">%1$d KB cache sementara dibersihkan; catatan dapur aman</string>
+    <string name="settings_msg_cache_cleared">Cache dibersihkan; catatan dapur aman</string>
+
+    <!-- Legal Sheets -->
+    <string name="legal_privacy_title">Kebijakan Privasi</string>
+    <string name="legal_privacy_effective_format">Berlaku untuk ShelfMind %1$s (%2$s)</string>
+    <string name="legal_privacy_sec1">1. Data Dapur Lokal Utama\nItem dapur, tanggal kedaluwarsa, daftar belanja, barcode tersimpan, dan preferensi disimpan secara lokal di perangkat Anda. Frame kamera, pemindaian barcode, dan OCR berjalan sepenuhnya di perangkat.</string>
+    <string name="legal_privacy_sec2">2. Tanpa Iklan &amp; Tanpa Pelacak\nShelfMind tidak memiliki SDK iklan, pelacakan lintas aplikasi, maupun perantara data. Edisi sumber terbuka FOSS menghapus seluruh izin internet.</string>
+    <string name="legal_privacy_sec3">3. Sinkronisasi Cloud Opsional (Edisi Google Play)\nJika Anda memilih masuk dengan Google atau email di versi Google Play, akun Anda diautentikasi melalui tenant Identity Platform terisolasi ShelfMind (shelf-mind-vovp2) dan hanya mencadangkan ke database khusus (shelf-mind).</string>
+    <string name="legal_privacy_sec4">4. Ekspor &amp; Penghapusan Akun Permanen\nAnda dapat mengekspor semua data ke JSON atau CSV kapan saja di Setelan. Akun cloud dapat dihapus permanen melalui Setelan → Akun &amp; Cadangan Cloud → Hapus akun.</string>
+    <string name="legal_terms_title">Ketentuan Layanan</string>
+    <string name="legal_terms_subtitle">ShelfMind — Pendamping Dapur &amp; Kedaluwarsa</string>
+    <string name="legal_terms_sec1">1. Panduan Dapur &amp; Keamanan Pangan\nShelfMind menyediakan estimasi masa simpan, urutan FIFO, ekstraksi tanggal OCR, dan saran resep lokal hanya sebagai alat bantu organisasi. Selalu periksa makanan secara visual dan aroma sebelum dikonsumsi.</string>
+    <string name="legal_terms_sec2">2. Kepemilikan Data &amp; Sumber Terbuka\nShelfMind adalah perangkat lunak sumber terbuka berlisensi Apache License 2.0. Anda memiliki kendali penuh atas data Anda dan dapat mengekspor atau menghapusnya kapan saja.</string>
+    <string name="legal_terms_sec3">3. Paket Opsional &amp; Layanan Cloud\nPelacakan dasar tetap gratis tanpa batas item. Peningkatan Pro dan cadangan cloud di Google Play tunduk pada kebijakan penagihan dan pengembalian dana Google Play.</string>
+    <string name="legal_licenses_title">Lisensi Sumber Terbuka</string>
+    <string name="legal_licenses_subtitle_format">ShelfMind %1$s · %2$s</string>
+    <string name="legal_licenses_body_format">• Kode Sumber ShelfMind — Lisensi Apache 2.0\n• Jetpack Compose, Material 3, Room, DataStore, Glance, CameraX &amp; WorkManager — Apache 2.0\n• Kotlin Coroutines &amp; kotlinx.serialization — Apache 2.0\n• Mesin Visi Aktif: %1$s\n• OCR &amp; Barcode FOSS: Tesseract4Android &amp; ZXing Core — Apache 2.0\n• Tipografi: Newsreader &amp; Atkinson Hyperlegible — SIL Open Font License (OFL 1.1)</string>
+
+    <!-- Notifications & Glance Widget -->
+    <string name="notif_channel_name">Peringatan kedaluwarsa</string>
+    <string name="notif_channel_desc">Pengingat harian untuk makanan yang harus segera dipakai</string>
+    <string name="notif_content_format">%1$s · %2$s</string>
+    <string name="notif_action_consumed">Sudah Habis</string>
+    <string name="notif_action_freeze">Freezer +30h</string>
+    <string name="notif_action_readd">Ke Daftar Belanja</string>
+    <string name="notif_preview_item_name">Bayam Muda (Pratinjau)</string>
+    <string name="widget_header_title">Hari Ini / 48j</string>
+    <string name="widget_btn_scan">+ Pindai</string>
+    <string name="widget_count_today_suffix">\u0020hari ini</string>
+    <string name="widget_count_48h_suffix">\u0020dlm 48j</string>
+    <string name="widget_next_format">Berikutnya: %1$s · %2$s</string>
+    <string name="widget_all_fresh">Semua di rak Anda masih segar.</string>
+    <string name="widget_row_format">%1$s · %2$s (%3$s)</string>
+</resources>

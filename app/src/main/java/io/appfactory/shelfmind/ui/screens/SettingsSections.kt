@@ -29,6 +29,7 @@ import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Feedback
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.Remove
@@ -58,16 +59,20 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.shelfmind.BuildConfig
+import io.appfactory.shelfmind.R
 import io.appfactory.shelfmind.data.AppSettings
 import io.appfactory.shelfmind.data.AppThemeMode
 import io.appfactory.shelfmind.domain.model.StorageZone
 import io.appfactory.shelfmind.platform.AccountState
+import io.appfactory.shelfmind.platform.AppLocaleManager
 import io.appfactory.shelfmind.platform.AppTier
 import io.appfactory.shelfmind.platform.AuthCapabilities
 import io.appfactory.shelfmind.platform.CloudSyncState
@@ -91,14 +96,16 @@ internal fun AccountAndCloudCard(
     onAskDeleteAccount: () -> Unit,
 ) {
     if (DistributionInfo.IS_FOSS || !capabilities.isSignInSupported) {
-        SettingsCard("100% Offline & Private (FOSS)") {
+        SettingsCard(stringResource(R.string.settings_foss_card_title)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Icon(Icons.Filled.Lock, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                 Column(Modifier.weight(1f)) {
-                    Text("On-device kitchen vault", style = MaterialTheme.typography.titleMedium)
                     Text(
-                        "Zero internet permission, zero Google services, and zero tracking. " +
-                            "Use portable JSON or CSV backup below anytime.",
+                        stringResource(R.string.settings_foss_vault_title),
+                        style = MaterialTheme.typography.titleMedium,
+                    )
+                    Text(
+                        stringResource(R.string.settings_foss_vault_body),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -124,7 +131,7 @@ internal fun AccountAndCloudCard(
 
 @Composable
 private fun SignedOutAccountCard(onOpenAuth: () -> Unit) {
-    SettingsCard("Account & Cloud Backup") {
+    SettingsCard(stringResource(R.string.settings_account_card_title)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Icon(
                 imageVector = Icons.Filled.CloudSync,
@@ -133,9 +140,12 @@ private fun SignedOutAccountCard(onOpenAuth: () -> Unit) {
                 modifier = Modifier.size(32.dp),
             )
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text("Optional free cloud backup", style = MaterialTheme.typography.titleMedium)
                 Text(
-                    "ShelfMind works 100% offline. Sign in with Google or email to sync your pantry across devices.",
+                    stringResource(R.string.settings_account_signed_out_title),
+                    style = MaterialTheme.typography.titleMedium,
+                )
+                Text(
+                    stringResource(R.string.settings_account_signed_out_body),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -146,7 +156,11 @@ private fun SignedOutAccountCard(onOpenAuth: () -> Unit) {
             shape = RoundedCornerShape(24.dp),
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
         ) {
-            Text("Sign in or create account", maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                stringResource(R.string.settings_btn_sign_in_create),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 }
@@ -160,14 +174,19 @@ private fun SignedInAccountCard(
     onAskLogout: () -> Unit,
     onAskDeleteAccount: () -> Unit,
 ) {
-    SettingsCard("Account & Cloud Backup") {
+    SettingsCard(stringResource(R.string.settings_account_card_title)) {
         SignedInHeaderRow(account = account, syncState = syncState)
+        val providerLabel = stringResource(account.provider.labelRes)
         val syncDetails =
             if (syncState.lastSyncedAtMs != null) {
-                "Last synced ${formatSyncTimestamp(syncState.lastSyncedAtMs)} · " +
-                    "${syncState.syncedItemCount} items · ${account.provider.label}"
+                stringResource(
+                    R.string.settings_sync_details_format,
+                    formatSyncTimestamp(syncState.lastSyncedAtMs),
+                    syncState.syncedItemCount,
+                    providerLabel,
+                )
             } else {
-                "Signed in via ${account.provider.label} · Tap Sync now to back up your shelf"
+                stringResource(R.string.settings_sync_ready_format, providerLabel)
             }
         Text(
             text = syncDetails,
@@ -189,7 +208,10 @@ private fun SignedInAccountCard(
             Icon(Icons.Filled.DeleteForever, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(6.dp))
             Text(
-                text = if (isDeleting) "Deleting account..." else "Delete account",
+                text =
+                stringResource(
+                    if (isDeleting) R.string.settings_deleting_account else R.string.settings_btn_delete_account,
+                ),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -232,7 +254,7 @@ private fun SignedInHeaderRow(account: AccountState.SignedIn, syncState: CloudSy
             }
         }
         StatusPillBadge(
-            label = syncState.status.label,
+            label = stringResource(syncState.status.labelRes),
             containerColor = MaterialTheme.colorScheme.primaryContainer,
             contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
         )
@@ -262,7 +284,7 @@ private fun SignedInActionsRow(syncing: Boolean, isDeleting: Boolean, onSyncNow:
                 Icon(Icons.Filled.Sync, contentDescription = null, modifier = Modifier.size(18.dp))
             }
             Spacer(Modifier.width(6.dp))
-            Text("Sync now", maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(stringResource(R.string.settings_btn_sync_now), maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         OutlinedButton(
             onClick = onAskLogout,
@@ -271,7 +293,7 @@ private fun SignedInActionsRow(syncing: Boolean, isDeleting: Boolean, onSyncNow:
         ) {
             Icon(Icons.AutoMirrored.Filled.Logout, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(6.dp))
-            Text("Log out", maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(stringResource(R.string.settings_btn_log_out), maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -279,7 +301,7 @@ private fun SignedInActionsRow(syncing: Boolean, isDeleting: Boolean, onSyncNow:
 @Composable
 internal fun PlanStatusCard(tier: AppTier, onOpenSubscription: () -> Unit) {
     val isPro = tier == AppTier.PRO
-    SettingsCard("Subscription & Plan") {
+    SettingsCard(stringResource(R.string.settings_plan_card_title)) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
@@ -287,22 +309,23 @@ internal fun PlanStatusCard(tier: AppTier, onOpenSubscription: () -> Unit) {
         ) {
             Column(Modifier.weight(1f).padding(end = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
-                    text = if (isPro) "ShelfMind Pro active" else "Free Plan (Unlimited Items)",
+                    text =
+                    stringResource(
+                        if (isPro) R.string.settings_plan_pro_title else R.string.settings_plan_free_title,
+                    ),
                     style = MaterialTheme.typography.titleMedium,
                 )
                 Text(
                     text =
-                    if (isPro) {
-                        "Dual-Target HUD, Batch Scanner, Rescue Chef & Receipt Importer unlocked."
-                    } else {
-                        "Upgrade anytime for Dual-Target Vision HUD, Rescue Chef & Batch tools."
-                    },
+                    stringResource(
+                        if (isPro) R.string.settings_plan_pro_body else R.string.settings_plan_free_body,
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
             StatusPillBadge(
-                label = if (isPro) "PRO" else "FREE",
+                label = stringResource(if (isPro) R.string.settings_tier_pro else R.string.settings_tier_free),
                 containerColor =
                 if (isPro) {
                     MaterialTheme.colorScheme.primaryContainer
@@ -324,7 +347,56 @@ internal fun PlanStatusCard(tier: AppTier, onOpenSubscription: () -> Unit) {
         ) {
             Icon(Icons.Filled.Spa, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))
-            Text("Manage plan & compare features", maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                stringResource(R.string.settings_btn_manage_plan),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+}
+
+@Composable
+internal fun LanguageSectionCard(onOpenLanguagePicker: () -> Unit) {
+    val context = LocalContext.current
+    val currentLanguage =
+        AppLocaleManager.displayNameForTag(
+            AppLocaleManager.getSelectedLocaleTag(context),
+            stringResource(R.string.language_system_default),
+        )
+    Card(
+        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).clickable(onClick = onOpenLanguagePicker),
+        shape = RoundedCornerShape(28.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(20.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Row(
+                modifier = Modifier.weight(1f),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Icon(Icons.Filled.Language, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        text = stringResource(R.string.settings_language_title),
+                        style = MaterialTheme.typography.titleLarge,
+                    )
+                    Text(
+                        text = currentLanguage,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+            Text(
+                text = stringResource(R.string.settings_language_change),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+            )
         }
     }
 }
@@ -336,33 +408,33 @@ internal fun AppPreferencesCard(
     onRequestNotifications: () -> Unit,
     onTestAlert: () -> Unit,
 ) {
-    SettingsCard("App Preferences") {
-        Text("Theme", style = MaterialTheme.typography.titleSmall)
+    SettingsCard(stringResource(R.string.settings_prefs_card_title)) {
+        Text(stringResource(R.string.settings_theme_label), style = MaterialTheme.typography.titleSmall)
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             AppThemeMode.entries.forEach { mode ->
                 FilterChip(
                     selected = settings.themeMode == mode,
                     onClick = { onPreference(PreferenceChange.ThemeMode(mode)) },
-                    label = { Text(mode.label, maxLines = 1) },
+                    label = { Text(stringResource(mode.labelRes), maxLines = 1) },
                     modifier = Modifier.heightIn(min = 48.dp),
                 )
             }
         }
-        Text("Default storage zone", style = MaterialTheme.typography.titleSmall)
+        Text(stringResource(R.string.settings_default_zone_label), style = MaterialTheme.typography.titleSmall)
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             StorageZone.entries.forEach { zone ->
                 FilterChip(
                     selected = settings.defaultZone == zone,
                     onClick = { onPreference(PreferenceChange.DefaultZone(zone)) },
-                    label = { Text(zone.label, maxLines = 1) },
+                    label = { Text(stringResource(zone.labelRes), maxLines = 1) },
                     modifier = Modifier.heightIn(min = 48.dp),
                 )
             }
         }
         HorizontalDivider(Modifier.padding(vertical = 4.dp))
         ToggleRow(
-            title = "Daily expiry alerts",
-            subtitle = "Notification actions: Mark Consumed, Move to Freezer +30d, Re-add to List",
+            title = stringResource(R.string.settings_alerts_title),
+            subtitle = stringResource(R.string.settings_alerts_subtitle),
             checked = settings.alertsEnabled,
             onChange = { enabled ->
                 onPreference(PreferenceChange.Alerts(enabled))
@@ -370,32 +442,32 @@ internal fun AppPreferencesCard(
             },
         )
         Stepper(
-            title = "Alert hour",
-            value = "${settings.alertHour}:00",
+            title = stringResource(R.string.settings_alert_hour_title),
+            value = stringResource(R.string.settings_alert_hour_format, settings.alertHour),
             onMinus = { onPreference(PreferenceChange.AlertHour((settings.alertHour + 23) % 24)) },
             onPlus = { onPreference(PreferenceChange.AlertHour((settings.alertHour + 1) % 24)) },
         )
         Stepper(
-            title = "Warn ahead",
-            value = "${settings.leadDays} days",
+            title = stringResource(R.string.settings_warn_ahead_title),
+            value = stringResource(R.string.settings_warn_ahead_format, settings.leadDays),
             onMinus = { onPreference(PreferenceChange.LeadDays(settings.leadDays - 1)) },
             onPlus = { onPreference(PreferenceChange.LeadDays(settings.leadDays + 1)) },
         )
         OutlinedButton(onClick = onTestAlert, modifier = Modifier.heightIn(min = 48.dp)) {
             Icon(Icons.Filled.NotificationsActive, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))
-            Text("Send preview notification")
+            Text(stringResource(R.string.settings_btn_test_alert))
         }
         HorizontalDivider(Modifier.padding(vertical = 4.dp))
         ToggleRow(
-            title = "Dynamic color",
-            subtitle = "Use your wallpaper palette instead of Organic Calm",
+            title = stringResource(R.string.settings_dynamic_color_title),
+            subtitle = stringResource(R.string.settings_dynamic_color_subtitle),
             checked = settings.dynamicColor,
             onChange = { onPreference(PreferenceChange.DynamicColor(it)) },
         )
         ToggleRow(
-            title = "Haptics",
-            subtitle = "Spring swipe ticks and scanner lock confirmations",
+            title = stringResource(R.string.settings_haptics_title),
+            subtitle = stringResource(R.string.settings_haptics_subtitle),
             checked = settings.haptics,
             onChange = { onPreference(PreferenceChange.Haptics(it)) },
         )
@@ -410,29 +482,35 @@ internal fun AboutAndGrowthCard(
     onSendFeedback: () -> Unit,
     onOpenLicenses: () -> Unit,
 ) {
-    SettingsCard("About & Growth") {
+    SettingsCard(stringResource(R.string.settings_about_card_title)) {
         ActionListRow(
             icon = Icons.Filled.StarRate,
-            title = "Rate ShelfMind",
-            subtitle = "Helps others discover zero-ad kitchen tracking",
+            title = stringResource(R.string.settings_row_rate_title),
+            subtitle = stringResource(R.string.settings_row_rate_subtitle),
             onClick = onRateApp,
         )
         ActionListRow(
             icon = Icons.Filled.Share,
-            title = "Share ShelfMind",
-            subtitle = "Invite family or roommates to waste less food",
+            title = stringResource(R.string.settings_row_share_title),
+            subtitle = stringResource(R.string.settings_row_share_subtitle),
             onClick = onShareApp,
         )
         ActionListRow(
             icon = Icons.Filled.Feedback,
-            title = "Send feedback",
-            subtitle = "Report an issue or request a staple",
+            title = stringResource(R.string.settings_row_feedback_title),
+            subtitle = stringResource(R.string.settings_row_feedback_subtitle),
             onClick = onSendFeedback,
         )
         ActionListRow(
             icon = Icons.Filled.Info,
-            title = "Version & Open-Source Licenses",
-            subtitle = "v${BuildConfig.VERSION_NAME} · ${DistributionInfo.CHANNEL} · $engineName",
+            title = stringResource(R.string.settings_row_licenses_title),
+            subtitle =
+            stringResource(
+                R.string.settings_row_licenses_subtitle_format,
+                BuildConfig.VERSION_NAME,
+                DistributionInfo.CHANNEL,
+                engineName,
+            ),
             onClick = onOpenLicenses,
         )
     }
@@ -441,6 +519,8 @@ internal fun AboutAndGrowthCard(
 @Composable
 internal fun DeveloperPreviewSection(tier: AppTier, onToggleTier: (Boolean) -> Unit) {
     var expanded by rememberSaveable { mutableStateOf(false) }
+    val collapseCd = stringResource(R.string.settings_dev_cd_collapse)
+    val expandCd = stringResource(R.string.settings_dev_cd_expand)
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(24.dp),
@@ -456,28 +536,35 @@ internal fun DeveloperPreviewSection(tier: AppTier, onToggleTier: (Boolean) -> U
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(Modifier.weight(1f)) {
-                    Text("Developer & Preview", style = MaterialTheme.typography.titleSmall)
+                    Text(stringResource(R.string.settings_dev_title), style = MaterialTheme.typography.titleSmall)
                     Text(
-                        text = if (tier == AppTier.PRO) "Preview mode: Pro active" else "Preview mode: Free tier",
+                        text =
+                        stringResource(
+                            if (tier == AppTier.PRO) {
+                                R.string.settings_dev_pro_active
+                            } else {
+                                R.string.settings_dev_free_active
+                            },
+                        ),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
                 Icon(
                     imageVector = if (expanded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
-                    contentDescription = if (expanded) "Collapse Developer Preview" else "Expand Developer Preview",
+                    contentDescription = if (expanded) collapseCd else expandCd,
                 )
             }
             if (expanded) {
                 HorizontalDivider()
                 ToggleRow(
-                    title = "Pro Preview",
-                    subtitle = "Test Dual-Target Vision HUD, Batch Scanner, Rescue Chef & Receipt Import",
+                    title = stringResource(R.string.settings_dev_toggle_title),
+                    subtitle = stringResource(R.string.settings_dev_toggle_subtitle),
                     checked = tier == AppTier.PRO,
                     onChange = onToggleTier,
                 )
                 Text(
-                    text = "Switch freely between Free and Pro tiers before Play Billing launches.",
+                    text = stringResource(R.string.settings_dev_note),
                     style = MaterialTheme.typography.hintItalic,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -525,16 +612,18 @@ internal fun ToggleRow(title: String, subtitle: String, checked: Boolean, onChan
 
 @Composable
 internal fun Stepper(title: String, value: String, onMinus: () -> Unit, onPlus: () -> Unit) {
+    val decCd = stringResource(R.string.settings_cd_decrease_format, title)
+    val incCd = stringResource(R.string.settings_cd_increase_format, title)
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
         IconButton(
             onClick = onMinus,
-            modifier = Modifier.size(48.dp).semantics { contentDescription = "Decrease $title" },
+            modifier = Modifier.size(48.dp).semantics { contentDescription = decCd },
         ) { Icon(Icons.Filled.Remove, contentDescription = null) }
         Text(value, style = MaterialTheme.typography.bodyLarge.tabular())
         IconButton(
             onClick = onPlus,
-            modifier = Modifier.size(48.dp).semantics { contentDescription = "Increase $title" },
+            modifier = Modifier.size(48.dp).semantics { contentDescription = incCd },
         ) { Icon(Icons.Filled.Add, contentDescription = null) }
     }
 }

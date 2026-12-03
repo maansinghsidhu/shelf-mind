@@ -1,0 +1,25 @@
+Unutulan yiyecekleri çöpe atmaya son verin. ShelfMind; aldıklarınızı bozulmadan önce tüketmenize yardımcı olan sakin, çevrimdışı öncelikli buzdolabı, derin dondurucu ve kiler son kullanma tarihi (SKT) takipçisidir.
+
+İster buzdolabındaki taze ürünler, ister dondurucudaki stoklar, ister kilerdeki temel gıdalar olsun; ShelfMind her şeyi İlk Giren İlk Çıkar (FIFO) aciliyet sırasıyla düzenler.
+
+SONSUZA DEK ÜCRETSİZ — ÜRÜN SINIRI YOK
+• Sınırsız Ürün ve Bölge: Buzdolabı, Dondurucu ve Kiler genelinde ödeme duvarı veya ürün limiti olmadan sınırsız takip.
+• Çevrimdışı Barkod ve Yerel Hafıza: EAN/UPC barkodlarını yerel ürün hafızası ve dahili 144 temel gıda veritabanıyla anında tarayın.
+• FIFO Zaman Çizelgesi ve Alışveriş Listesi: Bugün Kullan, 48 Saat ve Bu Hafta önceliklerini görün; biten ürünleri otomatik olarak alışveriş listenize ekleyin.
+• Tam Veri Sahipliği: Tüm envanterinizi istediğiniz zaman taşınabilir JSON veya CSV biçiminde dışa aktarın ve geri yükleyin.
+
+SHELFMIND PRO (İSTEĞE BAĞLI YÜKSELTME VE UYGULAMA İÇİ ÖNİZLEME)
+• Çift Hedefli Canlı Görüş HUD: Canlı AR vurgularıyla barkodu ve basılı BEST BY, EXP, MHD, SKT/TETT veya BB tarihlerini aynı anda tarayın.
+• Fotoğraf ve Toplu Hızlı Ekleme Tarayıcısı: Ürün fotoğraflarından tarih çıkarın veya tüm market alışverişini saniyeler içinde kaydedin.
+• Cihaz İçi Kurtarıcı Şef: 48 saat içinde süresi dolacak malzemelerinize göre telefonunuzda yerel olarak hesaplanan pratik yemek fikirleri alın.
+• Fişten Kilere Aktarıcı: Market fişlerini cihaz üzerinde ayrıştırarak mutfak envanterinizi zahmetsizce doldurun.
+
+YEREL ANDROID GÜÇLERİ
+• Boyutlandırılabilir Glance Widget: Ana ekranınızdan Bugün Kullan ve 48 Saat ürünlerini doğrudan kontrol edin.
+• Etkileşimli Bildirim Eylemleri: SKT uyarılarından doğrudan Tüketildi İşaretle, Dondurucuya Taşı (+30g) veya Listeye Ekle düğmelerine dokunun.
+• Uygulama Kısayolları ve Paylaşım Hedefi: Gıda tara veya Kurtarıcı Şef için simgeye uzun basın ya da fotoğraf ve metni doğrudan ShelfMind'a paylaşın.
+
+GİZLİLİK VE İSTEĞE BAĞLI HESAP
+• Giriş Duvarı Yok: Hesap oluşturmadan saniyeler içinde takibe başlayın.
+• İsteğe Bağlı Bulut Yedekleme (Google Play): Cihazlar arası yedekleme için Google veya e-posta ile giriş yapın ve istediğiniz an Ayarlar'dan hesabınızı silin.
+• Sıfır Reklam ve %100 FOSS Seçeneği: Reklam SDK'sı yok, telemetri yok ve F-Droid için özel çevrimdışı FOSS sürümü mevcut.

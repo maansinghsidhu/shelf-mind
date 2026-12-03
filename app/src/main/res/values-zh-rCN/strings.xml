@@ -1,0 +1,495 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">鲜架记</string>
+    <string name="widget_description">今日及48小时内需使用的食材</string>
+    <string name="shortcut_scan">扫码入库</string>
+    <string name="shortcut_chef">抢鲜大厨</string>
+
+    <!-- Navigation Tabs -->
+    <string name="nav_shelf">货架</string>
+    <string name="nav_add">添加</string>
+    <string name="nav_chef">大厨</string>
+    <string name="nav_restock">补货</string>
+    <string name="nav_settings">设置</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="action_back">返回</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_continue">继续</string>
+    <string name="action_delete">删除</string>
+    <string name="action_done">完成</string>
+    <string name="action_not_now">暂不</string>
+    <string name="action_restore">恢复</string>
+    <string name="action_undo">撤销</string>
+    <string name="zone_all">全部</string>
+
+    <!-- Storage Zones -->
+    <string name="zone_fridge">冷藏</string>
+    <string name="zone_freezer">冷冻</string>
+    <string name="zone_pantry">常温</string>
+
+    <!-- Freshness Buckets -->
+    <string name="bucket_use_today">今日食用与已过期</string>
+    <string name="bucket_next_48h">48小时内</string>
+    <string name="bucket_this_week">本周内</string>
+    <string name="bucket_fresh">新鲜充足</string>
+
+    <!-- Freshness Labels & Arc -->
+    <string name="freshness_expired_days_ago_format">已过期 %1$d 天</string>
+    <string name="freshness_expired_yesterday">昨天已过期</string>
+    <string name="freshness_use_today">今日食用</string>
+    <string name="freshness_tomorrow">明天</string>
+    <string name="freshness_days_left_format">剩余 %1$d 天</string>
+    <string name="freshness_arc_days_format">%1$d天</string>
+    <string name="freshness_arc_days_max">99+天</string>
+    <string name="freshness_arc_cd_expired">已过期</string>
+    <string name="freshness_arc_cd_remaining_format">新鲜度：剩余 %1$s</string>
+    <string name="freshness_arc_cd_format">新鲜度：%1$s</string>
+    <string name="swipe_release_to_consume">松开标记为已消耗</string>
+    <string name="swipe_to_consume">滑动标记为已消耗</string>
+
+    <!-- Categories -->
+    <string name="category_general">常规</string>
+    <string name="category_produce">蔬果</string>
+    <string name="category_dairy">乳制品</string>
+    <string name="category_eggs">蛋类</string>
+    <string name="category_bakery">烘焙</string>
+    <string name="category_frozen">冷冻食品</string>
+    <string name="category_grains">谷物</string>
+    <string name="category_meat">肉类</string>
+    <string name="category_seafood">海鲜</string>
+    <string name="category_canned">罐头</string>
+    <string name="category_condiments">调味品</string>
+    <string name="category_snacks">零食</string>
+    <string name="category_spices">香料</string>
+    <string name="category_beverages">饮品</string>
+    <string name="category_leftovers">剩菜</string>
+
+    <!-- Sample Pantry & Demo Bench Items -->
+    <string name="demo_barcode_whole_milk">全脂牛奶</string>
+    <string name="demo_barcode_greek_yogurt">希腊酸奶</string>
+    <string name="demo_barcode_large_eggs">大号鸡蛋</string>
+    <string name="demo_barcode_sourdough_bread">酸种面包</string>
+    <string name="demo_barcode_rolled_oats">燕麦片</string>
+    <string name="sample_item_baby_spinach">嫩菠菜</string>
+    <string name="sample_item_whole_milk">全脂牛奶</string>
+    <string name="sample_item_large_eggs">大号鸡蛋</string>
+    <string name="sample_item_sourdough_loaf">酸种面包</string>
+    <string name="sample_item_frozen_blueberries">冷冻蓝莓</string>
+    <string name="sample_item_rolled_oats">燕麦片</string>
+    <string name="haul_preset_dairy_run">乳品采购</string>
+    <string name="haul_preset_produce_bag">蔬果袋</string>
+    <string name="haul_preset_freezer_restock">冷冻补货</string>
+
+    <!-- Chef Filters -->
+    <string name="chef_filter_all">全部</string>
+    <string name="chef_filter_quick">快手 &lt;=15分钟</string>
+    <string name="chef_filter_vegetarian">素食</string>
+    <string name="chef_filter_one_pan">一锅出</string>
+
+    <!-- Theme Modes -->
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_dark">深色</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">系统默认</string>
+    <string name="settings_language_title">语言</string>
+    <string name="settings_language_change">更改</string>
+    <string name="settings_language_dialog_title">选择语言</string>
+
+    <!-- Auth Providers & Cloud Sync Status -->
+    <string name="auth_provider_offline">离线</string>
+    <string name="auth_provider_preview">预览会话</string>
+    <string name="auth_provider_google">Google</string>
+    <string name="auth_provider_email">邮箱</string>
+    <string name="sync_status_ready">就绪</string>
+    <string name="sync_status_syncing">同步中</string>
+    <string name="sync_status_synced">已同步</string>
+    <string name="sync_status_error">需要注意</string>
+    <string name="sync_status_offline_only">仅离线</string>
+
+    <!-- Billing Plans -->
+    <string name="plan_monthly_title">月度</string>
+    <string name="plan_monthly_price">$2.99 / 月</string>
+    <string name="plan_monthly_subtitle">灵活按月订阅</string>
+    <string name="plan_yearly_title">年度</string>
+    <string name="plan_yearly_price">$19.99 / 年</string>
+    <string name="plan_yearly_badge" formatted="false">立省44%</string>
+    <string name="plan_yearly_subtitle">按年计费每月仅 $1.67</string>
+    <string name="plan_lifetime_title">终身买断</string>
+    <string name="plan_lifetime_price">$39.99 一次</string>
+    <string name="plan_lifetime_badge">一次性</string>
+    <string name="plan_lifetime_subtitle">一次购买，永久拥有 ShelfMind Pro</string>
+
+    <!-- AppRoot & Pro Preview Sheet -->
+    <string name="app_engine_free">仅条形码（免费）</string>
+    <string name="pro_sheet_title">ShelfMind Pro</string>
+    <string name="pro_sheet_bullet_hud">• 双目标实时 HUD：同时识别商品条码与印刷保质期（BEST BY / EXP / MHD / BB）</string>
+    <string name="pro_sheet_bullet_batch">• 购物袋与照片批量扫描，按存放区智能估算保质期</string>
+    <string name="pro_sheet_bullet_chef">• 本地抢鲜大厨：优先消耗48小时临期食材的零浪费食谱与替代方案</string>
+    <string name="pro_sheet_bullet_receipt">• 购物小票拍照与文本批量入库</string>
+    <string name="pro_sheet_free_note">免费版始终无数量限制：永不设上限。</string>
+    <string name="pro_sheet_btn_enable">切换为 Pro 预览</string>
+    <string name="pro_sheet_btn_compare">对比方案与价格</string>
+    <string name="pro_locked_btn_preview">预览 Pro</string>
+
+    <!-- Shelf Screen -->
+    <string name="shelf_title">你的货架</string>
+    <string name="shelf_subtitle_format">已记录 %1$d 件 · 无上限 · 先进先出排序</string>
+    <string name="shelf_search_placeholder">搜索食物或分类</string>
+    <string name="shelf_stat_use_today">今日用</string>
+    <string name="shelf_stat_within_48h">48小时内</string>
+    <string name="shelf_stat_this_week">本周</string>
+    <string name="shelf_bucket_header_format">%1$s (%2$d)</string>
+    <string name="shelf_empty_first_title">安静整洁的空货架</string>
+    <string name="shelf_empty_filtered_title">没有符合筛选条件的食材</string>
+    <string name="shelf_empty_first_body">通过扫码、拍照或快速输入添加第一件食材。无需账号，不限数量。</string>
+    <string name="shelf_empty_filtered_body">请尝试清空搜索或切换存放区。</string>
+    <string name="shelf_btn_add_food">添加食物</string>
+    <string name="shelf_btn_load_sample">载入示例厨房</string>
+    <string name="shelf_btn_clear_filters">清除筛选</string>
+    <string name="shelf_item_meta_format">%1$s · %2$s</string>
+    <string name="shelf_item_meta_qty_format">%1$s · %2$s · x%3$d</string>
+    <string name="shelf_cd_consume_format">消耗 %1$s</string>
+    <string name="shelf_cd_more_format">%1$s 的更多操作</string>
+    <string name="shelf_menu_edit">编辑详情</string>
+    <string name="shelf_menu_freeze">移至冷冻 +30天</string>
+    <string name="shelf_menu_readd">重新加入补货单</string>
+    <string name="shelf_recently_finished">最近用完</string>
+    <string name="shelf_edit_title">编辑食材</string>
+    <string name="shelf_field_name">名称</string>
+    <string name="shelf_field_name_error">请输入食材名称</string>
+    <string name="shelf_btn_save_changes">保存更改</string>
+    <string name="shelf_btn_freezer_30d">冷冻 +30天</string>
+    <string name="shelf_btn_consume">已消耗</string>
+    <string name="shelf_btn_delete_item">删除食材</string>
+    <string name="shelf_expires_format">到期日 %1$s</string>
+    <string name="shelf_delta_minus_1d">-1天</string>
+    <string name="shelf_delta_plus_days_format">+%1$d天</string>
+    <string name="shelf_quantity_format">数量 %1$d</string>
+    <string name="shelf_cd_decrease_qty">减少数量</string>
+    <string name="shelf_cd_increase_qty">增加数量</string>
+
+    <!-- Shelf ViewModel Messages -->
+    <string name="shelf_snack_consumed_format">已消耗 %1$s · 已加入补货清单</string>
+    <string name="shelf_snack_restored_format">已将 %1$s 恢复到 %2$s</string>
+    <string name="shelf_snack_frozen_format">已将 %1$s 移至冷冻（+30天）</string>
+    <string name="shelf_snack_updated_format">已更新 %1$s</string>
+    <string name="shelf_snack_readded">已加入补货清单</string>
+    <string name="shelf_snack_loaded_samples_format">已载入 %1$d 件示例厨房食材</string>
+
+    <!-- Scan / Add Screen & Scanner Components -->
+    <string name="scan_title">添加食物</string>
+    <string name="scan_section_batch_receipt">批量与小票工具</string>
+    <string name="scan_section_demo_bench">无相机体验</string>
+    <string name="scan_hud_title_pro">双目标视觉 HUD</string>
+    <string name="scan_hud_title_free">条形码扫描器</string>
+    <string name="scan_hud_subtitle_pro">同时识别商品条码与包装上的 BEST BY / EXP / MHD / BB 日期。</string>
+    <string name="scan_hud_subtitle_free" formatted="false">对准商品条形码或选择标签照片。100% 离线运行。</string>
+    <string name="scan_camera_unavailable">此处无法使用相机 — 请使用相册照片或下方的演示台。</string>
+    <string name="scan_btn_close_camera">关闭相机</string>
+    <string name="scan_btn_live_camera">实时相机</string>
+    <string name="scan_btn_photo">照片</string>
+    <string name="scan_engine_footer_format">引擎：%1$s · %2$d 帧</string>
+    <string name="scan_engine_footer_locked_format">引擎：%1$s · %2$d 帧 · 双重锁定！</string>
+    <string name="scan_chip_barcode_label">条码</string>
+    <string name="scan_chip_barcode_scanning">扫描中…</string>
+    <string name="scan_chip_date_label">日期</string>
+    <string name="scan_chip_date_hunting">识别中…</string>
+    <string name="scan_chip_format">%1$s：%2$s</string>
+    <string name="scan_cd_resume_camera">恢复相机</string>
+    <string name="scan_cd_pause_camera">暂停相机</string>
+    <string name="scan_cd_torch">手电筒</string>
+    <string name="scan_demo_title">条码 / 保质期演示台</string>
+    <string name="scan_demo_subtitle">无需相机即可体验条形码与印字日期识别。</string>
+    <string name="scan_demo_barcode_chip_format">%1$s %2$s</string>
+    <string name="scan_field_barcode_number">条形码编号</string>
+    <string name="scan_btn_lookup">查询</string>
+    <string name="scan_draft_title">新食材</string>
+    <string name="scan_draft_staple_chip_format">%1$s · %2$s</string>
+    <string name="scan_cd_decrease_expiry">保质期减少一天</string>
+    <string name="scan_cd_increase_expiry">保质期增加一天</string>
+    <string name="scan_btn_save_shelf">保存到货架</string>
+    <string name="scan_batch_title">购物袋与货架批量扫描器</string>
+    <string name="scan_batch_locked_body">扫描购物照片或粘贴采购清单，每件商品自动估算对应存放区保质期。</string>
+    <string name="scan_batch_field_items">物品（用逗号或换行分隔）</string>
+    <string name="scan_batch_chip_format">%1$s · %2$d天</string>
+    <string name="scan_btn_scan_photo">扫描照片</string>
+    <string name="scan_btn_add_items_format">添加 %1$d 件</string>
+    <string name="scan_receipt_locked_title">小票批量入库</string>
+    <string name="scan_receipt_locked_body">扫描小票照片或粘贴小票文本，一键将整单采购录入库存。</string>
+    <string name="scan_receipt_title">小票入库</string>
+    <string name="scan_receipt_field_text">小票文本</string>
+    <string name="scan_btn_demo_receipt">示例小票</string>
+    <string name="scan_btn_import_items_format">导入 %1$d 件</string>
+    <string name="scan_receipt_line_format">%1$s (%2$d天)</string>
+    <string name="scan_cd_remove_item_format">移除 %1$s</string>
+
+    <!-- Scan & ProTools ViewModel Messages -->
+    <string name="scan_note_personal_memory">已从你的个人条码记忆中识别</string>
+    <string name="scan_note_staples_dict">已从内置常见食材词库中识别</string>
+    <string name="scan_note_unknown_barcode">新条码 — 命名一次后 ShelfMind 将记住它</string>
+    <string name="scan_note_parsed_date_format">已从标签读取 \"%1$s\" %2$s</string>
+    <string name="scan_note_parsed_date_default_keyword">日期</string>
+    <string name="scan_msg_open_image_failed">无法打开该图片</string>
+    <string name="scan_msg_no_barcode_or_date">照片中未检测到条码或日期</string>
+    <string name="scan_msg_name_required">请先输入名称</string>
+    <string name="scan_msg_saved_format">已将 %1$s 保存至 %2$s</string>
+    <string name="pro_msg_open_photo_failed">无法打开该照片</string>
+    <string name="pro_msg_batch_added_format">已将 %1$d 件食材添加到货架</string>
+    <string name="pro_msg_receipt_imported_format">已从小票导入 %1$d 件食材</string>
+    <string name="pro_msg_chef_empty">请先添加一些食材，大厨才能为你抢鲜搭配</string>
+    <string name="pro_msg_chef_rescued_format">已通过「%2$s」抢救 %1$d 件食材！</string>
+    <string name="pro_msg_batch_no_staples">照片中未识别出常见食材 — 请手动输入或选择预设清单</string>
+    <string name="pro_msg_batch_spotted_format">已从照片中识别出 %1$d 件食材</string>
+    <string name="pro_msg_receipt_no_lines">未找到带价格的小票行 — 请调整或粘贴小票文本</string>
+    <string name="pro_msg_receipt_parsed_format">已从小票照片解析出 %1$d 件食材</string>
+
+    <!-- Chef Screen -->
+    <string name="chef_title">抢鲜大厨</string>
+    <string name="chef_subtitle_format">有 %1$d 件食材需在48小时内抢鲜使用。食谱在本地生成，无需联网。</string>
+    <string name="chef_locked_title">本地 AI 抢鲜大厨</string>
+    <string name="chef_locked_body">优先消耗48小时临期食材的零浪费分步食谱，并附带替代食材建议。</string>
+    <string name="chef_btn_compose">生成抢鲜食谱</string>
+    <string name="chef_empty_hint">点击上方按钮，把临期食材变成美味晚餐。</string>
+    <string name="chef_prep_minutes_format">%1$d 分钟</string>
+    <string name="chef_uses_format">使用食材：%1$s</string>
+    <string name="chef_step_format">%1$d. %2$s</string>
+    <string name="chef_substitutions_title">离线厨房替代建议</string>
+    <string name="chef_substitution_bullet_format">• %1$s</string>
+    <string name="chef_btn_cooked">做好了！将所用食材标为已消耗</string>
+
+    <!-- Grocery / Restock Screen -->
+    <string name="grocery_title">补货清单</string>
+    <string name="grocery_subtitle">已消耗的食物会自动进入这里。点击「补货」即可放回货架。</string>
+    <string name="grocery_share_title">分享补货清单</string>
+    <string name="grocery_share_failed">没有可用于分享清单的应用</string>
+    <string name="grocery_restocked_format">已将 %1$s 补货到 %2$s</string>
+    <string name="grocery_btn_clear_checked">清除已勾选</string>
+    <string name="grocery_empty_title">安静空置的补货清单</string>
+    <string name="grocery_empty_body">你在货架上标记消耗的食物会自动出现在这里。</string>
+    <string name="grocery_field_add">添加到清单</string>
+    <string name="grocery_btn_add">添加</string>
+    <string name="grocery_cd_restock_format">补货 %1$s</string>
+    <string name="grocery_btn_restock">补货</string>
+
+    <!-- Auth Screen & ViewModel -->
+    <string name="auth_btn_continue_offline">继续离线使用</string>
+    <string name="auth_hero_sign_in_title">同步你的货架</string>
+    <string name="auth_hero_create_title">创建厨房账号</string>
+    <string name="auth_hero_reauth_title">验证身份</string>
+    <string name="auth_hero_sign_in_subtitle">可选登录，在多台设备间备份库存、补货清单和已学习的条码。</string>
+    <string name="auth_hero_create_subtitle">ShelfMind 始终支持离线且无数量限制。你可以随时添加云端账号。</string>
+    <string name="auth_hero_reauth_subtitle">在 ShelfMind 清除你的云端备份并删除账号前，请先验证身份。</string>
+    <string name="auth_tab_sign_in">登录</string>
+    <string name="auth_tab_create_account">创建账号</string>
+    <string name="auth_btn_google">使用 Google 继续</string>
+    <string name="auth_btn_google_reauth">使用 Google 验证</string>
+    <string name="auth_divider_or_email">或使用邮箱</string>
+    <string name="auth_field_display_name">显示名称（可选）</string>
+    <string name="auth_field_email">电子邮箱</string>
+    <string name="auth_confirm_password_for_format">确认 %1$s 的密码</string>
+    <string name="auth_field_password">密码</string>
+    <string name="auth_password_hint">至少6个字符</string>
+    <string name="auth_cd_show_password">显示密码</string>
+    <string name="auth_cd_hide_password">隐藏密码</string>
+    <string name="auth_btn_forgot_password">忘记密码？</string>
+    <string name="auth_btn_sign_in_email">邮箱登录</string>
+    <string name="auth_btn_create_account">创建账号</string>
+    <string name="auth_btn_verify_delete">验证并删除账号</string>
+    <string name="auth_btn_continue_without">不登录继续使用</string>
+    <string name="auth_btn_cancel_deletion">取消删除账号</string>
+    <string name="auth_msg_signed_in_synced">已登录并同步云端备份</string>
+    <string name="auth_msg_signed_in_retry">已登录；联网后将自动重试云端同步</string>
+    <string name="auth_msg_account_deleted">账号与云端数据已永久删除。本地库存保留离线可用。</string>
+    <string name="auth_err_invalid_email">请输入有效的电子邮箱地址。</string>
+    <string name="auth_err_empty_password">请输入密码。</string>
+    <string name="auth_err_short_password">密码至少需要6个字符。</string>
+    <string name="auth_err_google_signin">无法完成 Google 登录。</string>
+    <string name="auth_err_email_signin">无法使用邮箱登录。</string>
+    <string name="auth_err_create_account">无法创建账号。</string>
+    <string name="auth_err_reset_enter_email">请在上方输入邮箱地址，以便发送重置链接。</string>
+    <string name="auth_info_reset_sent_format">密码重置说明已发送至 %1$s。</string>
+    <string name="auth_err_reset_failed">无法发送密码重置邮件。</string>
+    <string name="auth_err_reauth_failed">验证失败，请核对后重试。</string>
+
+    <!-- Subscription Screen & ViewModel -->
+    <string name="sub_title">方案与 ShelfMind Pro</string>
+    <string name="sub_badge_pro">ShelfMind Pro</string>
+    <string name="sub_badge_free">免费方案</string>
+    <string name="sub_hero_pro_title">全部厨房智能功能已解锁</string>
+    <string name="sub_hero_free_title">免费版永久不限数量</string>
+    <string name="sub_hero_pro_body">双目标 HUD、批量扫描、抢鲜大厨和小票导入均已在本地启用。</string>
+    <string name="sub_hero_free_body">零条目上限、零广告。随时升级即可使用拍照 OCR、抢鲜大厨与批量工具。</string>
+    <string name="sub_matrix_title">免费版 vs. Pro</string>
+    <string name="sub_matrix_col_capability">功能</string>
+    <string name="sub_matrix_col_free">免费</string>
+    <string name="sub_matrix_col_pro">Pro</string>
+    <string name="sub_matrix_val_unlimited">无限制</string>
+    <string name="sub_matrix_val_included">已包含</string>
+    <string name="sub_matrix_val_barcode_only">仅条码</string>
+    <string name="sub_matrix_val_full_hud">完整 HUD</string>
+    <string name="sub_matrix_val_none">—</string>
+    <string name="sub_row_items">常温、冷藏与冷冻食材记录</string>
+    <string name="sub_row_barcodes">离线条码 + 144 种常见食材库</string>
+    <string name="sub_row_fifo">先入先出时间线、提醒与 Glance 小组件</string>
+    <string name="sub_row_backup">便携式 JSON 与 CSV 备份</string>
+    <string name="sub_row_hud">双目标实时视觉 HUD（条码+保质期）</string>
+    <string name="sub_row_batch">购物袋与照片批量扫描器</string>
+    <string name="sub_row_chef">本地抢鲜大厨（48小时餐单）</string>
+    <string name="sub_row_receipt">小票拍照与文本批量导入</string>
+    <string name="sub_choose_plan">选择方案</string>
+    <string name="sub_cta_pro_active">ShelfMind Pro 已启用</string>
+    <string name="sub_cta_preview_settings">在设置中预览 Pro</string>
+    <string name="sub_cta_continue_format">继续 %1$s · %2$s</string>
+    <string name="sub_btn_restore">恢复购买</string>
+    <string name="sub_btn_manage_play">在 Play 管理</string>
+    <string name="sub_footer_note">可随时在 Google Play 取消。所有库存记录归你所有且离线可用。</string>
+    <string name="sub_msg_already_pro">此设备已启用 ShelfMind Pro。</string>
+    <string name="sub_msg_foss_preview">FOSS 构建不包含 Play 计费。你可以在「设置 → 开发者与预览」中体验所有 Pro 工具。</string>
+    <string name="sub_msg_checkout_starting_format">正在打开 %1$s 的 Play 商店结账…</string>
+    <string name="sub_msg_checkout_soon">Google Play 结账即将上线。随时在「设置 → 开发者与预览」中测试所有 Pro 工具。</string>
+    <string name="sub_msg_restored_pro">已恢复 ShelfMind Pro 访问权限。</string>
+    <string name="sub_msg_restored_free">已检查购买记录 — 当前为免费方案。</string>
+    <string name="sub_msg_restore_failed">暂时无法验证购买记录，请重试。</string>
+    <string name="sub_msg_no_play_store">请打开 Google Play 商店 → 付款和订阅以管理方案。</string>
+
+    <!-- Settings Screen, Sections & ViewModel -->
+    <string name="settings_title">设置</string>
+    <string name="settings_foss_card_title" formatted="false">100% 离线与隐私保护 (FOSS)</string>
+    <string name="settings_foss_vault_title">本地厨房保险库</string>
+    <string name="settings_foss_vault_body">零网络权限、零 Google 服务、零追踪。可随时使用下方的 JSON 或 CSV 备份。</string>
+    <string name="settings_account_card_title">账号与云端备份</string>
+    <string name="settings_account_signed_out_title">可选免费云端备份</string>
+    <string name="settings_account_signed_out_body" formatted="false">ShelfMind 100% 离线运行。使用 Google 或邮箱登录即可跨设备同步库存。</string>
+    <string name="settings_btn_sign_in_create">登录或创建账号</string>
+    <string name="settings_sync_details_format">上次同步 %1$s · %2$d 件 · %3$s</string>
+    <string name="settings_sync_ready_format">已通过 %1$s 登录 · 点击立即同步备份货架</string>
+    <string name="settings_btn_sync_now">立即同步</string>
+    <string name="settings_btn_log_out">退出登录</string>
+    <string name="settings_btn_delete_account">删除账号</string>
+    <string name="settings_deleting_account">正在删除账号…</string>
+    <string name="settings_plan_card_title">订阅与方案</string>
+    <string name="settings_plan_pro_title">ShelfMind Pro 已启用</string>
+    <string name="settings_plan_free_title">免费方案（条目不限量）</string>
+    <string name="settings_plan_pro_body">双目标 HUD、批量扫描、抢鲜大厨与小票导入已解锁。</string>
+    <string name="settings_plan_free_body">随时升级解锁双目标视觉 HUD、抢鲜大厨与批量工具。</string>
+    <string name="settings_tier_pro">PRO</string>
+    <string name="settings_tier_free">免费</string>
+    <string name="settings_btn_manage_plan">管理方案与对比功能</string>
+    <string name="settings_prefs_card_title">应用偏好</string>
+    <string name="settings_theme_label">主题</string>
+    <string name="settings_default_zone_label">默认存放区</string>
+    <string name="settings_alerts_title">每日到期提醒</string>
+    <string name="settings_alerts_subtitle">通知快捷操作：已消耗、移至冷冻+30天、加入补货单</string>
+    <string name="settings_alert_hour_title">提醒时间</string>
+    <string name="settings_alert_hour_format">%1$d:00</string>
+    <string name="settings_warn_ahead_title">提前提醒天数</string>
+    <string name="settings_warn_ahead_format">%1$d 天</string>
+    <string name="settings_btn_test_alert">发送测试通知</string>
+    <string name="settings_dynamic_color_title">动态取色</string>
+    <string name="settings_dynamic_color_subtitle">使用壁纸配色代替自然宁静配色</string>
+    <string name="settings_haptics_title">触感反馈</string>
+    <string name="settings_haptics_subtitle">滑动与扫码锁定时的触感提示</string>
+    <string name="settings_cd_decrease_format">减少 %1$s</string>
+    <string name="settings_cd_increase_format">增加 %1$s</string>
+    <string name="settings_data_card_title">数据与隐私</string>
+    <string name="settings_data_card_subtitle">所有数据均保存在本机。可自由导出和导入。</string>
+    <string name="settings_btn_export_json">导出 JSON</string>
+    <string name="settings_btn_export_csv">导出 CSV</string>
+    <string name="settings_btn_import_backup">导入 JSON / CSV</string>
+    <string name="settings_btn_barcodes_count_format">%1$d 个条码</string>
+    <string name="settings_row_clear_cache_title">清理临时缓存</string>
+    <string name="settings_row_clear_cache_subtitle">清理缓存文件，不影响你的库存数据</string>
+    <string name="settings_row_privacy_policy">隐私政策</string>
+    <string name="settings_row_terms_of_service">服务条款</string>
+    <string name="settings_barcodes_title">个人条码记忆</string>
+    <string name="settings_barcodes_empty">暂无已学习条码。扫描任意未知商品一次并保存即可记住。</string>
+    <string name="settings_barcode_meta_format">%1$s · %2$s · %3$d天</string>
+    <string name="settings_cd_forget_format">忘记 %1$s</string>
+    <string name="settings_about_card_title">关于与分享</string>
+    <string name="settings_row_rate_title">为 ShelfMind 评分</string>
+    <string name="settings_row_rate_subtitle">帮助更多人发现零广告的厨房管理工具</string>
+    <string name="settings_row_share_title">分享 ShelfMind</string>
+    <string name="settings_row_share_subtitle">邀请家人或室友一起减少食物浪费</string>
+    <string name="settings_row_feedback_title">发送反馈</string>
+    <string name="settings_row_feedback_subtitle">反馈问题或申请添加常见食材</string>
+    <string name="settings_row_licenses_title">版本与开源许可</string>
+    <string name="settings_row_licenses_subtitle_format">v%1$s · %2$s · %3$s</string>
+    <string name="settings_dev_title">开发者与预览</string>
+    <string name="settings_dev_pro_active">预览模式：Pro 已启用</string>
+    <string name="settings_dev_free_active">预览模式：免费版</string>
+    <string name="settings_dev_cd_collapse">收起开发者预览</string>
+    <string name="settings_dev_cd_expand">展开开发者预览</string>
+    <string name="settings_dev_toggle_title">Pro 预览</string>
+    <string name="settings_dev_toggle_subtitle">测试双目标 HUD、批量扫描、抢鲜大厨与小票导入</string>
+    <string name="settings_dev_note">在 Play 计费上线前自由切换免费与 Pro 方案。</string>
+
+    <!-- Settings Dialogs & External Actions -->
+    <string name="settings_dialog_logout_title">退出 ShelfMind 登录？</string>
+    <string name="settings_dialog_logout_body">云端同步将暂停直至你重新登录。本机保存的所有食材、补货清单和条码均安全保留。</string>
+    <string name="settings_dialog_logout_confirm">退出登录</string>
+    <string name="settings_dialog_logout_dismiss">保持登录</string>
+    <string name="settings_dialog_clear_cache_title">清理临时缓存？</string>
+    <string name="settings_dialog_clear_cache_body">仅清理临时文件，不会触及你保存的食材、购物清单或条码。</string>
+    <string name="settings_dialog_clear_cache_confirm">清理缓存</string>
+    <string name="settings_dialog_delete_step1_title">删除云端账号？</string>
+    <string name="settings_dialog_delete_step1_body">删除账号将永久清除你的 ShelfMind 登录信息与云端备份。本机库存仍可继续离线使用。</string>
+    <string name="settings_dialog_delete_step1_dismiss">保留账号</string>
+    <string name="settings_dialog_delete_step2_title">确认永久删除</string>
+    <string name="settings_dialog_delete_step2_body">此操作无法撤销。与你账号关联的所有云端备份快照与偏好设置将被永久删除。</string>
+    <string name="settings_dialog_delete_step2_confirm">永久删除</string>
+    <string name="settings_msg_exported_json">已导出 JSON 备份</string>
+    <string name="settings_msg_exported_csv">已导出 CSV</string>
+    <string name="settings_msg_export_failed">无法保存导出文件</string>
+    <string name="settings_msg_read_backup_failed">无法读取该备份文件</string>
+    <string name="settings_msg_imported_format">已导入 %1$d 件食材</string>
+    <string name="settings_msg_no_browser">此设备上没有可用的浏览器或应用商店</string>
+    <string name="settings_share_text">用 ShelfMind 离线扫码追踪保质期、减少食物浪费：https://github.com/maansinghsidhu/shelf-mind</string>
+    <string name="settings_share_chooser">分享 ShelfMind</string>
+    <string name="settings_msg_no_share_app">没有可用于分享 ShelfMind 的应用</string>
+    <string name="settings_feedback_subject_format">ShelfMind 反馈 (v%1$s)</string>
+    <string name="settings_msg_no_email_app">未找到邮件应用 — 请通过 github.com/maansinghsidhu/shelf-mind 联系我们</string>
+    <string name="settings_msg_test_alert_sent">已发送交互式过期通知 — 请查看通知栏</string>
+    <string name="settings_msg_test_alert_permission">请开启通知权限以预览提醒</string>
+    <string name="settings_msg_forgot_barcode_format">已移除保存的条码 %1$s</string>
+    <string name="settings_msg_sign_in_to_sync">请先登录以跨设备同步库存</string>
+    <string name="settings_msg_cloud_up_to_date">云端备份已是最新</string>
+    <string name="settings_msg_cloud_sync_failed">当前无法完成云端同步</string>
+    <string name="settings_msg_signed_out">已退出登录。你的本地库存离线安全保存。</string>
+    <string name="settings_msg_cache_cleared_kb_format">已清理 %1$d KB 临时缓存；库存记录未受影响</string>
+    <string name="settings_msg_cache_cleared">缓存已清理；库存记录未受影响</string>
+
+    <!-- Legal Sheets -->
+    <string name="legal_privacy_title">隐私政策</string>
+    <string name="legal_privacy_effective_format">适用于 ShelfMind %1$s (%2$s)</string>
+    <string name="legal_privacy_sec1">1. 本地优先的库存数据\n你的食材、保质期、补货清单、已学习条码与偏好设置均保存在设备本地。相机画面、扫码与文字识别完全在本地完成，绝不上传第三方服务器。</string>
+    <string name="legal_privacy_sec2">2. 零广告与零追踪\nShelfMind 不包含任何广告 SDK、跨应用追踪或数据经纪商。开源 FOSS 版本已完全移除网络权限。</string>
+    <string name="legal_privacy_sec3">3. 可选云端同步（Google Play 版）\n若你在 Google Play 版本中选择使用 Google 或邮箱登录，账号将通过 ShelfMind 独立的 Identity Platform 租户（shelf-mind-vovp2）认证，并仅备份至专用数据库（shelf-mind）。仅你本人账号可读写记录。</string>
+    <string name="legal_privacy_sec4">4. 导出与永久删除账号\n你可随时在设置中以 JSON 或 CSV 导出全部数据。若有云端账号，可通过「设置 → 账号与云端备份 → 删除账号」永久删除云端数据与账号。</string>
+    <string name="legal_terms_title">服务条款</string>
+    <string name="legal_terms_subtitle">ShelfMind — 食品库存与保质期助手</string>
+    <string name="legal_terms_sec1">1. 厨房参考与食品安全\nShelfMind 提供的保质期估算、先进先出排序、OCR 日期识别与本地食谱建议仅供整理参考。食用易腐食品前请务必通过外观与气味检查，并遵守官方食品安全准则。</string>
+    <string name="legal_terms_sec2">2. 数据所有权与开源\nShelfMind 为采用 Apache License 2.0 的开源软件。你对自身库存数据拥有完全所有权，可随时导出或删除。</string>
+    <string name="legal_terms_sec3">3. 可选方案与云服务\n核心库存追踪永久免费且不限条数。Google Play 上的可选 Pro 升级及云备份遵循 Google Play 计费与退款政策。</string>
+    <string name="legal_licenses_title">开源许可</string>
+    <string name="legal_licenses_subtitle_format">ShelfMind %1$s · %2$s</string>
+    <string name="legal_licenses_body_format">• ShelfMind 应用源码 — Apache License 2.0\n• Jetpack Compose, Material 3, Room, DataStore, Glance, CameraX &amp; WorkManager — Apache 2.0\n• Kotlin Coroutines &amp; kotlinx.serialization — Apache 2.0\n• 当前视觉引擎：%1$s\n• FOSS OCR 与条码：Tesseract4Android &amp; ZXing Core — Apache 2.0\n• 字体：Newsreader &amp; Atkinson Hyperlegible — SIL Open Font License (OFL 1.1)</string>
+
+    <!-- Notifications & Glance Widget -->
+    <string name="notif_channel_name">到期提醒</string>
+    <string name="notif_channel_desc">每日提醒即将到期的食材</string>
+    <string name="notif_content_format">%1$s · %2$s</string>
+    <string name="notif_action_consumed">标记消耗</string>
+    <string name="notif_action_freeze">冷冻 +30天</string>
+    <string name="notif_action_readd">加入购物单</string>
+    <string name="notif_preview_item_name">嫩菠菜（预览）</string>
+    <string name="widget_header_title">今日 / 48小时</string>
+    <string name="widget_btn_scan">+ 扫码</string>
+    <string name="widget_count_today_suffix">\u0020今日</string>
+    <string name="widget_count_48h_suffix">\u002048小时内</string>
+    <string name="widget_next_format">下一个：%1$s · %2$s</string>
+    <string name="widget_all_fresh">货架上的食材都很新鲜。</string>
+    <string name="widget_row_format">%1$s · %2$s (%3$s)</string>
+</resources>

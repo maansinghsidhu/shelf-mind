@@ -1,0 +1,25 @@
+Arrêtez de jeter des aliments oubliés. ShelfMind est un gestionnaire serein et hors ligne pour le réfrigérateur, le congélateur et le garde-manger, conçu pour consommer vos achats à temps.
+
+Produits frais au frigo, réserves au congélateur ou basiques du placard : ShelfMind trie tout selon l'ordre d'urgence FIFO (premier entré, premier sorti) pour ne rien oublier au fond.
+
+GRATUIT POUR TOUJOURS — SANS PLAFOND D'ARTICLES
+• Articles et zones illimités : Suivez Frigo, Congélateur et Garde-manger sans limite ni mur payant.
+• Codes-barres hors ligne et mémoire locale : Scannez les codes EAN/UPC instantanément avec rappel local et base intégrée de 144 essentiels.
+• Chronologie FIFO et liste de courses : Priorités À consommer aujourd'hui, 48h et Cette semaine, avec ajout auto à la liste quand un produit est fini.
+• Maîtrise totale des données : Exportez et restaurez votre inventaire à tout moment en JSON ou CSV portable.
+
+SHELFMIND PRO (OPTIONNEL ET APERÇU INTÉGRÉ)
+• HUD vision double cible en direct : Scannez simultanément le code-barres et la date imprimée (DLC, DDM, EXP, BEST BY, MHD, BB) en RA.
+• Scanner photo et ajout par lot : Extrayez les dates de vos photos ou enregistrez toutes vos courses en quelques secondes.
+• Chef Anti-Gaspi local : Idées de repas pratiques autour des ingrédients expirant sous 48h, calculées localement sur votre téléphone.
+• Importateur de ticket de caisse : Analysez vos tickets sur l'appareil pour remplir le garde-manger sans effort.
+
+ATOUTS NATIFS ANDROID
+• Widget Glance redimensionnable : Consultez vos urgences du jour et sous 48h depuis l'écran d'accueil.
+• Actions dans les notifications : Touchez Marquer consommé, Congeler (+30j) ou Remettre sur la liste dès l'alerte.
+• Raccourcis et cible de partage : Appui long pour Scanner ou lancer le Chef Anti-Gaspi, ou partagez photos et textes vers ShelfMind.
+
+VIE PRIVÉE ET COMPTE OPTIONNEL
+• Zéro inscription imposée : Démarrez en quelques secondes sans créer de compte.
+• Synchro cloud optionnelle (Google Play) : Connectez-vous avec Google ou e-mail pour sauvegarder et supprimez votre compte à tout moment.
+• Sans pub et option 100% FOSS : Aucun SDK publicitaire, aucune télémétrie et build hors ligne sur F-Droid.

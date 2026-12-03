@@ -1,0 +1,25 @@
+Schluss mit vergessenen Lebensmitteln im Müll. ShelfMind ist ein ruhiger, offline-fähiger Vorrats-, Kühlschrank- und Gefrierfach-Tracker, damit du verbrauchst, was du kaufst.
+
+Ob frisches Gemüse im Kühlschrank, Vorräte im Gefrierfach oder Trockenware in der Speisekammer: ShelfMind sortiert alles klar nach First-In, First-Out (FIFO).
+
+FÜR IMMER KOSTENLOS — OHNE ARTIKELGRENZE
+• Unbegrenzte Artikel & Zonen: Verwalte Kühlschrank, Gefrierfach und Speisekammer ohne Paywall oder Limits.
+• Offline-Barcode & lokales Gedächtnis: Scanne EAN/UPC-Codes blitzschnell mit lokaler Erinnerung und 144-Artikel-Basisdatenbank.
+• FIFO-Zeitachse & Einkaufsliste: Prioritäten Heute verbrauchen, 48 Std. und Diese Woche sowie automatische Nachfüll-Liste.
+• Volle Datenkontrolle: Exportiere und sichere dein Inventar jederzeit als portables JSON oder CSV.
+
+SHELFMIND PRO (OPTIONAL & IN-APP-VORSCHAU)
+• Dual-Target Live-Vision-HUD: Erfasse Barcode und aufgedrucktes MHD, EXP, BEST BY oder BB gleichzeitig mit Live-AR-Rahmen.
+• Foto- & Stapel-Schnellscanner: Lies Daten aus Produktfotos aus oder erfasse den ganzen Wocheneinkauf in Sekunden.
+• Lokaler Retter-Koch: Praktische Rezeptideen für Zutaten, die in 48 Std. ablaufen – lokal auf dem Gerät berechnet.
+• Kassenbon-Importer: Werte Supermarkt-Belege direkt auf dem Smartphone aus und übernimm sie in den Vorrat.
+
+NATIVE ANDROID-FUNKTIONEN
+• Größenveränderbares Glance-Widget: Prüfe fällige Artikel direkt auf dem Startbildschirm.
+• Interaktive Benachrichtigungen: Tippe direkt auf Verbraucht, Einfrieren (+30T) oder Auf die Liste.
+• App-Shortcuts & Teilen-Ziel: Schnellzugriff per langem Drücken auf Scannen oder Retter-Koch, plus Teilen von Fotos und Text.
+
+DATENSCHUTZ & OPTIONALES KONTO
+• Keine Anmeldepflicht: Starte sofort ohne Registrierung.
+• Optionales Cloud-Backup (Google Play): Optional mit Google oder E-Mail sichern und Konto jederzeit in den Einstellungen löschen.
+• Keine Werbung & 100% FOSS-Option: Keine Werbe-SDKs, keine Telemetrie und reiner Offline-Build für F-Droid.

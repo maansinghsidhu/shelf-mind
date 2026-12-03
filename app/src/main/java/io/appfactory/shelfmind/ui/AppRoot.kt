@@ -45,12 +45,15 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.appfactory.shelfmind.AppContainer
 import io.appfactory.shelfmind.LaunchDirective
+import io.appfactory.shelfmind.R
 import io.appfactory.shelfmind.data.AppSettings
 import io.appfactory.shelfmind.platform.AppTier
 import io.appfactory.shelfmind.platform.AuthProvider
@@ -147,10 +150,11 @@ fun AppRoot(
         onSnack = showSnack,
     )
 
+    val freeEngineLabel = stringResource(R.string.app_engine_free)
     AppRootSheets(
         showPro = showPro,
         activeLegalSheet = activeLegalSheet,
-        engineName = engineName(container, pro),
+        engineName = engineName(container, pro, freeEngineLabel),
         onDismissPro = { showPro = false },
         onEnablePro = {
             settingsVm.setTier(true)
@@ -262,6 +266,7 @@ private fun AppRootScreenContent(
     onUnlockPro: () -> Unit,
     onSnack: (String, String?, (() -> Unit)?) -> Unit,
 ) {
+    val context = LocalContext.current
     when (overlayRoute) {
         AppOverlayRoute.AUTH ->
             AuthScreen(
@@ -273,7 +278,7 @@ private fun AppRootScreenContent(
                 },
                 onAccountDeleted = {
                     onSetOverlay(null)
-                    onSnack("Account and cloud data permanently deleted. Local pantry stays offline.", null, null)
+                    onSnack(context.getString(R.string.auth_msg_account_deleted), null, null)
                 },
             )
         AppOverlayRoute.SUBSCRIPTION ->
@@ -414,7 +419,7 @@ private fun ActiveTabHost(
             SettingsScreen(
                 viewModel = settingsVm,
                 tier = tier,
-                engineName = engineName(container, pro),
+                engineName = engineName(container, pro, stringResource(R.string.app_engine_free)),
                 onOpenAuth = onOpenAuth,
                 onOpenReauth = onOpenReauth,
                 onOpenSubscription = onOpenSubscription,
@@ -432,7 +437,7 @@ private fun ShelfBottomBar(selected: Int, onSelect: (Int) -> Unit) {
                 selected = selected == t.ordinal,
                 onClick = { onSelect(t.ordinal) },
                 icon = { Icon(t.icon, null) },
-                label = { Text(t.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                label = { Text(stringResource(t.labelRes), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 modifier = Modifier.heightIn(min = 48.dp),
             )
         }
@@ -447,14 +452,14 @@ private fun ShelfNavRail(selected: Int, onSelect: (Int) -> Unit) {
                 selected = selected == t.ordinal,
                 onClick = { onSelect(t.ordinal) },
                 icon = { Icon(t.icon, null) },
-                label = { Text(t.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                label = { Text(stringResource(t.labelRes), maxLines = 1, overflow = TextOverflow.Ellipsis) },
             )
         }
     }
 }
 
-private fun engineName(container: AppContainer, pro: Boolean): String =
-    if (pro) container.visionEngine.engineDisplayName else "Barcode only (Free)"
+private fun engineName(container: AppContainer, pro: Boolean, freeLabel: String): String =
+    if (pro) container.visionEngine.engineDisplayName else freeLabel
 
 @Composable
 private fun ProPreviewSheet(onEnable: () -> Unit, onComparePlans: () -> Unit, onDismiss: () -> Unit) {
@@ -467,27 +472,27 @@ private fun ProPreviewSheet(onEnable: () -> Unit, onComparePlans: () -> Unit, on
             .padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Text("ShelfMind Pro", style = MaterialTheme.typography.headlineMedium)
-        Text("• Dual-Target live HUD: barcode + stamped BEST BY / EXP / MHD / BB dates at once")
-        Text("• Grocery bag & photo batch scanner with zone shelf-life estimation")
-        Text("• On-device Rescue Chef with 48h priority recipes & substitutions")
-        Text("• Receipt-to-Pantry photo & text bulk importer")
+        Text(stringResource(R.string.pro_sheet_title), style = MaterialTheme.typography.headlineMedium)
+        Text(stringResource(R.string.pro_sheet_bullet_hud))
+        Text(stringResource(R.string.pro_sheet_bullet_batch))
+        Text(stringResource(R.string.pro_sheet_bullet_chef))
+        Text(stringResource(R.string.pro_sheet_bullet_receipt))
         Text(
-            "Free stays unlimited: zero item caps, ever.",
+            stringResource(R.string.pro_sheet_free_note),
             style = MaterialTheme.typography.hintItalic,
             color = MaterialTheme.colorScheme.primary,
         )
         Button(onClick = onEnable, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-            Text("Switch to Pro Preview")
+            Text(stringResource(R.string.pro_sheet_btn_enable))
         }
         OutlinedButton(onClick = onDismiss, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-            Text("Not now")
+            Text(stringResource(R.string.action_not_now))
         }
         TextButton(
             onClick = onComparePlans,
             modifier = Modifier.align(Alignment.CenterHorizontally).heightIn(min = 48.dp),
         ) {
-            Text("Compare plans & pricing")
+            Text(stringResource(R.string.pro_sheet_btn_compare))
         }
     }
 }

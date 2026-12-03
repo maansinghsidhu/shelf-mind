@@ -1,0 +1,495 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ShelfMind</string>
+    <string name="widget_description">Bugün ve 48 saat içinde kullanılması gereken ürünler</string>
+    <string name="shortcut_scan">Ürün tara</string>
+    <string name="shortcut_chef">Kurtarma Şefi</string>
+
+    <!-- Navigation Tabs -->
+    <string name="nav_shelf">Raf</string>
+    <string name="nav_add">Ekle</string>
+    <string name="nav_chef">Şef</string>
+    <string name="nav_restock">Liste</string>
+    <string name="nav_settings">Ayarlar</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="action_back">Geri</string>
+    <string name="action_cancel">İptal</string>
+    <string name="action_continue">Devam et</string>
+    <string name="action_delete">Sil</string>
+    <string name="action_done">Bitti</string>
+    <string name="action_not_now">Şimdi değil</string>
+    <string name="action_restore">Geri yükle</string>
+    <string name="action_undo">Geri al</string>
+    <string name="zone_all">Tümü</string>
+
+    <!-- Storage Zones -->
+    <string name="zone_fridge">Buzdolabı</string>
+    <string name="zone_freezer">Dondurucu</string>
+    <string name="zone_pantry">Kiler</string>
+
+    <!-- Freshness Buckets -->
+    <string name="bucket_use_today">Bugün Kullan &amp; Süresi Geçmiş</string>
+    <string name="bucket_next_48h">Önümüzdeki 48 Saat</string>
+    <string name="bucket_this_week">Bu Hafta</string>
+    <string name="bucket_fresh">Taze ve Stokta</string>
+
+    <!-- Freshness Labels & Arc -->
+    <string name="freshness_expired_days_ago_format">%1$d gün önce doldu</string>
+    <string name="freshness_expired_yesterday">Dün doldu</string>
+    <string name="freshness_use_today">Bugün kullan</string>
+    <string name="freshness_tomorrow">Yarın</string>
+    <string name="freshness_days_left_format">%1$d gün kaldı</string>
+    <string name="freshness_arc_days_format">%1$dg</string>
+    <string name="freshness_arc_days_max">99+g</string>
+    <string name="freshness_arc_cd_expired">Süresi doldu</string>
+    <string name="freshness_arc_cd_remaining_format">Tazelik: %1$s kaldı</string>
+    <string name="freshness_arc_cd_format">Tazelik: %1$s</string>
+    <string name="swipe_release_to_consume">Tüketmek için bırakın</string>
+    <string name="swipe_to_consume">Tüketmek için kaydırın</string>
+
+    <!-- Categories -->
+    <string name="category_general">Genel</string>
+    <string name="category_produce">Meyve &amp; Sebze</string>
+    <string name="category_dairy">Süt Ürünleri</string>
+    <string name="category_eggs">Yumurta</string>
+    <string name="category_bakery">Unlu Mamuller</string>
+    <string name="category_frozen">Dondurulmuş</string>
+    <string name="category_grains">Tahıllar</string>
+    <string name="category_meat">Et</string>
+    <string name="category_seafood">Deniz Ürünleri</string>
+    <string name="category_canned">Konserve</string>
+    <string name="category_condiments">Sos &amp; Çeşniler</string>
+    <string name="category_snacks">Atıştırmalık</string>
+    <string name="category_spices">Baharatlar</string>
+    <string name="category_beverages">İçecekler</string>
+    <string name="category_leftovers">Artan Yemekler</string>
+
+    <!-- Sample Pantry & Demo Bench Items -->
+    <string name="demo_barcode_whole_milk">Tam Yağlı Süt</string>
+    <string name="demo_barcode_greek_yogurt">Süzme Yoğurt</string>
+    <string name="demo_barcode_large_eggs">Büyük Yumurta</string>
+    <string name="demo_barcode_sourdough_bread">Ekşi Mayalı Ekmek</string>
+    <string name="demo_barcode_rolled_oats">Yulaf Ezmesi</string>
+    <string name="sample_item_baby_spinach">Bebek Ispanak</string>
+    <string name="sample_item_whole_milk">Tam Yağlı Süt</string>
+    <string name="sample_item_large_eggs">Büyük Yumurta</string>
+    <string name="sample_item_sourdough_loaf">Ekşi Mayalı Somun</string>
+    <string name="sample_item_frozen_blueberries">Donmuş Yaban Mersini</string>
+    <string name="sample_item_rolled_oats">Yulaf Ezmesi</string>
+    <string name="haul_preset_dairy_run">Süt Alışverişi</string>
+    <string name="haul_preset_produce_bag">Sebze Poşeti</string>
+    <string name="haul_preset_freezer_restock">Dondurucu Stoğu</string>
+
+    <!-- Chef Filters -->
+    <string name="chef_filter_all">Tümü</string>
+    <string name="chef_filter_quick">Hızlı &lt;=15dk</string>
+    <string name="chef_filter_vegetarian">Vejetaryen</string>
+    <string name="chef_filter_one_pan">Tek Tava</string>
+
+    <!-- Theme Modes -->
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Açık</string>
+    <string name="theme_dark">Koyu</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">Sistem Varsayılanı</string>
+    <string name="settings_language_title">Dil</string>
+    <string name="settings_language_change">Değiştir</string>
+    <string name="settings_language_dialog_title">Dil Seçin</string>
+
+    <!-- Auth Providers & Cloud Sync Status -->
+    <string name="auth_provider_offline">Çevrimdışı</string>
+    <string name="auth_provider_preview">Önizleme Oturumu</string>
+    <string name="auth_provider_google">Google</string>
+    <string name="auth_provider_email">E-posta</string>
+    <string name="sync_status_ready">Hazır</string>
+    <string name="sync_status_syncing">Eşitleniyor</string>
+    <string name="sync_status_synced">Eşitlendi</string>
+    <string name="sync_status_error">Dikkat Gerekli</string>
+    <string name="sync_status_offline_only">Yalnızca Çevrimdışı</string>
+
+    <!-- Billing Plans -->
+    <string name="plan_monthly_title">Aylık</string>
+    <string name="plan_monthly_price">$2.99 / ay</string>
+    <string name="plan_monthly_subtitle">Esnek aylık erişim</string>
+    <string name="plan_yearly_title">Yıllık</string>
+    <string name="plan_yearly_price">$19.99 / yıl</string>
+    <string name="plan_yearly_badge" formatted="false">%44 Tasarruf</string>
+    <string name="plan_yearly_subtitle">Yıllık ödemede aylık yalnızca $1.67</string>
+    <string name="plan_lifetime_title">Ömür Boyu</string>
+    <string name="plan_lifetime_price">$39.99 tek sefer</string>
+    <string name="plan_lifetime_badge">Tek seferlik</string>
+    <string name="plan_lifetime_subtitle">Bir kez öde, ShelfMind Pro\'ya sonsuza kadar sahip ol</string>
+
+    <!-- AppRoot & Pro Preview Sheet -->
+    <string name="app_engine_free">Yalnızca barkod (Ücretsiz)</string>
+    <string name="pro_sheet_title">ShelfMind Pro</string>
+    <string name="pro_sheet_bullet_hud">• Çift Hedefli Canlı HUD: barkod + basılı SKT / EXP / MHD / BB tarihlerini aynı anda okur</string>
+    <string name="pro_sheet_bullet_batch">• Bölgeye göre raf ömrü tahminiyle alışveriş poşeti ve foto toplu tarayıcı</string>
+    <string name="pro_sheet_bullet_chef">• 48 saat içinde dolacak ürünlere öncelik veren cihaz içi Kurtarma Şefi ve ikame önerileri</string>
+    <string name="pro_sheet_bullet_receipt">• Fiş fotoğrafı ve metninden kilere toplu aktarım</string>
+    <string name="pro_sheet_free_note">Ücretsiz sürüm sınırsız kalır: asla ürün sınırı yok.</string>
+    <string name="pro_sheet_btn_enable">Pro Önizlemeye Geç</string>
+    <string name="pro_sheet_btn_compare">Planları ve fiyatları karşılaştır</string>
+    <string name="pro_locked_btn_preview">Pro\'yu Önizle</string>
+
+    <!-- Shelf Screen -->
+    <string name="shelf_title">Rafınız</string>
+    <string name="shelf_subtitle_format">%1$d takip ediliyor · sınırsız · FIFO sırası</string>
+    <string name="shelf_search_placeholder">Yiyecek veya kategori ara</string>
+    <string name="shelf_stat_use_today">Bugün kullan</string>
+    <string name="shelf_stat_within_48h">48 saat içinde</string>
+    <string name="shelf_stat_this_week">Bu hafta</string>
+    <string name="shelf_bucket_header_format">%1$s (%2$d)</string>
+    <string name="shelf_empty_first_title">Sakin ve boş bir raf</string>
+    <string name="shelf_empty_filtered_title">Bu filtrelere uygun ürün yok</string>
+    <string name="shelf_empty_first_body">Barkod, fotoğraf veya hızlı girişle ilk ürününüzü ekleyin. Hesap veya limit yok.</string>
+    <string name="shelf_empty_filtered_body">Aramayı temizlemeyi veya bölge değiştirmeyi deneyin.</string>
+    <string name="shelf_btn_add_food">Yiyecek ekle</string>
+    <string name="shelf_btn_load_sample">Örnek mutfak yükle</string>
+    <string name="shelf_btn_clear_filters">Filtreleri temizle</string>
+    <string name="shelf_item_meta_format">%1$s · %2$s</string>
+    <string name="shelf_item_meta_qty_format">%1$s · %2$s · x%3$d</string>
+    <string name="shelf_cd_consume_format">%1$s tüket</string>
+    <string name="shelf_cd_more_format">%1$s için daha fazla</string>
+    <string name="shelf_menu_edit">Detayları düzenle</string>
+    <string name="shelf_menu_freeze">Dondurucuya taşı +30g</string>
+    <string name="shelf_menu_readd">Listeye tekrar ekle</string>
+    <string name="shelf_recently_finished">Son bitenler</string>
+    <string name="shelf_edit_title">Ürünü düzenle</string>
+    <string name="shelf_field_name">Ad</string>
+    <string name="shelf_field_name_error">Bu ürüne bir ad verin</string>
+    <string name="shelf_btn_save_changes">Değişiklikleri kaydet</string>
+    <string name="shelf_btn_freezer_30d">Dondurucu +30g</string>
+    <string name="shelf_btn_consume">Tüket</string>
+    <string name="shelf_btn_delete_item">Ürünü sil</string>
+    <string name="shelf_expires_format">Son tarih %1$s</string>
+    <string name="shelf_delta_minus_1d">-1g</string>
+    <string name="shelf_delta_plus_days_format">+%1$dg</string>
+    <string name="shelf_quantity_format">Miktar %1$d</string>
+    <string name="shelf_cd_decrease_qty">Miktarı azalt</string>
+    <string name="shelf_cd_increase_qty">Miktarı artır</string>
+
+    <!-- Shelf ViewModel Messages -->
+    <string name="shelf_snack_consumed_format">%1$s tüketildi · alışveriş listesine eklendi</string>
+    <string name="shelf_snack_restored_format">%1$s, %2$s bölgesine geri yüklendi</string>
+    <string name="shelf_snack_frozen_format">%1$s dondurucuya taşındı (+30g)</string>
+    <string name="shelf_snack_updated_format">%1$s güncellendi</string>
+    <string name="shelf_snack_readded">Alışveriş listesine eklendi</string>
+    <string name="shelf_snack_loaded_samples_format">%1$d örnek mutfak ürünü yüklendi</string>
+
+    <!-- Scan / Add Screen & Scanner Components -->
+    <string name="scan_title">Yiyecek ekle</string>
+    <string name="scan_section_batch_receipt">Toplu ve fiş araçları</string>
+    <string name="scan_section_demo_bench">Kamerasız deneyin</string>
+    <string name="scan_hud_title_pro">Çift Hedefli Görüş HUD</string>
+    <string name="scan_hud_title_free">Barkod Tarayıcı</string>
+    <string name="scan_hud_subtitle_pro">Ürün barkodlarını ve basılı BEST BY / EXP / MHD / BB tarihlerini aynı anda okur.</string>
+    <string name="scan_hud_subtitle_free" formatted="false">Bir ürün barkoduna doğrultun veya etiket fotoğrafı seçin. %100 çevrimdışı çalışır.</string>
+    <string name="scan_camera_unavailable">Kamera burada kullanılamıyor — galeriden fotoğraf seçin veya aşağıdaki Demo Tezgahını kullanın.</string>
+    <string name="scan_btn_close_camera">Kamerayı kapat</string>
+    <string name="scan_btn_live_camera">Canlı kamera</string>
+    <string name="scan_btn_photo">Fotoğraf</string>
+    <string name="scan_engine_footer_format">Motor: %1$s · %2$d kare</string>
+    <string name="scan_engine_footer_locked_format">Motor: %1$s · %2$d kare · Çift kilit!</string>
+    <string name="scan_chip_barcode_label">Barkod</string>
+    <string name="scan_chip_barcode_scanning">taranıyor…</string>
+    <string name="scan_chip_date_label">Tarih</string>
+    <string name="scan_chip_date_hunting">aranıyor…</string>
+    <string name="scan_chip_format">%1$s: %2$s</string>
+    <string name="scan_cd_resume_camera">Kamerayı sürdür</string>
+    <string name="scan_cd_pause_camera">Kamerayı duraklat</string>
+    <string name="scan_cd_torch">Fener</string>
+    <string name="scan_demo_title">Demo Barkod / Tarih Tezgahı</string>
+    <string name="scan_demo_subtitle">Kamerasız barkod ve basılı tarih tanımayı deneyin.</string>
+    <string name="scan_demo_barcode_chip_format">%1$s %2$s</string>
+    <string name="scan_field_barcode_number">Barkod numarası</string>
+    <string name="scan_btn_lookup">Ara</string>
+    <string name="scan_draft_title">Yeni ürün</string>
+    <string name="scan_draft_staple_chip_format">%1$s · %2$s</string>
+    <string name="scan_cd_decrease_expiry">Son tarihi bir gün azalt</string>
+    <string name="scan_cd_increase_expiry">Son tarihi bir gün artır</string>
+    <string name="scan_btn_save_shelf">Rafa kaydet</string>
+    <string name="scan_batch_title">Alışveriş poşeti ve raf toplu tarayıcısı</string>
+    <string name="scan_batch_locked_body">Alışveriş fotoğrafı tarayın veya listenizi yapıştırın. Her ürün bölgeye göre raf ömrü tahmini alır.</string>
+    <string name="scan_batch_field_items">Ürünler (virgül veya satırla ayrılmış)</string>
+    <string name="scan_batch_chip_format">%1$s · %2$dg</string>
+    <string name="scan_btn_scan_photo">Fotoğraf tara</string>
+    <string name="scan_btn_add_items_format">%1$d ürün ekle</string>
+    <string name="scan_receipt_locked_title">Fişten Kilere Aktarıcı</string>
+    <string name="scan_receipt_locked_body">Tüm alışverişinizi tek dokunuşla eklemek için fiş fotoğrafı tarayın veya metin yapıştırın.</string>
+    <string name="scan_receipt_title">Fişten Kilere</string>
+    <string name="scan_receipt_field_text">Fiş metni</string>
+    <string name="scan_btn_demo_receipt">Demo fiş</string>
+    <string name="scan_btn_import_items_format">%1$d ürünü aktar</string>
+    <string name="scan_receipt_line_format">%1$s (%2$dg)</string>
+    <string name="scan_cd_remove_item_format">%1$s kaldır</string>
+
+    <!-- Scan & ProTools ViewModel Messages -->
+    <string name="scan_note_personal_memory">Kişisel barkod hafızanızdan tanındı</string>
+    <string name="scan_note_staples_dict">Dahili temel gıda sözlüğünden tanındı</string>
+    <string name="scan_note_unknown_barcode">Yeni barkod — bir kez adlandırın, ShelfMind hatırlasın</string>
+    <string name="scan_note_parsed_date_format">Etiketten \"%1$s\" %2$s okundu</string>
+    <string name="scan_note_parsed_date_default_keyword">tarih</string>
+    <string name="scan_msg_open_image_failed">Bu görsel açılamadı</string>
+    <string name="scan_msg_no_barcode_or_date">Fotoğrafta barkod veya tarih algılanmadı</string>
+    <string name="scan_msg_name_required">Önce bir ad girin</string>
+    <string name="scan_msg_saved_format">%1$s, %2$s bölümüne kaydedildi</string>
+    <string name="pro_msg_open_photo_failed">Bu fotoğraf açılamadı</string>
+    <string name="pro_msg_batch_added_format">%1$d ürün rafa eklendi</string>
+    <string name="pro_msg_receipt_imported_format">Fişten %1$d ürün aktarıldı</string>
+    <string name="pro_msg_chef_empty">Şefin kurtarması için önce birkaç yiyecek ekleyin</string>
+    <string name="pro_msg_chef_rescued_format">%2$s ile %1$d ürün kurtarıldı!</string>
+    <string name="pro_msg_batch_no_staples">Fotoğrafta bilinen temel ürün bulunamadı — yazın veya hazır liste seçin</string>
+    <string name="pro_msg_batch_spotted_format">Fotoğrafta %1$d temel ürün bulundu</string>
+    <string name="pro_msg_receipt_no_lines">Fiyatlı fiş satırı bulunamadı — metni düzenleyin veya yapıştırın</string>
+    <string name="pro_msg_receipt_parsed_format">Fiş fotoğrafından %1$d ürün ayrıştırıldı</string>
+
+    <!-- Chef Screen -->
+    <string name="chef_title">Kurtarma Şefi</string>
+    <string name="chef_subtitle_format">48 saat içinde kurtarılması gereken %1$d ürün var. Tarifler internetsiz, cihazda hazırlanır.</string>
+    <string name="chef_locked_title">Cihaz İçi Yapay Zekalı Kurtarma Şefi</string>
+    <string name="chef_locked_body">48 saat içinde bozulacak malzemelere öncelik veren adım adım sıfır atık tarifler ve ikameler.</string>
+    <string name="chef_btn_compose">Kurtarma tarifleri oluştur</string>
+    <string name="chef_empty_hint">Yaklaşan malzemeleri akşam yemeğine dönüştürmek için yukarı dokunun.</string>
+    <string name="chef_prep_minutes_format">%1$d dk</string>
+    <string name="chef_uses_format">Kullanılanlar: %1$s</string>
+    <string name="chef_step_format">%1$d. %2$s</string>
+    <string name="chef_substitutions_title">Çevrimdışı kiler ikameleri</string>
+    <string name="chef_substitution_bullet_format">• %1$s</string>
+    <string name="chef_btn_cooked">Pişirildi! Kullanılanları tüketildi say</string>
+
+    <!-- Grocery / Restock Screen -->
+    <string name="grocery_title">Yenileme listesi</string>
+    <string name="grocery_subtitle">Tüketilen gıdalar otomatik buraya düşer. Rafa döndürmek için Yenile\'ye dokunun.</string>
+    <string name="grocery_share_title">Alışveriş listesini paylaş</string>
+    <string name="grocery_share_failed">Listeyi paylaşacak uygulama bulunamadı</string>
+    <string name="grocery_restocked_format">%1$s, %2$s rafına yenilendi</string>
+    <string name="grocery_btn_clear_checked">İşaretlileri temizle</string>
+    <string name="grocery_empty_title">Sakin ve boş bir yenileme listesi</string>
+    <string name="grocery_empty_body">Rafınızdan tükettiğiniz ürünler otomatik olarak burada görünür.</string>
+    <string name="grocery_field_add">Listeye ekle</string>
+    <string name="grocery_btn_add">Ekle</string>
+    <string name="grocery_cd_restock_format">%1$s yenile</string>
+    <string name="grocery_btn_restock">Yenile</string>
+
+    <!-- Auth Screen & ViewModel -->
+    <string name="auth_btn_continue_offline">Çevrimdışı devam et</string>
+    <string name="auth_hero_sign_in_title">Rafınızı eşit tutun</string>
+    <string name="auth_hero_create_title">Kiler hesabınızı oluşturun</string>
+    <string name="auth_hero_reauth_title">Oturumunuzu doğrulayın</string>
+    <string name="auth_hero_sign_in_subtitle">Kiler, alışveriş listesi ve öğrenilen barkodları cihazlar arasında yedeklemek için isteğe bağlı oturum açın.</string>
+    <string name="auth_hero_create_subtitle">ShelfMind her zaman çevrimdışı ve sınırsız çalışır. İstediğiniz zaman bulut hesabı ekleyin.</string>
+    <string name="auth_hero_reauth_subtitle">ShelfMind bulut yedeğinizi ve hesabınızı silmeden önce kimliğinizi doğrulayın.</string>
+    <string name="auth_tab_sign_in">Giriş yap</string>
+    <string name="auth_tab_create_account">Hesap oluştur</string>
+    <string name="auth_btn_google">Google ile devam et</string>
+    <string name="auth_btn_google_reauth">Google ile doğrula</string>
+    <string name="auth_divider_or_email">veya e-posta ile</string>
+    <string name="auth_field_display_name">Görünen ad (isteğe bağlı)</string>
+    <string name="auth_field_email">E-posta adresi</string>
+    <string name="auth_confirm_password_for_format">%1$s için parolayı onaylayın</string>
+    <string name="auth_field_password">Parola</string>
+    <string name="auth_password_hint">En az 6 karakter</string>
+    <string name="auth_cd_show_password">Parolayı göster</string>
+    <string name="auth_cd_hide_password">Parolayı gizle</string>
+    <string name="auth_btn_forgot_password">Parolamı unuttum?</string>
+    <string name="auth_btn_sign_in_email">E-posta ile giriş</string>
+    <string name="auth_btn_create_account">Hesap oluştur</string>
+    <string name="auth_btn_verify_delete">Doğrula ve hesabı sil</string>
+    <string name="auth_btn_continue_without">Hesap olmadan devam et</string>
+    <string name="auth_btn_cancel_deletion">Hesap silmeyi iptal et</string>
+    <string name="auth_msg_signed_in_synced">Giriş yapıldı ve bulut yedeği eşitlendi</string>
+    <string name="auth_msg_signed_in_retry">Giriş yapıldı; çevrimiçi olunca eşitleme tekrar denenecek</string>
+    <string name="auth_msg_account_deleted">Hesap ve bulut verileri kalıcı olarak silindi. Yerel kiler çevrimdışı kalır.</string>
+    <string name="auth_err_invalid_email">Lütfen geçerli bir e-posta adresi girin.</string>
+    <string name="auth_err_empty_password">Lütfen parolanızı girin.</string>
+    <string name="auth_err_short_password">Parola en az 6 karakter olmalıdır.</string>
+    <string name="auth_err_google_signin">Google ile giriş tamamlanamadı.</string>
+    <string name="auth_err_email_signin">E-posta ile giriş yapılamadı.</string>
+    <string name="auth_err_create_account">Hesap oluşturulamadı.</string>
+    <string name="auth_err_reset_enter_email">Sıfırlama bağlantısı gönderebilmemiz için yukarıya e-postanızı girin.</string>
+    <string name="auth_info_reset_sent_format">Parola sıfırlama talimatları %1$s adresine gönderildi.</string>
+    <string name="auth_err_reset_failed">Parola sıfırlama e-postası gönderilemedi.</string>
+    <string name="auth_err_reauth_failed">Doğrulama başarısız oldu. Lütfen kontrol edip tekrar deneyin.</string>
+
+    <!-- Subscription Screen & ViewModel -->
+    <string name="sub_title">Planlar ve ShelfMind Pro</string>
+    <string name="sub_badge_pro">ShelfMind Pro</string>
+    <string name="sub_badge_free">Ücretsiz Plan</string>
+    <string name="sub_hero_pro_title">Tüm mutfak zekası açık</string>
+    <string name="sub_hero_free_title">Ücretsiz plan sonsuza dek sınırsız</string>
+    <string name="sub_hero_pro_body">Çift HUD, Toplu Tarama, Kurtarma Şefi ve Fiş Aktarımı cihazda etkin.</string>
+    <string name="sub_hero_free_body">Ürün limiti yok, reklam yok. Kamera OCR, Kurtarma Şefi ve toplu araçlar için istediğiniz zaman yükseltin.</string>
+    <string name="sub_matrix_title">Ücretsiz vs. Pro</string>
+    <string name="sub_matrix_col_capability">Özellik</string>
+    <string name="sub_matrix_col_free">Ücretsiz</string>
+    <string name="sub_matrix_col_pro">Pro</string>
+    <string name="sub_matrix_val_unlimited">Sınırsız</string>
+    <string name="sub_matrix_val_included">Dahil</string>
+    <string name="sub_matrix_val_barcode_only">Sadece barkod</string>
+    <string name="sub_matrix_val_full_hud">Tam HUD</string>
+    <string name="sub_matrix_val_none">—</string>
+    <string name="sub_row_items">Kiler, Buzdolabı ve Dondurucu ürünleri</string>
+    <string name="sub_row_barcodes">Çevrimdışı barkod + 144 temel gıda</string>
+    <string name="sub_row_fifo">FIFO zaman çizelgesi, uyarılar ve Glance widget</string>
+    <string name="sub_row_backup">Taşınabilir JSON ve CSV yedekleme</string>
+    <string name="sub_row_hud">Çift Hedefli Canlı Görüş HUD (Barkod + SKT)</string>
+    <string name="sub_row_batch">Alışveriş poşeti ve foto toplu tarayıcı</string>
+    <string name="sub_row_chef">Cihaz içi Kurtarma Şefi (48s yemek planı)</string>
+    <string name="sub_row_receipt">Fiş fotoğrafı ve metni aktarıcı</string>
+    <string name="sub_choose_plan">Bir plan seçin</string>
+    <string name="sub_cta_pro_active">ShelfMind Pro etkin</string>
+    <string name="sub_cta_preview_settings">Ayarlar\'da Pro\'yu Önizle</string>
+    <string name="sub_cta_continue_format">%1$s ile devam et · %2$s</string>
+    <string name="sub_btn_restore">Satın alımları geri yükle</string>
+    <string name="sub_btn_manage_play">Play\'de yönet</string>
+    <string name="sub_footer_note">Google Play\'de istediğiniz zaman iptal edin. Tüm kiler kayıtlarınız çevrimdışı olarak sizde kalır.</string>
+    <string name="sub_msg_already_pro">ShelfMind Pro bu cihazda zaten etkin.</string>
+    <string name="sub_msg_foss_preview">FOSS sürümlerinde Play Faturalandırma yoktur. Tüm Pro araçlarını Ayarlar → Geliştirici ve Önizleme\'de deneyebilirsiniz.</string>
+    <string name="sub_msg_checkout_starting_format">%1$s için Play Store ödemesi başlatılıyor…</string>
+    <string name="sub_msg_checkout_soon">Google Play ödemesi yakında açılıyor. Her Pro aracını Ayarlar → Geliştirici ve Önizleme\'de test edin.</string>
+    <string name="sub_msg_restored_pro">ShelfMind Pro erişimi geri yüklendi.</string>
+    <string name="sub_msg_restored_free">Kayıtlı satın alımlar kontrol edildi — şu anda Ücretsiz Plan\'dasınız.</string>
+    <string name="sub_msg_restore_failed">Satın alımlar şu an doğrulanamıyor. Lütfen tekrar deneyin.</string>
+    <string name="sub_msg_no_play_store">Planları yönetmek için Google Play Store → Ödemeler ve abonelikler bölümünü açın.</string>
+
+    <!-- Settings Screen, Sections & ViewModel -->
+    <string name="settings_title">Ayarlar</string>
+    <string name="settings_foss_card_title" formatted="false">%100 Çevrimdışı ve Gizli (FOSS)</string>
+    <string name="settings_foss_vault_title">Cihaz içi mutfak kasası</string>
+    <string name="settings_foss_vault_body">Sıfır internet izni, sıfır Google hizmeti ve sıfır izleme. Aşağıdaki JSON veya CSV yedeklemeyi dilediğiniz zaman kullanın.</string>
+    <string name="settings_account_card_title">Hesap ve Bulut Yedekleme</string>
+    <string name="settings_account_signed_out_title">İsteğe bağlı ücretsiz bulut yedekleme</string>
+    <string name="settings_account_signed_out_body" formatted="false">ShelfMind %100 çevrimdışı çalışır. Cihazlar arasında eşitlemek için Google veya e-posta ile giriş yapın.</string>
+    <string name="settings_btn_sign_in_create">Giriş yap veya hesap oluştur</string>
+    <string name="settings_sync_details_format">Son eşitleme %1$s · %2$d ürün · %3$s</string>
+    <string name="settings_sync_ready_format">%1$s ile giriş yapıldı · Rafınızı yedeklemek için Şimdi eşitle\'ye dokunun</string>
+    <string name="settings_btn_sync_now">Şimdi eşitle</string>
+    <string name="settings_btn_log_out">Çıkış yap</string>
+    <string name="settings_btn_delete_account">Hesabı sil</string>
+    <string name="settings_deleting_account">Hesap siliniyor…</string>
+    <string name="settings_plan_card_title">Abonelik ve Plan</string>
+    <string name="settings_plan_pro_title">ShelfMind Pro etkin</string>
+    <string name="settings_plan_free_title">Ücretsiz Plan (Sınırsız Ürün)</string>
+    <string name="settings_plan_pro_body">Çift HUD, Toplu Tarayıcı, Kurtarma Şefi ve Fiş Aktarımı açık.</string>
+    <string name="settings_plan_free_body">Çift Görüş HUD, Kurtarma Şefi ve Toplu araçlar için istediğiniz zaman yükseltin.</string>
+    <string name="settings_tier_pro">PRO</string>
+    <string name="settings_tier_free">ÜCRETSİZ</string>
+    <string name="settings_btn_manage_plan">Planı yönet ve özellikleri karşılaştır</string>
+    <string name="settings_prefs_card_title">Uygulama Tercihleri</string>
+    <string name="settings_theme_label">Tema</string>
+    <string name="settings_default_zone_label">Varsayılan saklama bölgesi</string>
+    <string name="settings_alerts_title">Günlük son kullanma uyarıları</string>
+    <string name="settings_alerts_subtitle">Bildirim eylemleri: Tüketildi, Dondurucu +30g, Listeye Ekle</string>
+    <string name="settings_alert_hour_title">Uyarı saati</string>
+    <string name="settings_alert_hour_format">%1$d:00</string>
+    <string name="settings_warn_ahead_title">Önceden uyar</string>
+    <string name="settings_warn_ahead_format">%1$d gün</string>
+    <string name="settings_btn_test_alert">Önizleme bildirimi gönder</string>
+    <string name="settings_dynamic_color_title">Dinamik renk</string>
+    <string name="settings_dynamic_color_subtitle">Organic Calm yerine duvar kağıdı paletinizi kullanın</string>
+    <string name="settings_haptics_title">Dokunsal geri bildirim</string>
+    <string name="settings_haptics_subtitle">Kaydırma ve tarama kilidi titreşimleri</string>
+    <string name="settings_cd_decrease_format">%1$s azalt</string>
+    <string name="settings_cd_increase_format">%1$s artır</string>
+    <string name="settings_data_card_title">Veri ve Gizlilik</string>
+    <string name="settings_data_card_subtitle">Her şey bu cihazda kalır. Özgürce dışa ve içe aktarın.</string>
+    <string name="settings_btn_export_json">JSON Dışa Aktar</string>
+    <string name="settings_btn_export_csv">CSV Dışa Aktar</string>
+    <string name="settings_btn_import_backup">JSON / CSV İçe Aktar</string>
+    <string name="settings_btn_barcodes_count_format">%1$d barkod</string>
+    <string name="settings_row_clear_cache_title">Geçici önbelleği temizle</string>
+    <string name="settings_row_clear_cache_subtitle">Önbellek dosyalarını siler; kilerinizi korur</string>
+    <string name="settings_row_privacy_policy">Gizlilik Politikası</string>
+    <string name="settings_row_terms_of_service">Kullanım Koşulları</string>
+    <string name="settings_barcodes_title">Kişisel barkod hafızası</string>
+    <string name="settings_barcodes_empty">Henüz öğrenilen barkod yok. Bilinmeyen bir ürünü bir kez tarayıp kaydedin.</string>
+    <string name="settings_barcode_meta_format">%1$s · %2$s · %3$dg</string>
+    <string name="settings_cd_forget_format">%1$s unut</string>
+    <string name="settings_about_card_title">Hakkında ve Paylaşım</string>
+    <string name="settings_row_rate_title">ShelfMind\'ı Değerlendir</string>
+    <string name="settings_row_rate_subtitle">Başkalarının reklamsız mutfak takibini keşfetmesine yardımcı olur</string>
+    <string name="settings_row_share_title">ShelfMind\'ı Paylaş</string>
+    <string name="settings_row_share_subtitle">Ailenizi veya ev arkadaşlarınızı daha az gıda israfına davet edin</string>
+    <string name="settings_row_feedback_title">Geri bildirim gönder</string>
+    <string name="settings_row_feedback_subtitle">Sorun bildirin veya temel ürün isteyin</string>
+    <string name="settings_row_licenses_title">Sürüm ve Açık Kaynak Lisansları</string>
+    <string name="settings_row_licenses_subtitle_format">v%1$s · %2$s · %3$s</string>
+    <string name="settings_dev_title">Geliştirici ve Önizleme</string>
+    <string name="settings_dev_pro_active">Önizleme modu: Pro etkin</string>
+    <string name="settings_dev_free_active">Önizleme modu: Ücretsiz</string>
+    <string name="settings_dev_cd_collapse">Geliştirici Önizlemesini Daralt</string>
+    <string name="settings_dev_cd_expand">Geliştirici Önizlemesini Genişlet</string>
+    <string name="settings_dev_toggle_title">Pro Önizleme</string>
+    <string name="settings_dev_toggle_subtitle">Çift HUD, Toplu Tarayıcı, Kurtarma Şefi ve Fiş Aktarımını test edin</string>
+    <string name="settings_dev_note">Play Faturalandırma açılmadan önce Ücretsiz ve Pro arasında özgürce geçiş yapın.</string>
+
+    <!-- Settings Dialogs & External Actions -->
+    <string name="settings_dialog_logout_title">ShelfMind\'dan çıkış yapılsın mı?</string>
+    <string name="settings_dialog_logout_body">Tekrar giriş yapana kadar bulut eşitlemesi duraklar. Bu cihazdaki tüm kiler ürünleri, liste ve barkodlar güvende kalır.</string>
+    <string name="settings_dialog_logout_confirm">Çıkış yap</string>
+    <string name="settings_dialog_logout_dismiss">Oturum açık kalsın</string>
+    <string name="settings_dialog_clear_cache_title">Geçici önbellek temizlensin mi?</string>
+    <string name="settings_dialog_clear_cache_body">Kayıtlı kiler ürünlerinize, alışveriş listenize veya barkodlara dokunmadan geçici dosyaları temizler.</string>
+    <string name="settings_dialog_clear_cache_confirm">Önbelleği temizle</string>
+    <string name="settings_dialog_delete_step1_title">Bulut hesabı silinsin mi?</string>
+    <string name="settings_dialog_delete_step1_body">Hesabınızı silmek ShelfMind girişinizi ve eşitlenmiş bulut yedeklerinizi kalıcı olarak siler. Yerel kileriniz çevrimdışı kalır.</string>
+    <string name="settings_dialog_delete_step1_dismiss">Hesabı koru</string>
+    <string name="settings_dialog_delete_step2_title">Kalıcı silmeyi onayla</string>
+    <string name="settings_dialog_delete_step2_body">Bu işlem geri alınamaz. Hesabınıza bağlı tüm bulut yedekleri ve tercihler kalıcı olarak silinecektir.</string>
+    <string name="settings_dialog_delete_step2_confirm">Kalıcı olarak sil</string>
+    <string name="settings_msg_exported_json">JSON yedeği dışa aktarıldı</string>
+    <string name="settings_msg_exported_csv">CSV dışa aktarıldı</string>
+    <string name="settings_msg_export_failed">Dışa aktarma dosyası kaydedilemedi</string>
+    <string name="settings_msg_read_backup_failed">Bu yedek dosyası okunamadı</string>
+    <string name="settings_msg_imported_format">%1$d ürün içe aktarıldı</string>
+    <string name="settings_msg_no_browser">Bu cihazda kullanılabilir tarayıcı veya mağaza uygulaması yok</string>
+    <string name="settings_share_text">Alışverişi takip edin, son kullanma tarihlerini çevrimdışı tarayın ve ShelfMind ile daha az gıda israf edin: https://github.com/maansinghsidhu/shelf-mind</string>
+    <string name="settings_share_chooser">ShelfMind\'ı Paylaş</string>
+    <string name="settings_msg_no_share_app">ShelfMind\'ı paylaşmak için uygulama bulunamadı</string>
+    <string name="settings_feedback_subject_format">ShelfMind Geri Bildirim (v%1$s)</string>
+    <string name="settings_msg_no_email_app">E-posta uygulaması bulunamadı — bize github.com/maansinghsidhu/shelf-mind üzerinden ulaşın</string>
+    <string name="settings_msg_test_alert_sent">Etkileşimli uyarı gönderildi — bildirim panelinizi kontrol edin</string>
+    <string name="settings_msg_test_alert_permission">Uyarıları önizlemek için bildirim iznini etkinleştirin</string>
+    <string name="settings_msg_forgot_barcode_format">Kayıtlı barkod %1$s unutuldu</string>
+    <string name="settings_msg_sign_in_to_sync">Kilerinizi cihazlar arasında eşitlemek için giriş yapın</string>
+    <string name="settings_msg_cloud_up_to_date">Bulut yedeği güncel</string>
+    <string name="settings_msg_cloud_sync_failed">Bulut eşitlemesi şu anda tamamlanamadı</string>
+    <string name="settings_msg_signed_out">Çıkış yapıldı. Yerel kileriniz çevrimdışı güvende.</string>
+    <string name="settings_msg_cache_cleared_kb_format">%1$d KB geçici önbellek temizlendi; kiler kayıtlarına dokunulmadı</string>
+    <string name="settings_msg_cache_cleared">Önbellek temizlendi; kiler kayıtlarına dokunulmadı</string>
+
+    <!-- Legal Sheets -->
+    <string name="legal_privacy_title">Gizlilik Politikası</string>
+    <string name="legal_privacy_effective_format">ShelfMind %1$s (%2$s) için geçerlidir</string>
+    <string name="legal_privacy_sec1">1. Önce Yerel Kiler Verileri\nÜrünleriniz, son kullanma tarihleri, alışveriş listeniz, öğrenilen barkodlar ve tercihler cihazınızda yerel olarak saklanır. Kamera kareleri, barkod taramaları ve OCR tamamen cihaz içinde çalışır.</string>
+    <string name="legal_privacy_sec2">2. Sıfır Reklam ve Sıfır İzleyici\nShelfMind hiçbir reklam SDK\'sı, uygulamalar arası izleme veya veri komisyoncusu içermez. Açık kaynak FOSS sürümü internet iznini tamamen kaldırır.</string>
+    <string name="legal_privacy_sec3">3. İsteğe Bağlı Bulut Eşitleme (Google Play Sürümü)\nGoogle Play sürümünde Google veya e-posta ile giriş yapmayı seçerseniz hesabınız ShelfMind\'ın yalıtılmış Identity Platform kiracısı (shelf-mind-vovp2) üzerinden doğrulanır ve yalnızca özel veritabanına (shelf-mind) yedeklenir.</string>
+    <string name="legal_privacy_sec4">4. Dışa Aktarma ve Kalıcı Hesap Silme\nAyarlar\'dan tüm verileri istediğiniz zaman JSON veya CSV olarak dışa aktarabilirsiniz. Bulut hesabınız varsa Ayarlar → Hesap ve Bulut Yedekleme → Hesabı sil yolundan kalıcı olarak silebilirsiniz.</string>
+    <string name="legal_terms_title">Kullanım Koşulları</string>
+    <string name="legal_terms_subtitle">ShelfMind — Kiler ve Son Kullanma Yardımcısı</string>
+    <string name="legal_terms_sec1">1. Mutfak Rehberi ve Gıda Güvenliği\nShelfMind raf ömrü tahminleri, FIFO sıralama, OCR tarih okuma ve yerel yemek önerilerini yalnızca düzenleme yardımcısı olarak sunar. Bozulabilir gıdaları tüketmeden önce daima görsel ve koku olarak kontrol edin.</string>
+    <string name="legal_terms_sec2">2. Veri Sahipliği ve Açık Kaynak\nShelfMind, Apache License 2.0 altında açık kaynaklı bir yazılımdır. Verilerinizin tam mülkiyeti sizdedir ve istediğiniz zaman dışa aktarabilir veya silebilirsiniz.</string>
+    <string name="legal_terms_sec3">3. İsteğe Bağlı Planlar ve Bulut Hizmetleri\nTemel takip hiçbir ürün sınırı olmadan ücretsiz kalır. Google Play\'deki isteğe bağlı Pro yükseltmeleri ve bulut yedekleme, Google Play faturalandırma ve iade politikalarına tabidir.</string>
+    <string name="legal_licenses_title">Açık Kaynak Lisansları</string>
+    <string name="legal_licenses_subtitle_format">ShelfMind %1$s · %2$s</string>
+    <string name="legal_licenses_body_format">• ShelfMind Uygulama Kaynağı — Apache License 2.0\n• Jetpack Compose, Material 3, Room, DataStore, Glance, CameraX &amp; WorkManager — Apache 2.0\n• Kotlin Coroutines &amp; kotlinx.serialization — Apache 2.0\n• Etkin Görüntü Motoru: %1$s\n• FOSS OCR &amp; Barkodlar: Tesseract4Android &amp; ZXing Core — Apache 2.0\n• Yazı Tipleri: Newsreader &amp; Atkinson Hyperlegible — SIL Open Font License (OFL 1.1)</string>
+
+    <!-- Notifications & Glance Widget -->
+    <string name="notif_channel_name">Son kullanma uyarıları</string>
+    <string name="notif_channel_desc">Yakında kullanılması gereken yiyecekler için günlük hatırlatmalar</string>
+    <string name="notif_content_format">%1$s · %2$s</string>
+    <string name="notif_action_consumed">Tüketildi</string>
+    <string name="notif_action_freeze">Dondurucu +30g</string>
+    <string name="notif_action_readd">Listeye Ekle</string>
+    <string name="notif_preview_item_name">Bebek Ispanak (Önizleme)</string>
+    <string name="widget_header_title">Bugün / 48 Saat</string>
+    <string name="widget_btn_scan">+ Tara</string>
+    <string name="widget_count_today_suffix">\u0020bugün</string>
+    <string name="widget_count_48h_suffix">\u002048s içinde</string>
+    <string name="widget_next_format">Sıradaki: %1$s · %2$s</string>
+    <string name="widget_all_fresh">Rafınızdaki her şey taze.</string>
+    <string name="widget_row_format">%1$s · %2$s (%3$s)</string>
+</resources>
