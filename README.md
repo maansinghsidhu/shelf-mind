@@ -1,16 +1,19 @@
 # ShelfMind: Pantry & Expiry
 
+![ShelfMind Feature Graphic](fastlane/metadata/android/en-US/images/featureGraphic.png)
+
 **Offline pantry, fridge & freezer expiry tracker with barcode & date scan — zero ads, zero item caps, zero login wall.**
 
 > **Languages:** English | [Español](docs/i18n/README.es.md) | [Português (Brasil)](docs/i18n/README.pt-BR.md) | [Français](docs/i18n/README.fr.md) | [Deutsch](docs/i18n/README.de.md) | [Italiano](docs/i18n/README.it.md) | [日本語](docs/i18n/README.ja.md) | [한국어](docs/i18n/README.ko.md) | [简体中文](docs/i18n/README.zh-CN.md) | [हिन्दी](docs/i18n/README.hi.md) | [Bahasa Indonesia](docs/i18n/README.id.md) | [Türkçe](docs/i18n/README.tr.md) | [العربية](docs/i18n/README.ar.md)
 
+[![App Page](https://img.shields.io/badge/App%20Page-Northfield%20Software-2D6A4F?logo=googlechrome&logoColor=white)](https://maansinghsidhu.github.io/northfield-software-ltd/apps/shelf-mind.html)
 [![Google Play](https://img.shields.io/badge/Google%20Play-ShelfMind-2D6A4F?logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=io.appfactory.shelfmind)
 [![F-Droid](https://img.shields.io/badge/F--Droid-ShelfMind-1976D2?logo=fdroid&logoColor=white)](https://f-droid.org/packages/io.appfactory.shelfmind/)
 [![IzzyOnDroid](https://img.shields.io/badge/IzzyOnDroid-ShelfMind-2D6A4F?logo=android&logoColor=white)](https://apt.izzysoft.de/fdroid/index/apk/io.appfactory.shelfmind)
 [![GitHub Releases](https://img.shields.io/badge/GitHub%20Releases-FOSS%20APK-1E2A22?logo=github&logoColor=white)](https://github.com/maansinghsidhu/shelf-mind/releases)
 [![License](https://img.shields.io/badge/License-Apache%202.0-C85A32.svg)](LICENSE)
 
-ShelfMind is a native Kotlin + Jetpack Compose Android app engineered around an **Organic Calm** design identity (`io.appfactory.shelfmind`). It launches directly into your private local kitchen inventory so you can track Fridge, Freezer, and Pantry items in strict First-In, First-Out (FIFO) urgency order, scan barcodes offline, and rescue soon-to-expire ingredients before they spoil.
+ShelfMind is a native Kotlin + Jetpack Compose Android app engineered around an **Organic Calm** design identity (`io.appfactory.shelfmind`). Learn more on the [ShelfMind app page](https://maansinghsidhu.github.io/northfield-software-ltd/apps/shelf-mind.html) or download signed FOSS APKs from [GitHub Releases](https://github.com/maansinghsidhu/shelf-mind/releases). It launches directly into your private local kitchen inventory so you can track Fridge, Freezer, and Pantry items in strict First-In, First-Out (FIFO) urgency order, scan barcodes offline, and rescue soon-to-expire ingredients before they spoil.
 
 ---
 

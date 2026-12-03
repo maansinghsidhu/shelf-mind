@@ -14,6 +14,7 @@ import io.appfactory.shelfmind.platform.AccountAuthRepository
 import io.appfactory.shelfmind.platform.CloudSyncRepository
 import io.appfactory.shelfmind.platform.EntitlementRepository
 import io.appfactory.shelfmind.platform.FlavorPlatformFactory
+import io.appfactory.shelfmind.platform.InAppReviewHelper
 import io.appfactory.shelfmind.platform.LocalPreviewEntitlementRepository
 import io.appfactory.shelfmind.platform.UseTodayWidget
 import io.appfactory.shelfmind.platform.VisionEngine
@@ -74,6 +75,7 @@ class AppContainer(context: Context, inMemoryDb: Boolean = false) {
         visionInitialized = true
         FlavorPlatformFactory.createVisionEngine(appContext)
     }
+    val inAppReviewHelper: InAppReviewHelper = FlavorPlatformFactory.createInAppReviewHelper()
 
     init {
         scope.launch { catalog }
