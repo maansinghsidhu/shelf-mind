@@ -17,6 +17,7 @@ appId: io.appfactory.shelfmind
 - tapOn: "Manage plan & compare features"
 - assertVisible: "Plans & ShelfMind Pro"
 - assertVisible: "Free vs. Pro"
+- takeScreenshot: maestro-artifacts/04_plans_pro
 - tapOn: "Back"
 - scrollUntilVisible:
     element: "Developer & Preview"
@@ -28,3 +29,4 @@ appId: io.appfactory.shelfmind
 - tapOn: "Pro Preview"
 - tapOn: "Chef"
 - assertVisible: "Compose rescue recipes"
+- takeScreenshot: maestro-artifacts/05_rescue_chef

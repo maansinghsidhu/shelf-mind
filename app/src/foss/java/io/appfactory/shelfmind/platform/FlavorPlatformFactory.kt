@@ -16,4 +16,6 @@ object FlavorPlatformFactory {
     ): CloudSyncRepository = FossCloudSyncRepository()
 
     fun createVisionEngine(context: Context): VisionEngine = FossVisionEngine(context.applicationContext)
+
+    fun createInAppReviewHelper(): InAppReviewHelper = PlatformInAppReviewHelper()
 }

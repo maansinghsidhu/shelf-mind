@@ -20,4 +20,6 @@ object FlavorPlatformFactory {
 
     @Suppress("UNUSED_PARAMETER")
     fun createVisionEngine(context: Context): VisionEngine = PlayMlKitVisionEngine()
+
+    fun createInAppReviewHelper(): InAppReviewHelper = PlatformInAppReviewHelper()
 }

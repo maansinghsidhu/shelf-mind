@@ -16,5 +16,7 @@ appId: io.appfactory.shelfmind
     direction: DOWN
 - tapOn: "Load sample kitchen"
 - assertVisible: "Baby Spinach"
+- takeScreenshot: maestro-artifacts/01_shelf_populated
 - tapOn: "Settings"
 - assertVisible: "100% Offline & Private (FOSS)"
+- takeScreenshot: maestro-artifacts/02_settings

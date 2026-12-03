@@ -11,6 +11,7 @@ appId: io.appfactory.shelfmind
     visible: "Add"
     timeout: 15000
 - tapOn: "Add"
+- takeScreenshot: maestro-artifacts/03_add_scan
 - scrollUntilVisible:
     element: "Whole Milk 6463"
     direction: DOWN

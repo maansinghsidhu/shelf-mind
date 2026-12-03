@@ -518,6 +518,7 @@ internal fun AboutAndGrowthCard(
 
 @Composable
 internal fun DeveloperPreviewSection(tier: AppTier, onToggleTier: (Boolean) -> Unit) {
+    if (!BuildConfig.DEBUG && BuildConfig.FLAVOR != "foss") return
     var expanded by rememberSaveable { mutableStateOf(false) }
     val collapseCd = stringResource(R.string.settings_dev_cd_collapse)
     val expandCd = stringResource(R.string.settings_dev_cd_expand)
