@@ -396,13 +396,24 @@ object RescueChef {
                 .map { t -> t to scoreTemplate(t, chosen) }
                 .filter { (_, score) -> score > 0 }
                 .sortedByDescending { (_, score) -> score }
-                .map { (t, _) -> buildPlan(context, t, chosen, active, urgent.isNotEmpty(), windowDays) }
+                .map { (t, _) ->
+                    buildPlan(PlanContext(context, t, chosen, active, urgent.isNotEmpty(), windowDays))
+                }
                 .take(MAX_PLANS)
 
         return ranked.ifEmpty {
-            listOf(buildPlan(context, fallback, chosen, active, urgent.isNotEmpty(), windowDays))
+            listOf(buildPlan(PlanContext(context, fallback, chosen, active, urgent.isNotEmpty(), windowDays)))
         }
     }
+
+    private data class PlanContext(
+        val context: Context?,
+        val template: Template,
+        val chosen: List<PantryItem>,
+        val active: List<PantryItem>,
+        val hasUrgent: Boolean,
+        val windowDays: Int,
+    )
 
     private fun scoreTemplate(template: Template, chosen: List<PantryItem>): Int = chosen.sumOf { item ->
         val lower = item.name.lowercase()
@@ -411,14 +422,8 @@ object RescueChef {
         kwHits + catHit
     }
 
-    private fun buildPlan(
-        context: Context?,
-        template: Template,
-        chosen: List<PantryItem>,
-        active: List<PantryItem>,
-        hasUrgent: Boolean,
-        windowDays: Int,
-    ): ChefPlan {
+    private fun buildPlan(planCtx: PlanContext): ChefPlan {
+        val (context, template, chosen, active, hasUrgent, windowDays) = planCtx
         val names = chosen.map { it.name }
         val joinedNames = names.joinToString(", ")
         val pantryText = active.joinToString(" ") { it.name.lowercase() }

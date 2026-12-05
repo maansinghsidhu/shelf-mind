@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.appfactory.shelfmind.AppContainer
 import io.appfactory.shelfmind.R
+import io.appfactory.shelfmind.data.BarcodeLookup
 import io.appfactory.shelfmind.data.BarcodeSource
 import io.appfactory.shelfmind.domain.DemoBench
 import io.appfactory.shelfmind.domain.ExpiryDateParser
@@ -79,15 +80,7 @@ class ScanViewModel(
             _state.updateDraft(savedStateHandle) { s ->
                 val userTypedWhilePending = s.draft.name != nameAtStart && s.draft.name.isNotBlank()
                 val keepCurrentName = found.source == BarcodeSource.UNKNOWN || userTypedWhilePending
-                val resolvedName =
-                    if (found.source == BarcodeSource.DEMO_BENCH) {
-                        DemoBench.lookupBarcode(clean)?.nameRes?.let {
-                            LocalizedStrings.get(container.appContext, it)
-                        } ?: found.name
-                    } else {
-                        found.name
-                    }
-                val nextName = if (keepCurrentName) s.draft.name else resolvedName ?: s.draft.name
+                val nextName = if (keepCurrentName) s.draft.name else resolveBarcodeName(clean, found, s.draft.name)
                 val zone = found.zone ?: s.draft.zone
                 val days = found.shelfLifeDays ?: catalog.estimateDays(nextName, zone)
                 val note =
@@ -339,6 +332,16 @@ class ScanViewModel(
     }
 
     fun consumeMessage() = _state.update { it.copy(message = null) }
+
+    private fun resolveBarcodeName(clean: String, found: BarcodeLookup, fallbackName: String): String {
+        val localizedDemo =
+            if (found.source == BarcodeSource.DEMO_BENCH) {
+                DemoBench.lookupBarcode(clean)?.nameRes?.let { LocalizedStrings.get(container.appContext, it) }
+            } else {
+                null
+            }
+        return localizedDemo ?: found.name ?: fallbackName
+    }
 
     private companion object {
         const val MAX_QUANTITY = 99

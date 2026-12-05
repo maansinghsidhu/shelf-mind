@@ -138,42 +138,6 @@ object ExportCodec {
 
     fun groceryToCsv(entries: List<GroceryEntry>): String = entries.joinToString("\n") { esc(it.name) }
 
-    private fun esc(v: String): String = if (v.any { it in CSV_SPECIAL_CHARS }) {
-        "\"${v.replace("\"", "\"\"")}\""
-    } else {
-        v
-    }
-
-    /** Stateful RFC-4180 parser preserving quoted newlines inside fields. */
-    private fun parseCsvRecords(input: String): List<List<String>> {
-        val records = mutableListOf<List<String>>()
-        val currentRow = mutableListOf<String>()
-        val cell = StringBuilder()
-        var inQuotes = false
-        var i = 0
-        while (i < input.length) {
-            val c = input[i]
-            if (c == '"') {
-                val isEscaped = isEscapedQuote(input, i, inQuotes)
-                if (isEscaped) cell.append('"') else inQuotes = !inQuotes
-                if (isEscaped) i++
-            } else if (!inQuotes && c == ',') {
-                commitCsvCell(currentRow, cell)
-            } else if (!inQuotes && c == '\n') {
-                commitCsvCell(currentRow, cell)
-                flushCsvRow(currentRow, records)
-            } else {
-                cell.append(c)
-            }
-            i++
-        }
-        if (cell.isNotEmpty() || currentRow.isNotEmpty()) {
-            commitCsvCell(currentRow, cell)
-            flushCsvRow(currentRow, records)
-        }
-        return records
-    }
-
     private const val MIN_FIELDS = 7
     private const val CONSUMED_INDEX = 7
     private const val MAX_NAME_LEN = 160
@@ -184,6 +148,42 @@ object ExportCodec {
 }
 
 private val CSV_SPECIAL_CHARS = charArrayOf(',', '"', '\n', '\r')
+
+private fun esc(v: String): String = if (v.any { it in CSV_SPECIAL_CHARS }) {
+    "\"${v.replace("\"", "\"\"")}\""
+} else {
+    v
+}
+
+/** Stateful RFC-4180 parser preserving quoted newlines inside fields. */
+private fun parseCsvRecords(input: String): List<List<String>> {
+    val records = mutableListOf<List<String>>()
+    val currentRow = mutableListOf<String>()
+    val cell = StringBuilder()
+    var inQuotes = false
+    var i = 0
+    while (i < input.length) {
+        val c = input[i]
+        if (c == '"') {
+            val isEscaped = isEscapedQuote(input, i, inQuotes)
+            if (isEscaped) cell.append('"') else inQuotes = !inQuotes
+            if (isEscaped) i++
+        } else if (!inQuotes && c == ',') {
+            commitCsvCell(currentRow, cell)
+        } else if (!inQuotes && c == '\n') {
+            commitCsvCell(currentRow, cell)
+            flushCsvRow(currentRow, records)
+        } else {
+            cell.append(c)
+        }
+        i++
+    }
+    if (cell.isNotEmpty() || currentRow.isNotEmpty()) {
+        commitCsvCell(currentRow, cell)
+        flushCsvRow(currentRow, records)
+    }
+    return records
+}
 
 private fun isEscapedQuote(input: String, index: Int, inQuotes: Boolean): Boolean =
     inQuotes && input.getOrNull(index + 1) == '"'
