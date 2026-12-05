@@ -140,7 +140,8 @@ class ProToolsViewModel(
             } catch (ce: CancellationException) {
                 throw ce
             } catch (err: Exception) {
-                _state.update { it.copy(message = err.message ?: "Unable to add batch") }
+                val fallback = LocalizedStrings.get(container.appContext, R.string.pro_msg_batch_failed)
+                _state.update { it.copy(message = err.message ?: fallback) }
             } finally {
                 _state.update { it.copy(isSavingBatch = false) }
             }
@@ -209,7 +210,8 @@ class ProToolsViewModel(
             } catch (ce: CancellationException) {
                 throw ce
             } catch (err: Exception) {
-                _state.update { it.copy(message = err.message ?: "Unable to import receipt") }
+                val fallback = LocalizedStrings.get(container.appContext, R.string.pro_msg_receipt_failed)
+                _state.update { it.copy(message = err.message ?: fallback) }
             } finally {
                 _state.update { it.copy(isImportingReceipt = false) }
             }
@@ -221,14 +223,16 @@ class ProToolsViewModel(
         savedStateHandle[KEY_CHEF_FILTER] = filter.name
         try {
             val items = repo.activeSnapshot()
-            val plans = withContext(Dispatchers.Default) { RescueChef.suggestPlans(items, filter = filter) }
+            val localized = LocalizedStrings.localizedContext(container.appContext)
+            val plans = withContext(Dispatchers.Default) { RescueChef.suggestPlans(localized, items, filter = filter) }
             val msg =
-                if (plans.isEmpty()) LocalizedStrings.get(container.appContext, R.string.pro_msg_chef_empty) else null
+                if (plans.isEmpty()) localized.getString(R.string.pro_msg_chef_empty) else null
             _state.update { it.copy(chefFilter = filter, plans = plans, message = msg) }
         } catch (ce: CancellationException) {
             throw ce
         } catch (err: Exception) {
-            _state.update { it.copy(message = err.message ?: "Unable to suggest rescue plans") }
+            val fallback = LocalizedStrings.get(container.appContext, R.string.pro_msg_chef_failed)
+            _state.update { it.copy(message = err.message ?: fallback) }
         }
     }
 
@@ -239,9 +243,13 @@ class ProToolsViewModel(
         }
         val items = repo.activeSnapshot()
         val activeFilter = _state.value.chefFilter
-        val refreshed = withContext(Dispatchers.Default) { RescueChef.suggestPlans(items, filter = activeFilter) }
+        val localized = LocalizedStrings.localizedContext(container.appContext)
+        val refreshed =
+            withContext(Dispatchers.Default) {
+                RescueChef.suggestPlans(localized, items, filter = activeFilter)
+            }
         val msg =
-            LocalizedStrings.get(container.appContext, R.string.pro_msg_chef_rescued_format, count, plan.title)
+            localized.getString(R.string.pro_msg_chef_rescued_format, count, plan.title)
         _state.update {
             it.copy(
                 plans = refreshed,

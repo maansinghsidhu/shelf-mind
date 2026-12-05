@@ -8,17 +8,109 @@ appId: io.appfactory.shelfmind
     commands:
       - tapOn: "Wait"
 - extendedWaitUntil:
-    visible: "Settings"
+    visible: "Add"
     timeout: 15000
-- tapOn: "Settings"
+- tapOn:
+    id: "tab_scan"
+- scrollUntilVisible:
+    element: "Barcode number"
+    direction: DOWN
+- tapOn: "Barcode number"
+- inputText: "8881112223334"
+- hideKeyboard
+- tapOn: "Look up"
+- scrollUntilVisible:
+    element: "Name"
+    direction: UP
+- tapOn: "Name"
+- inputText: "Oolong Tea"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Save to shelf"
+    direction: DOWN
+- tapOn: "Save to shelf"
+- tapOn:
+    id: "tab_settings"
+- extendedWaitUntil:
+    visible: "100% Offline & Private (FOSS)"
+    timeout: 5000
+- takeScreenshot: maestro-artifacts/buttons/33_settings_top
 - scrollUntilVisible:
     element: "Manage plan & compare features"
     direction: DOWN
 - tapOn: "Manage plan & compare features"
 - assertVisible: "Plans & ShelfMind Pro"
 - assertVisible: "Free vs. Pro"
-- takeScreenshot: maestro-artifacts/04_plans_pro
+- takeScreenshot: maestro-artifacts/buttons/34_plans_comparison
+- scrollUntilVisible:
+    element: "Preview Pro in Settings"
+    direction: DOWN
+- tapOn: "Preview Pro in Settings"
+- scrollUntilVisible:
+    element: "Privacy Policy"
+    direction: DOWN
+- tapOn: "Privacy Policy"
+- assertVisible: "1. Local-First Pantry Data"
+- takeScreenshot: maestro-artifacts/buttons/35_plans_privacy_sheet
+- scrollUntilVisible:
+    element: "Done"
+    direction: DOWN
+- tapOn: "Done"
 - tapOn: "Back"
+- scrollUntilVisible:
+    element: "Dark"
+    direction: DOWN
+- tapOn: "Dark"
+- takeScreenshot: maestro-artifacts/buttons/36_settings_dark_theme
+- tapOn: "Light"
+- scrollUntilVisible:
+    element: "Pantry"
+    direction: DOWN
+- tapOn: "Pantry"
+- scrollUntilVisible:
+    element: "Decrease Alert hour"
+    direction: DOWN
+- tapOn: "Decrease Alert hour"
+- assertVisible: "8:00"
+- tapOn: "Increase Warn ahead"
+- assertVisible: "3 days"
+- takeScreenshot: maestro-artifacts/buttons/37_settings_preferences_steppers
+- scrollUntilVisible:
+    element: "Language"
+    direction: DOWN
+- tapOn: "Language"
+- assertVisible: "Choose Language"
+- takeScreenshot: maestro-artifacts/buttons/38_settings_language_dialog
+- tapOn: "Cancel"
+- scrollUntilVisible:
+    element: "1 barcodes"
+    direction: DOWN
+- tapOn: "1 barcodes"
+- assertVisible: "Personal barcode memory"
+- assertVisible: "Oolong Tea"
+- takeScreenshot: maestro-artifacts/buttons/39_settings_learned_barcodes
+- tapOn: "Forget Oolong Tea"
+- extendedWaitUntil:
+    visible: "No learned barcodes yet"
+    timeout: 5000
+- back
+- scrollUntilVisible:
+    element: "Clear temporary cache"
+    direction: DOWN
+- tapOn: "Clear temporary cache"
+- assertVisible: "Clear temporary cache?"
+- tapOn: "Clear cache"
+- takeScreenshot: maestro-artifacts/buttons/40_settings_cache_cleared
+- scrollUntilVisible:
+    element: "Version & Open-Source Licenses"
+    direction: DOWN
+- tapOn: "Version & Open-Source Licenses"
+- assertVisible: "Open-Source Licenses"
+- takeScreenshot: maestro-artifacts/buttons/41_settings_licenses_sheet
+- scrollUntilVisible:
+    element: "Done"
+    direction: DOWN
+- tapOn: "Done"
 - scrollUntilVisible:
     element: "Developer & Preview"
     direction: DOWN
@@ -27,6 +119,5 @@ appId: io.appfactory.shelfmind
     element: "Pro Preview"
     direction: DOWN
 - tapOn: "Pro Preview"
-- tapOn: "Chef"
-- assertVisible: "Compose rescue recipes"
-- takeScreenshot: maestro-artifacts/05_rescue_chef
+- assertVisible: "Preview mode: Pro active"
+- takeScreenshot: maestro-artifacts/buttons/42_settings_pro_preview_active

@@ -8,6 +8,7 @@ import androidx.lifecycle.viewModelScope
 import io.appfactory.shelfmind.AppContainer
 import io.appfactory.shelfmind.R
 import io.appfactory.shelfmind.data.BarcodeSource
+import io.appfactory.shelfmind.domain.DemoBench
 import io.appfactory.shelfmind.domain.ExpiryDateParser
 import io.appfactory.shelfmind.domain.FreshnessCalculator
 import io.appfactory.shelfmind.domain.ParsedExpiry
@@ -78,7 +79,15 @@ class ScanViewModel(
             _state.updateDraft(savedStateHandle) { s ->
                 val userTypedWhilePending = s.draft.name != nameAtStart && s.draft.name.isNotBlank()
                 val keepCurrentName = found.source == BarcodeSource.UNKNOWN || userTypedWhilePending
-                val nextName = if (keepCurrentName) s.draft.name else found.name ?: s.draft.name
+                val resolvedName =
+                    if (found.source == BarcodeSource.DEMO_BENCH) {
+                        DemoBench.lookupBarcode(clean)?.nameRes?.let {
+                            LocalizedStrings.get(container.appContext, it)
+                        } ?: found.name
+                    } else {
+                        found.name
+                    }
+                val nextName = if (keepCurrentName) s.draft.name else resolvedName ?: s.draft.name
                 val zone = found.zone ?: s.draft.zone
                 val days = found.shelfLifeDays ?: catalog.estimateDays(nextName, zone)
                 val note =
@@ -321,7 +330,8 @@ class ScanViewModel(
             } catch (ce: CancellationException) {
                 throw ce
             } catch (err: Exception) {
-                _state.update { it.copy(message = err.message ?: "Unable to save item") }
+                val fallback = LocalizedStrings.get(container.appContext, R.string.scan_msg_save_failed)
+                _state.update { it.copy(message = err.message ?: fallback) }
             } finally {
                 _state.update { it.copy(isSaving = false) }
             }

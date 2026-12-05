@@ -1,5 +1,6 @@
 package io.appfactory.shelfmind.domain
 
+import android.content.Context
 import io.appfactory.shelfmind.domain.model.BackupSnapshot
 import io.appfactory.shelfmind.domain.model.GroceryEntry
 import io.appfactory.shelfmind.domain.model.PantryItem
@@ -128,6 +129,11 @@ object ExportCodec {
     fun groceryToText(entries: List<GroceryEntry>): String = entries.joinToString("\n") { e ->
         val mark = if (e.checked) "[x]" else "[ ]"
         "$mark ${e.name} (${e.zone.label})"
+    }
+
+    fun groceryToText(context: Context, entries: List<GroceryEntry>): String = entries.joinToString("\n") { e ->
+        val mark = if (e.checked) "[x]" else "[ ]"
+        "$mark ${e.name} (${context.getString(e.zone.labelRes)})"
     }
 
     fun groceryToCsv(entries: List<GroceryEntry>): String = entries.joinToString("\n") { esc(it.name) }

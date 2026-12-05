@@ -1,11 +1,13 @@
 package io.appfactory.shelfmind.ui.screens
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.appfactory.shelfmind.AppContainer
 import io.appfactory.shelfmind.domain.ExportCodec
 import io.appfactory.shelfmind.domain.model.GroceryEntry
 import io.appfactory.shelfmind.domain.model.StorageZone
+import io.appfactory.shelfmind.platform.LocalizedStrings
 import kotlinx.coroutines.launch
 
 class GroceryViewModel(container: AppContainer) : ViewModel() {
@@ -23,5 +25,6 @@ class GroceryViewModel(container: AppContainer) : ViewModel() {
 
     fun stock(id: Long, name: String, zone: StorageZone) = viewModelScope.launch { repo.restockToShelf(id, name, zone) }
 
-    fun formatShareText(list: List<GroceryEntry>): String = ExportCodec.groceryToText(list)
+    fun formatShareText(context: Context, list: List<GroceryEntry>): String =
+        ExportCodec.groceryToText(LocalizedStrings.localizedContext(context), list)
 }
