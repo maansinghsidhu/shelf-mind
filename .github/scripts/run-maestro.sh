@@ -95,6 +95,10 @@ else
   sleep 4
 fi
 
+echo "Collecting Maestro button screenshots..."
+find . "$HOME/.maestro" -type f -name "[0-9][0-9]_*.png" ! -path "./maestro-artifacts/buttons/*" -exec cp -f {} maestro-artifacts/buttons/ \; 2>/dev/null || true
+echo "Collected $(find maestro-artifacts/buttons -maxdepth 1 -name '*.png' | wc -l) button screenshots."
+
 adb exec-out screencap -p > maestro-artifacts/final-screen.png || true
 adb shell pkill -2 screenrecord || true
 wait "$REC_PID" || true
@@ -139,14 +143,12 @@ done
 adb shell cmd locale set-app-locales "$APP_ID" --locales "" || true
 
 echo "Generating contact sheets..."
+if ! python3 -c "import PIL" 2>/dev/null; then
+  python3 -m pip install -q --break-system-packages pillow 2>/dev/null || python3 -m pip install -q pillow 2>/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq python3-pil) || true
+fi
 python3 - <<'PY'
-import glob, math, os, subprocess, sys
-
-try:
-    from PIL import Image, ImageDraw
-except ImportError:
-    subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "pillow"])
-    from PIL import Image, ImageDraw
+import glob, math, os
+from PIL import Image, ImageDraw
 
 def make_sheet(pattern, out_path, cols=4, thumb_w=360):
     files = sorted(glob.glob(pattern))

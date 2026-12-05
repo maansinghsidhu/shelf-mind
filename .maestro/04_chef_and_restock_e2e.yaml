@@ -21,7 +21,7 @@ appId: io.appfactory.shelfmind
     id: "tab_chef"
 - assertVisible: "On-device AI Rescue Chef"
 - assertVisible: "Preview Pro"
-- takeScreenshot: maestro-artifacts/buttons/25_chef_locked_free
+- takeScreenshot: 25_chef_locked_free
 - tapOn: "Preview Pro"
 - extendedWaitUntil:
     visible: "Switch to Pro Preview"
@@ -34,22 +34,22 @@ appId: io.appfactory.shelfmind
 - extendedWaitUntil:
     visible: "Cooked! Mark rescued items consumed"
     timeout: 5000
-- takeScreenshot: maestro-artifacts/buttons/26_chef_recipes_composed
+- takeScreenshot: 26_chef_recipes_composed
 - tapOn: "Quick <=15m"
 - assertVisible: "Cooked! Mark rescued items consumed"
-- takeScreenshot: maestro-artifacts/buttons/27_chef_filter_quick
+- takeScreenshot: 27_chef_filter_quick
 - scrollUntilVisible:
     element: "Cooked! Mark rescued items consumed"
     direction: DOWN
 - tapOn: "Cooked! Mark rescued items consumed"
 - extendedWaitUntil:
-    visible: "Rescued"
+    visible: "Rescued .*"
     timeout: 5000
-- takeScreenshot: maestro-artifacts/buttons/28_chef_cooked_consumed
+- takeScreenshot: 28_chef_cooked_consumed
 - tapOn:
     id: "tab_grocery"
 - assertVisible: "Restock list"
-- takeScreenshot: maestro-artifacts/buttons/29_restock_from_consumed
+- takeScreenshot: 29_restock_from_consumed
 - tapOn:
     id: "field_grocery_add"
 - inputText: "Espresso"
@@ -59,7 +59,7 @@ appId: io.appfactory.shelfmind
 - extendedWaitUntil:
     visible: "Espresso"
     timeout: 5000
-- takeScreenshot: maestro-artifacts/buttons/30_restock_added_item
+- takeScreenshot: 30_restock_added_item
 - scrollUntilVisible:
     element: "Restock Espresso"
     direction: DOWN
@@ -73,8 +73,8 @@ appId: io.appfactory.shelfmind
     element: "Espresso"
     direction: DOWN
 - assertVisible: "Espresso"
-- takeScreenshot: maestro-artifacts/buttons/31_restock_moved_to_shelf
+- takeScreenshot: 31_restock_moved_to_shelf
 - tapOn:
     id: "tab_grocery"
 - assertVisible: "Share restock list"
-- takeScreenshot: maestro-artifacts/buttons/32_restock_list_verified
+- takeScreenshot: 32_restock_list_verified

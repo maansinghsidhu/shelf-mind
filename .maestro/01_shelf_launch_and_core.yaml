@@ -11,7 +11,7 @@ appId: io.appfactory.shelfmind
     visible: "Your shelf"
     timeout: 15000
 - assertNotVisible: "Sign in with Google"
-- takeScreenshot: maestro-artifacts/buttons/01_shelf_empty
+- takeScreenshot: 01_shelf_empty
 - scrollUntilVisible:
     element: "Add food"
     direction: DOWN
@@ -20,7 +20,7 @@ appId: io.appfactory.shelfmind
     visible: "Add food"
     timeout: 5000
 - assertVisible: "Barcode Scanner"
-- takeScreenshot: maestro-artifacts/buttons/02_shelf_add_food_nav
+- takeScreenshot: 02_shelf_add_food_nav
 - tapOn:
     id: "tab_shelf"
 - scrollUntilVisible:
@@ -30,20 +30,20 @@ appId: io.appfactory.shelfmind
 - extendedWaitUntil:
     visible: "Baby Spinach"
     timeout: 5000
-- takeScreenshot: maestro-artifacts/buttons/03_shelf_sample_loaded
+- takeScreenshot: 03_shelf_sample_loaded
 - tapOn: "Use today"
-- assertVisible: "Use Today & Overdue"
-- takeScreenshot: maestro-artifacts/buttons/04_shelf_filter_use_today
+- assertVisible: "Use Today & Overdue.*"
+- takeScreenshot: 04_shelf_filter_use_today
 - tapOn: "Use today"
 - tapOn: "Pantry"
 - assertVisible: "Rolled Oats"
 - assertNotVisible: "Baby Spinach"
-- takeScreenshot: maestro-artifacts/buttons/05_shelf_filter_pantry
+- takeScreenshot: 05_shelf_filter_pantry
 - tapOn: "Search your food or category"
 - inputText: "zzzz"
 - hideKeyboard
 - assertVisible: "Nothing matches those filters"
-- takeScreenshot: maestro-artifacts/buttons/06_shelf_empty_filtered
+- takeScreenshot: 06_shelf_empty_filtered
 - scrollUntilVisible:
     element: "Clear filters"
     direction: DOWN
@@ -51,46 +51,65 @@ appId: io.appfactory.shelfmind
 - extendedWaitUntil:
     visible: "Baby Spinach"
     timeout: 5000
-- takeScreenshot: maestro-artifacts/buttons/07_shelf_filters_cleared
+- takeScreenshot: 07_shelf_filters_cleared
 - tapOn: "Baby Spinach"
 - extendedWaitUntil:
     visible: "Edit item"
     timeout: 5000
-- takeScreenshot: maestro-artifacts/buttons/08_shelf_edit_sheet
+- takeScreenshot: 08_shelf_edit_sheet
 - tapOn: "+3d"
 - tapOn: "Increase quantity"
 - tapOn: "Save changes"
 - extendedWaitUntil:
     visible: "Updated Baby Spinach"
     timeout: 5000
-- takeScreenshot: maestro-artifacts/buttons/09_shelf_item_edited
+- takeScreenshot: 09_shelf_item_edited
+- scrollUntilVisible:
+    element: "Sourdough Loaf"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "More for Baby Spinach"
+    direction: UP
 - tapOn: "More for Baby Spinach"
 - assertVisible: "Move to Freezer +30d"
 - tapOn: "Move to Freezer +30d"
 - extendedWaitUntil:
-    visible: "moved to freezer"
+    visible: ".*moved to freezer.*"
     timeout: 5000
-- takeScreenshot: maestro-artifacts/buttons/10_shelf_moved_freezer
+- takeScreenshot: 10_shelf_moved_freezer
+- extendedWaitUntil:
+    notVisible: ".*moved to freezer.*"
+    timeout: 6000
+- scrollUntilVisible:
+    element: "Consume Baby Spinach"
+    direction: DOWN
 - tapOn: "Consume Baby Spinach"
 - extendedWaitUntil:
     visible: "Undo"
     timeout: 5000
-- takeScreenshot: maestro-artifacts/buttons/11_shelf_consume_undo
+- takeScreenshot: 11_shelf_consume_undo
 - tapOn: "Undo"
 - extendedWaitUntil:
-    visible: "Baby Spinach"
+    visible: "Restored Baby Spinach.*"
     timeout: 5000
-- takeScreenshot: maestro-artifacts/buttons/12_shelf_undo_restored
+- takeScreenshot: 12_shelf_undo_restored
+- extendedWaitUntil:
+    notVisible: "Restored Baby Spinach.*"
+    timeout: 6000
 - scrollUntilVisible:
     element: "Consume Rolled Oats"
     direction: DOWN
 - tapOn: "Consume Rolled Oats"
+- extendedWaitUntil:
+    notVisible: "Undo"
+    timeout: 6000
 - scrollUntilVisible:
-    element: "Recently finished"
+    element: "Restore"
     direction: DOWN
+- assertVisible: "Recently finished"
 - assertVisible: "Restore"
 - tapOn: "Restore"
 - extendedWaitUntil:
     visible: "Restored Rolled Oats to Pantry"
     timeout: 5000
-- takeScreenshot: maestro-artifacts/buttons/13_shelf_recently_finished_restore
+- takeScreenshot: 13_shelf_recently_finished_restore

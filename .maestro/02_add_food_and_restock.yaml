@@ -13,7 +13,7 @@ appId: io.appfactory.shelfmind
 - tapOn:
     id: "tab_scan"
 - assertVisible: "Barcode Scanner"
-- takeScreenshot: maestro-artifacts/buttons/14_add_free_scanner
+- takeScreenshot: 14_add_free_scanner
 - tapOn: "Live camera"
 - runFlow:
     when:
@@ -25,7 +25,7 @@ appId: io.appfactory.shelfmind
       visible: "Allow"
     commands:
       - tapOn: "Allow"
-- takeScreenshot: maestro-artifacts/buttons/15_add_camera_hud
+- takeScreenshot: 15_add_camera_hud
 - runFlow:
     when:
       visible: "Close camera"
@@ -47,7 +47,7 @@ appId: io.appfactory.shelfmind
 - assertVisible: "Expires 2027-03-16"
 - tapOn: "Increase quantity"
 - assertVisible: "Quantity 2"
-- takeScreenshot: maestro-artifacts/buttons/16_add_demo_barcode_expiry
+- takeScreenshot: 16_add_demo_barcode_expiry
 - scrollUntilVisible:
     element: "Save to shelf"
     direction: DOWN
@@ -57,7 +57,7 @@ appId: io.appfactory.shelfmind
 - extendedWaitUntil:
     visible: "Whole Milk"
     timeout: 5000
-- takeScreenshot: maestro-artifacts/buttons/17_add_saved_to_shelf
+- takeScreenshot: 17_add_saved_to_shelf
 - tapOn:
     id: "tab_scan"
 - scrollUntilVisible:
@@ -78,9 +78,9 @@ appId: io.appfactory.shelfmind
     direction: DOWN
 - tapOn: "Save to shelf"
 - extendedWaitUntil:
-    visible: "Saved Matcha Tea"
+    visible: "Saved Matcha Tea.*"
     timeout: 5000
-- takeScreenshot: maestro-artifacts/buttons/18_add_unknown_barcode_learned
+- takeScreenshot: 18_add_unknown_barcode_learned
 - scrollUntilVisible:
     element: "Preview Pro"
     direction: DOWN
@@ -88,29 +88,35 @@ appId: io.appfactory.shelfmind
 - extendedWaitUntil:
     visible: "Switch to Pro Preview"
     timeout: 5000
-- takeScreenshot: maestro-artifacts/buttons/19_pro_preview_sheet
+- takeScreenshot: 19_pro_preview_sheet
 - tapOn: "Switch to Pro Preview"
 - scrollUntilVisible:
     element: "Dual-Target Vision HUD"
     direction: UP
 - assertVisible: "Dual-Target Vision HUD"
-- takeScreenshot: maestro-artifacts/buttons/20_add_pro_unlocked
+- takeScreenshot: 20_add_pro_unlocked
 - scrollUntilVisible:
     element: "Dairy Run"
     direction: DOWN
 - tapOn: "Dairy Run"
+- scrollUntilVisible:
+    element: "Add 4 items"
+    direction: DOWN
 - assertVisible: "Add 4 items"
+- scrollUntilVisible:
+    element: "Whole Milk · 7d"
+    direction: UP
 - tapOn: "Whole Milk · 7d"
-- assertVisible: "Add 3 items"
-- takeScreenshot: maestro-artifacts/buttons/21_add_batch_candidates
 - scrollUntilVisible:
     element: "Add 3 items"
     direction: DOWN
+- assertVisible: "Add 3 items"
+- takeScreenshot: 21_add_batch_candidates
 - tapOn: "Add 3 items"
 - extendedWaitUntil:
-    visible: "Added 3"
+    visible: "Added 3.*"
     timeout: 5000
-- takeScreenshot: maestro-artifacts/buttons/22_add_batch_saved
+- takeScreenshot: 22_add_batch_saved
 - scrollUntilVisible:
     element: "Demo receipt"
     direction: DOWN
@@ -119,9 +125,9 @@ appId: io.appfactory.shelfmind
     element: "Import 7 items"
     direction: DOWN
 - assertVisible: "Import 7 items"
-- takeScreenshot: maestro-artifacts/buttons/23_add_receipt_parsed
+- takeScreenshot: 23_add_receipt_parsed
 - tapOn: "Import 7 items"
 - extendedWaitUntil:
-    visible: "Imported 7"
+    visible: "Imported 7.*"
     timeout: 5000
-- takeScreenshot: maestro-artifacts/buttons/24_add_receipt_imported
+- takeScreenshot: 24_add_receipt_imported
