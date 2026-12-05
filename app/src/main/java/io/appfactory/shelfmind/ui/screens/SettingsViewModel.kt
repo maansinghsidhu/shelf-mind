@@ -129,37 +129,6 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
         }
     }
 
-    private suspend fun readBackupText(appContext: Context, uri: Uri): String? = try {
-        withContext(Dispatchers.IO) {
-            appContext.contentResolver.openInputStream(uri)?.use { input ->
-                val out = ByteArrayOutputStream()
-                val buffer = ByteArray(IO_BUFFER_BYTES)
-                var total = 0
-                var overflow = false
-                while (!overflow) {
-                    val read = input.read(buffer)
-                    if (read < 0) break
-                    total += read
-                    if (total > MAX_IMPORT_BYTES) {
-                        overflow = true
-                    } else {
-                        out.write(buffer, 0, read)
-                    }
-                }
-                if (overflow) null else out.toString(Charsets.UTF_8.name())
-            }
-        }
-    } catch (ce: CancellationException) {
-        throw ce
-    } catch (_: Exception) {
-        null
-    }
-
-    private companion object {
-        const val IO_BUFFER_BYTES = 8_192
-        const val MAX_IMPORT_BYTES = 8 * 1024 * 1024
-    }
-
     fun sendTestAlert() = viewModelScope.launch {
         val items = container.repository.activeSnapshot()
         val posted = NotificationHelper.postPreviewAlert(container.appContext, items)
@@ -294,4 +263,33 @@ private suspend fun executeCacheClear(container: AppContainer, messageFlow: Muta
         } else {
             localized.getString(R.string.settings_msg_cache_cleared)
         }
+}
+
+private const val IO_BUFFER_BYTES = 8_192
+private const val MAX_IMPORT_BYTES = 8 * 1024 * 1024
+
+private suspend fun readBackupText(appContext: Context, uri: Uri): String? = try {
+    withContext(Dispatchers.IO) {
+        appContext.contentResolver.openInputStream(uri)?.use { input ->
+            val out = ByteArrayOutputStream()
+            val buffer = ByteArray(IO_BUFFER_BYTES)
+            var total = 0
+            var overflow = false
+            while (!overflow) {
+                val read = input.read(buffer)
+                if (read < 0) break
+                total += read
+                if (total > MAX_IMPORT_BYTES) {
+                    overflow = true
+                } else {
+                    out.write(buffer, 0, read)
+                }
+            }
+            if (overflow) null else out.toString(Charsets.UTF_8.name())
+        }
+    }
+} catch (ce: CancellationException) {
+    throw ce
+} catch (_: Exception) {
+    null
 }
