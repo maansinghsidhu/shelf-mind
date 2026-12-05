@@ -480,11 +480,7 @@ private fun DataAndPrivacyCard(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun DataBackupButtonsRow(
-    learnedCount: Int,
-    viewModel: SettingsViewModel,
-    onOpenBarcodes: () -> Unit,
-) {
+private fun DataBackupButtonsRow(learnedCount: Int, viewModel: SettingsViewModel, onOpenBarcodes: () -> Unit) {
     val context = LocalContext.current
     val exportJson =
         rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
