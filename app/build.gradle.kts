@@ -45,6 +45,7 @@ android {
         }
         create("play") {
             dimension = "distribution"
+            applicationId = "com.shelfmind"
             val googleWebClientId = (project.findProperty("GOOGLE_WEB_CLIENT_ID") as String?) ?: ""
             buildConfigField(
                 "String",
