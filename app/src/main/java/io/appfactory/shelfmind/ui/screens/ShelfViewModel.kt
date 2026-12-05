@@ -43,6 +43,8 @@ data class ShelfSnackEvent(val text: String, val undoItemId: Long? = null)
 
 enum class ShelfItemAction { READD_GROCERY, DELETE }
 
+// Public ViewModel surface covering zone/bucket filters, item CRUD actions, and editor draft restoration.
+@Suppress("TooManyFunctions")
 class ShelfViewModel(container: AppContainer, private val savedStateHandle: SavedStateHandle = SavedStateHandle()) :
     ViewModel() {
     private val appContext = container.appContext
@@ -220,15 +222,19 @@ class ShelfViewModel(container: AppContainer, private val savedStateHandle: Save
         }
 
         fun restoreEditorDraft(handle: SavedStateHandle): ShelfEditorDraft? {
-            val id = handle.get<Long>(KEY_EDIT_ID) ?: return null
-            val name = handle.get<String>(KEY_EDIT_NAME) ?: return null
-            val zone =
-                handle.get<String>(KEY_EDIT_ZONE)
-                    ?.let { raw -> StorageZone.entries.firstOrNull { it.name == raw } }
-                    ?: StorageZone.FRIDGE
-            val qty = (handle.get<Int>(KEY_EDIT_QTY) ?: 1).coerceIn(1, 99)
-            val expires = handle.get<Long>(KEY_EDIT_EXPIRES) ?: FreshnessCalculator.today()
-            return ShelfEditorDraft(id, name, zone, qty, expires)
+            val id = handle.get<Long>(KEY_EDIT_ID)
+            val name = handle.get<String>(KEY_EDIT_NAME)
+            return if (id != null && name != null) {
+                val zone =
+                    handle.get<String>(KEY_EDIT_ZONE)
+                        ?.let { raw -> StorageZone.entries.firstOrNull { it.name == raw } }
+                        ?: StorageZone.FRIDGE
+                val qty = (handle.get<Int>(KEY_EDIT_QTY) ?: 1).coerceIn(1, 99)
+                val expires = handle.get<Long>(KEY_EDIT_EXPIRES) ?: FreshnessCalculator.today()
+                ShelfEditorDraft(id, name, zone, qty, expires)
+            } else {
+                null
+            }
         }
     }
 }

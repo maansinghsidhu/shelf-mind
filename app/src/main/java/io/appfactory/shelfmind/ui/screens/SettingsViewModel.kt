@@ -117,31 +117,7 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
         val appContext = context.applicationContext
         viewModelScope.launch {
             val localized = LocalizedStrings.localizedContext(appContext)
-            val text =
-                try {
-                    withContext(Dispatchers.IO) {
-                        val stream =
-                            appContext.contentResolver.openInputStream(uri)
-                                ?: throw IOException("Unable to open input stream")
-                        stream.use { input ->
-                            val out = ByteArrayOutputStream()
-                            val buffer = ByteArray(IO_BUFFER_BYTES)
-                            var total = 0
-                            while (true) {
-                                val read = input.read(buffer)
-                                if (read < 0) break
-                                total += read
-                                if (total > MAX_IMPORT_BYTES) throw IOException("Backup exceeds 8 MiB limit")
-                                out.write(buffer, 0, read)
-                            }
-                            out.toString(Charsets.UTF_8.name())
-                        }
-                    }
-                } catch (ce: CancellationException) {
-                    throw ce
-                } catch (_: Exception) {
-                    null
-                }
+            val text = readBackupText(appContext, uri)
             if (text == null) {
                 _message.value = localized.getString(R.string.settings_msg_read_backup_failed)
             } else {
@@ -151,6 +127,32 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
                 _message.value = performBackupImport(container, text, isCsv)
             }
         }
+    }
+
+    private suspend fun readBackupText(appContext: Context, uri: Uri): String? = try {
+        withContext(Dispatchers.IO) {
+            appContext.contentResolver.openInputStream(uri)?.use { input ->
+                val out = ByteArrayOutputStream()
+                val buffer = ByteArray(IO_BUFFER_BYTES)
+                var total = 0
+                var overflow = false
+                while (!overflow) {
+                    val read = input.read(buffer)
+                    if (read < 0) break
+                    total += read
+                    if (total > MAX_IMPORT_BYTES) {
+                        overflow = true
+                    } else {
+                        out.write(buffer, 0, read)
+                    }
+                }
+                if (overflow) null else out.toString(Charsets.UTF_8.name())
+            }
+        }
+    } catch (ce: CancellationException) {
+        throw ce
+    } catch (_: Exception) {
+        null
     }
 
     private companion object {

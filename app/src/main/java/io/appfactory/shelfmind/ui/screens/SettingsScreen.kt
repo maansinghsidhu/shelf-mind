@@ -280,7 +280,6 @@ private fun SettingsBodyList(
                 onAskClearCache = onAskClearCache,
                 onOpenPrivacy = { onOpenLegalSheet(SettingsLegalSheet.PRIVACY_POLICY) },
                 onOpenTerms = { onOpenLegalSheet(SettingsLegalSheet.TERMS_OF_SERVICE) },
-                onSnack = onSnack,
             )
         }
         item {
@@ -447,7 +446,6 @@ private fun DataAndPrivacyCard(
     onAskClearCache: () -> Unit,
     onOpenPrivacy: () -> Unit,
     onOpenTerms: () -> Unit,
-    onSnack: (String) -> Unit,
 ) {
     SettingsCard(stringResource(R.string.settings_data_card_title)) {
         Text(
@@ -459,7 +457,6 @@ private fun DataAndPrivacyCard(
             learnedCount = learnedCount,
             viewModel = viewModel,
             onOpenBarcodes = onOpenBarcodes,
-            onSnack = onSnack,
         )
         HorizontalDivider(Modifier.padding(vertical = 4.dp))
         ActionListRow(
@@ -487,7 +484,6 @@ private fun DataBackupButtonsRow(
     learnedCount: Int,
     viewModel: SettingsViewModel,
     onOpenBarcodes: () -> Unit,
-    onSnack: (String) -> Unit,
 ) {
     val context = LocalContext.current
     val exportJson =
