@@ -18,6 +18,14 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
+data class ShelfEditorDraft(
+    val itemId: Long,
+    val name: String,
+    val zone: StorageZone,
+    val quantity: Int,
+    val expiresDay: Long,
+)
+
 data class ShelfUiState(
     val items: List<PantryItem> = emptyList(),
     val recentlyConsumed: List<PantryItem> = emptyList(),
@@ -28,6 +36,7 @@ data class ShelfUiState(
     val zoneFilter: StorageZone? = null,
     val bucketFilter: FreshnessBucket? = null,
     val query: String = "",
+    val editingDraft: ShelfEditorDraft? = null,
 )
 
 data class ShelfSnackEvent(val text: String, val undoItemId: Long? = null)
@@ -42,9 +51,10 @@ class ShelfViewModel(container: AppContainer, private val savedStateHandle: Save
     private val zoneFilterName = savedStateHandle.getStateFlow<String?>(KEY_ZONE, null)
     private val bucketFilterName = savedStateHandle.getStateFlow<String?>(KEY_BUCKET, null)
     private val query = savedStateHandle.getStateFlow(KEY_QUERY, "")
+    private val editingDraftFlow = MutableStateFlow(restoreEditorDraft(savedStateHandle))
     val snackEvent = MutableStateFlow<ShelfSnackEvent?>(null)
 
-    val state: StateFlow<ShelfUiState> =
+    private val listState =
         combine(
             repo.activeItems,
             repo.recentlyConsumed,
@@ -84,7 +94,29 @@ class ShelfViewModel(container: AppContainer, private val savedStateHandle: Save
                 bucketFilter = bucket,
                 query = q,
             )
+        }
+
+    val state: StateFlow<ShelfUiState> =
+        combine(listState, editingDraftFlow) { base, draft ->
+            base.copy(editingDraft = draft)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), ShelfUiState())
+
+    fun startEditing(item: PantryItem) {
+        updateEditorDraft(
+            ShelfEditorDraft(
+                itemId = item.id,
+                name = item.name,
+                zone = item.zone,
+                quantity = item.quantity,
+                expiresDay = item.expiresDay,
+            ),
+        )
+    }
+
+    fun updateEditorDraft(draft: ShelfEditorDraft?) {
+        editingDraftFlow.value = draft
+        saveEditorDraft(savedStateHandle, draft)
+    }
 
     fun setZone(zone: StorageZone?) {
         savedStateHandle[KEY_ZONE] = zone?.name
@@ -165,5 +197,38 @@ class ShelfViewModel(container: AppContainer, private val savedStateHandle: Save
         const val KEY_ZONE = "shelf_zone"
         const val KEY_BUCKET = "shelf_bucket"
         const val KEY_QUERY = "shelf_query"
+        const val KEY_EDIT_ID = "shelf_edit_id"
+        const val KEY_EDIT_NAME = "shelf_edit_name"
+        const val KEY_EDIT_ZONE = "shelf_edit_zone"
+        const val KEY_EDIT_QTY = "shelf_edit_qty"
+        const val KEY_EDIT_EXPIRES = "shelf_edit_expires"
+
+        fun saveEditorDraft(handle: SavedStateHandle, draft: ShelfEditorDraft?) {
+            if (draft == null) {
+                handle.remove<Long>(KEY_EDIT_ID)
+                handle.remove<String>(KEY_EDIT_NAME)
+                handle.remove<String>(KEY_EDIT_ZONE)
+                handle.remove<Int>(KEY_EDIT_QTY)
+                handle.remove<Long>(KEY_EDIT_EXPIRES)
+            } else {
+                handle[KEY_EDIT_ID] = draft.itemId
+                handle[KEY_EDIT_NAME] = draft.name.take(160)
+                handle[KEY_EDIT_ZONE] = draft.zone.name
+                handle[KEY_EDIT_QTY] = draft.quantity
+                handle[KEY_EDIT_EXPIRES] = draft.expiresDay
+            }
+        }
+
+        fun restoreEditorDraft(handle: SavedStateHandle): ShelfEditorDraft? {
+            val id = handle.get<Long>(KEY_EDIT_ID) ?: return null
+            val name = handle.get<String>(KEY_EDIT_NAME) ?: return null
+            val zone =
+                handle.get<String>(KEY_EDIT_ZONE)
+                    ?.let { raw -> StorageZone.entries.firstOrNull { it.name == raw } }
+                    ?: StorageZone.FRIDGE
+            val qty = (handle.get<Int>(KEY_EDIT_QTY) ?: 1).coerceIn(1, 99)
+            val expires = handle.get<Long>(KEY_EDIT_EXPIRES) ?: FreshnessCalculator.today()
+            return ShelfEditorDraft(id, name, zone, qty, expires)
+        }
     }
 }

@@ -17,7 +17,7 @@ class ShelfMindViewModelFactory(private val container: AppContainer) : ViewModel
             ProToolsViewModel::class.java -> ProToolsViewModel(container, handle)
             GroceryViewModel::class.java -> GroceryViewModel(container)
             SettingsViewModel::class.java -> SettingsViewModel(container)
-            AuthViewModel::class.java -> AuthViewModel(container)
+            AuthViewModel::class.java -> AuthViewModel(container, savedStateHandle = handle)
             SubscriptionViewModel::class.java -> SubscriptionViewModel(container)
             else -> error("Unknown ViewModel ${modelClass.name}")
         } as T

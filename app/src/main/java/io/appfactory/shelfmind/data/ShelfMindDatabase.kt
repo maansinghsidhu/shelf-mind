@@ -101,7 +101,7 @@ interface GroceryDao {
     suspend fun setChecked(id: Long, checked: Boolean)
 
     @Query("DELETE FROM grocery WHERE id = :id")
-    suspend fun delete(id: Long)
+    suspend fun delete(id: Long): Int
 
     @Query("DELETE FROM grocery WHERE checked = 1")
     suspend fun clearChecked()

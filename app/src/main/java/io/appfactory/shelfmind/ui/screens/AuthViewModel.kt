@@ -1,6 +1,7 @@
 package io.appfactory.shelfmind.ui.screens
 
 import android.content.Context
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.appfactory.shelfmind.AppContainer
@@ -41,14 +42,11 @@ class AuthViewModel(
     initialMode: AuthMode = AuthMode.SIGN_IN,
     prefilledEmail: String = "",
     initialReauthProvider: AuthProvider = AuthProvider.EMAIL_FIREBASE,
+    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
 ) : ViewModel() {
     private val _uiState =
         MutableStateFlow(
-            AuthUiState(
-                mode = initialMode,
-                email = prefilledEmail,
-                reauthProvider = initialReauthProvider,
-            ),
+            restoreAuthUiState(savedStateHandle, initialMode, prefilledEmail, initialReauthProvider),
         )
     val uiState: StateFlow<AuthUiState> = _uiState.asStateFlow()
 
@@ -57,6 +55,9 @@ class AuthViewModel(
         prefilledEmail: String = "",
         reauthProvider: AuthProvider = AuthProvider.EMAIL_FIREBASE,
     ) {
+        savedStateHandle[KEY_AUTH_MODE] = mode.name
+        if (prefilledEmail.isNotBlank()) savedStateHandle[KEY_AUTH_EMAIL] = prefilledEmail.take(MAX_AUTH_FIELD_LEN)
+        savedStateHandle[KEY_REAUTH_PROVIDER] = reauthProvider.name
         _uiState.update { current ->
             current.copy(
                 mode = mode,
@@ -73,9 +74,11 @@ class AuthViewModel(
     }
 
     fun switchSignInOrCreate(createAccount: Boolean) {
+        val next = if (createAccount) AuthMode.CREATE_ACCOUNT else AuthMode.SIGN_IN
+        savedStateHandle[KEY_AUTH_MODE] = next.name
         _uiState.update {
             it.copy(
-                mode = if (createAccount) AuthMode.CREATE_ACCOUNT else AuthMode.SIGN_IN,
+                mode = next,
                 errorMessage = null,
                 infoMessage = null,
             )
@@ -83,10 +86,12 @@ class AuthViewModel(
     }
 
     fun updateDisplayName(value: String) {
+        savedStateHandle[KEY_AUTH_NAME] = value.take(MAX_AUTH_FIELD_LEN)
         _uiState.update { it.copy(displayName = value, errorMessage = null) }
     }
 
     fun updateEmail(value: String) {
+        savedStateHandle[KEY_AUTH_EMAIL] = value.take(MAX_AUTH_FIELD_LEN)
         _uiState.update { it.copy(email = value, errorMessage = null, infoMessage = null) }
     }
 
@@ -207,7 +212,34 @@ class AuthViewModel(
 }
 
 private const val MIN_PASSWORD_LEN = 6
+private const val MAX_AUTH_FIELD_LEN = 256
+private const val KEY_AUTH_MODE = "auth_mode"
+private const val KEY_AUTH_NAME = "auth_display_name"
+private const val KEY_AUTH_EMAIL = "auth_email"
+private const val KEY_REAUTH_PROVIDER = "auth_reauth_provider"
 private val EMAIL_REGEX = Regex("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")
+
+private fun restoreAuthUiState(
+    handle: SavedStateHandle,
+    fallbackMode: AuthMode,
+    fallbackEmail: String,
+    fallbackProvider: AuthProvider,
+): AuthUiState {
+    val mode =
+        handle.get<String>(KEY_AUTH_MODE)
+            ?.let { raw -> AuthMode.entries.firstOrNull { it.name == raw } }
+            ?: fallbackMode
+    val provider =
+        handle.get<String>(KEY_REAUTH_PROVIDER)
+            ?.let { raw -> AuthProvider.entries.firstOrNull { it.name == raw } }
+            ?: fallbackProvider
+    return AuthUiState(
+        mode = mode,
+        displayName = handle.get<String>(KEY_AUTH_NAME).orEmpty(),
+        email = handle.get<String>(KEY_AUTH_EMAIL) ?: fallbackEmail,
+        reauthProvider = provider,
+    )
+}
 
 private fun validateAuthForm(context: Context, state: AuthUiState, cleanEmail: String): String? = when {
     state.mode != AuthMode.REAUTH && !EMAIL_REGEX.matches(cleanEmail) ->

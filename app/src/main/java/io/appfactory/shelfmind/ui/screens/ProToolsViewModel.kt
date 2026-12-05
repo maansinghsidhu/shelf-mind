@@ -20,6 +20,7 @@ import io.appfactory.shelfmind.domain.model.PantryItem
 import io.appfactory.shelfmind.domain.model.StorageZone
 import io.appfactory.shelfmind.platform.ImageBitmapUtils
 import io.appfactory.shelfmind.platform.LocalizedStrings
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -53,7 +54,7 @@ class ProToolsViewModel(
     val state: StateFlow<ProToolsUiState> = _state
 
     fun previewBatch(text: String, zone: StorageZone = _state.value.batchZone) {
-        savedStateHandle[KEY_BATCH_TEXT] = text
+        savedStateHandle[KEY_BATCH_TEXT] = text.take(MAX_SAVED_TEXT_LEN)
         savedStateHandle[KEY_BATCH_ZONE] = zone.name
         _state.update { s ->
             s.copy(
@@ -72,6 +73,7 @@ class ProToolsViewModel(
         s.copy(batchPreview = updated)
     }
 
+    @Suppress("TooGenericExceptionCaught")
     fun scanPhoto(uri: Uri, target: ProPhotoTarget) {
         if (_state.value.isScanningPhoto) return
         _state.update { it.copy(isScanningPhoto = true) }
@@ -89,11 +91,16 @@ class ProToolsViewModel(
                     val localized = LocalizedStrings.localizedContext(container.appContext)
                     _state.update { s ->
                         val next = applyScannedOcr(localized, s, out.rawText, target, catalog)
-                        savedStateHandle[KEY_RECEIPT_TEXT] = next.receiptRawText
-                        savedStateHandle[KEY_BATCH_TEXT] = next.batchText
+                        savedStateHandle[KEY_RECEIPT_TEXT] = next.receiptRawText.take(MAX_SAVED_TEXT_LEN)
+                        savedStateHandle[KEY_BATCH_TEXT] = next.batchText.take(MAX_SAVED_TEXT_LEN)
                         next
                     }
                 }
+            } catch (ce: CancellationException) {
+                throw ce
+            } catch (_: Exception) {
+                val msg = LocalizedStrings.get(container.appContext, R.string.pro_msg_open_photo_failed)
+                _state.update { it.copy(message = msg) }
             } finally {
                 if (bitmap != null && !bitmap.isRecycled) bitmap.recycle()
                 _state.update { it.copy(isScanningPhoto = false) }
@@ -101,6 +108,7 @@ class ProToolsViewModel(
         }
     }
 
+    @Suppress("TooGenericExceptionCaught")
     fun addBatch() {
         val current = _state.value
         val chosen = current.batchPreview.filter { it.selected }
@@ -129,6 +137,10 @@ class ProToolsViewModel(
                         message = msg,
                     )
                 }
+            } catch (ce: CancellationException) {
+                throw ce
+            } catch (err: Exception) {
+                _state.update { it.copy(message = err.message ?: "Unable to add batch") }
             } finally {
                 _state.update { it.copy(isSavingBatch = false) }
             }
@@ -136,7 +148,7 @@ class ProToolsViewModel(
     }
 
     fun previewReceipt(text: String) {
-        savedStateHandle[KEY_RECEIPT_TEXT] = text
+        savedStateHandle[KEY_RECEIPT_TEXT] = text.take(MAX_SAVED_TEXT_LEN)
         _state.update { s ->
             s.copy(
                 receiptRawText = text,
@@ -163,6 +175,7 @@ class ProToolsViewModel(
         s.copy(receiptPreview = updated)
     }
 
+    @Suppress("TooGenericExceptionCaught")
     fun importReceipt() {
         val current = _state.value
         val lines = current.receiptPreview
@@ -193,18 +206,30 @@ class ProToolsViewModel(
                         message = msg,
                     )
                 }
+            } catch (ce: CancellationException) {
+                throw ce
+            } catch (err: Exception) {
+                _state.update { it.copy(message = err.message ?: "Unable to import receipt") }
             } finally {
                 _state.update { it.copy(isImportingReceipt = false) }
             }
         }
     }
 
+    @Suppress("TooGenericExceptionCaught")
     fun cook(filter: ChefFilter = _state.value.chefFilter) = viewModelScope.launch {
         savedStateHandle[KEY_CHEF_FILTER] = filter.name
-        val items = repo.activeSnapshot()
-        val plans = withContext(Dispatchers.Default) { RescueChef.suggestPlans(items, filter = filter) }
-        val msg = if (plans.isEmpty()) LocalizedStrings.get(container.appContext, R.string.pro_msg_chef_empty) else null
-        _state.update { it.copy(chefFilter = filter, plans = plans, message = msg) }
+        try {
+            val items = repo.activeSnapshot()
+            val plans = withContext(Dispatchers.Default) { RescueChef.suggestPlans(items, filter = filter) }
+            val msg =
+                if (plans.isEmpty()) LocalizedStrings.get(container.appContext, R.string.pro_msg_chef_empty) else null
+            _state.update { it.copy(chefFilter = filter, plans = plans, message = msg) }
+        } catch (ce: CancellationException) {
+            throw ce
+        } catch (err: Exception) {
+            _state.update { it.copy(message = err.message ?: "Unable to suggest rescue plans") }
+        }
     }
 
     fun markPlanConsumed(plan: ChefPlan) = viewModelScope.launch {
@@ -232,6 +257,7 @@ private const val KEY_BATCH_ZONE = "batch_zone"
 private const val KEY_BATCH_TEXT = "batch_text"
 private const val KEY_RECEIPT_TEXT = "receipt_raw_text"
 private const val KEY_CHEF_FILTER = "chef_filter"
+private const val MAX_SAVED_TEXT_LEN = 32_768
 
 private fun restoreProToolsState(handle: SavedStateHandle, catalog: StaplesCatalog): ProToolsUiState {
     val zoneName = handle.get<String>(KEY_BATCH_ZONE)
@@ -271,7 +297,12 @@ private fun applyScannedOcr(
             } else {
                 context.getString(R.string.pro_msg_batch_spotted_format, candidates.size)
             }
-        state.copy(batchPreview = candidates, message = msg)
+        val joinedNames = candidates.joinToString("\n") { it.name }
+        state.copy(
+            batchText = if (joinedNames.isNotBlank()) joinedNames else state.batchText,
+            batchPreview = candidates,
+            message = msg,
+        )
     }
     ProPhotoTarget.RECEIPT -> {
         val lines = ReceiptParser.parse(rawText, catalog)

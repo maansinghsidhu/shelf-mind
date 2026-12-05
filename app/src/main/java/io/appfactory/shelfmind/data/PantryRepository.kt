@@ -53,6 +53,7 @@ class PantryRepository(
         val consumed =
             db.withTransaction {
                 val existing = pantry.byId(id)?.toDomain() ?: return@withTransaction null
+                if (existing.consumedAt != null) return@withTransaction null
                 pantry.setConsumedAt(id, System.currentTimeMillis())
                 grocery.addInternal(existing.name, existing.barcode, existing.zone)
                 existing

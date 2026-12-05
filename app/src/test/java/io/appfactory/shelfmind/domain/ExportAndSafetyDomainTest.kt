@@ -126,4 +126,31 @@ class ExportAndSafetyDomainTest {
         assertEquals(LocalDate.ofEpochDay(FreshnessCalculator.MAX_SAFE_EPOCH_DAY), maxDate)
         assertEquals(LocalDate.ofEpochDay(FreshnessCalculator.MIN_SAFE_EPOCH_DAY), minDate)
     }
+
+    @Test
+    fun exportCodec_capsOversizedNamesAndQuantities() {
+        val hugeName = "OatMilk".repeat(60)
+        val rawJson =
+            """
+            {
+              "version": 1,
+              "items": [
+                {
+                  "id": 1,
+                  "name": "$hugeName",
+                  "zone": "FRIDGE",
+                  "quantity": 9999999,
+                  "addedDay": 20000,
+                  "expiresDay": 20005,
+                  "category": "${"Dairy".repeat(30)}"
+                }
+              ]
+            }
+            """.trimIndent()
+        val snap = ExportCodec.fromJson(rawJson)
+        val item = snap.items.single()
+        assertEquals(160, item.name.length)
+        assertEquals(999, item.quantity)
+        assertEquals(64, item.category.length)
+    }
 }

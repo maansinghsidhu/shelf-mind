@@ -54,20 +54,22 @@ class GroceryRepository(
 
     /** Restocks a grocery entry straight into the pantry atomically with a staples-estimated expiry. */
     suspend fun restockToShelf(id: Long, name: String, zone: StorageZone) {
-        db.withTransaction {
-            val today = FreshnessCalculator.today()
-            val days = catalog.estimateDays(name, zone)
-            pantry.insert(
-                PantryItem(
-                    name = name,
-                    zone = zone,
-                    addedDay = today,
-                    expiresDay = today + days,
-                    category = catalog.lookup(name)?.category ?: "General",
-                ).toEntity(),
-            )
-            grocery.delete(id)
-        }
-        onPantryChanged()
+        val restocked =
+            db.withTransaction {
+                if (grocery.delete(id) <= 0) return@withTransaction false
+                val today = FreshnessCalculator.today()
+                val days = catalog.estimateDays(name, zone)
+                pantry.insert(
+                    PantryItem(
+                        name = name,
+                        zone = zone,
+                        addedDay = today,
+                        expiresDay = today + days,
+                        category = catalog.lookup(name)?.category ?: "General",
+                    ).toEntity(),
+                )
+                true
+            }
+        if (restocked) onPantryChanged()
     }
 }

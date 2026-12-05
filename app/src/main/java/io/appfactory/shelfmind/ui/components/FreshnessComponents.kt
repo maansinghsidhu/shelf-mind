@@ -39,6 +39,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -69,11 +70,12 @@ fun FreshnessArc(fraction: Float, freshness: Freshness, label: String, modifier:
     val semanticsLabel = remember(displayLabel, freshness, context) {
         arcSemantics(context, displayLabel, freshness)
     }
+    val arcSizeDp = maxOf(62.dp, (44f * LocalDensity.current.fontScale).dp)
     Box(
-        modifier = modifier.size(62.dp).semantics(mergeDescendants = true) { contentDescription = semanticsLabel },
+        modifier = modifier.size(arcSizeDp).semantics(mergeDescendants = true) { contentDescription = semanticsLabel },
         contentAlignment = Alignment.Center,
     ) {
-        Canvas(Modifier.size(62.dp)) {
+        Canvas(Modifier.size(arcSizeDp)) {
             if (urgent) {
                 drawCircle(color = color.copy(alpha = 0.14f), radius = size.minDimension * 0.48f)
             }
@@ -89,7 +91,6 @@ fun FreshnessArc(fraction: Float, freshness: Freshness, label: String, modifier:
             style = MaterialTheme.typography.labelMedium.tabular(),
             color = color,
             maxLines = 1,
-            softWrap = false,
         )
     }
 }

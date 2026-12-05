@@ -1,5 +1,7 @@
 package io.appfactory.shelfmind.ui.screens
 
+import android.content.Context
+import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.appfactory.shelfmind.AppContainer
@@ -13,6 +15,7 @@ import io.appfactory.shelfmind.platform.DeleteAccountResult
 import io.appfactory.shelfmind.platform.ExpiryScheduler
 import io.appfactory.shelfmind.platform.LocalizedStrings
 import io.appfactory.shelfmind.platform.NotificationHelper
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -20,6 +23,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.ByteArrayOutputStream
+import java.io.IOException
 
 sealed interface PreferenceChange {
     data class Alerts(val enabled: Boolean) : PreferenceChange
@@ -76,6 +81,81 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
 
     fun importBackup(text: String, isCsv: Boolean = ExportCodec.isCsvContent(text)) = viewModelScope.launch {
         _message.value = performBackupImport(container, text, isCsv)
+    }
+
+    fun exportBackupToUri(context: Context, uri: Uri, isCsv: Boolean) {
+        val appContext = context.applicationContext
+        viewModelScope.launch {
+            val localized = LocalizedStrings.localizedContext(appContext)
+            val ok =
+                try {
+                    val text = exportBackup(isCsv)
+                    withContext(Dispatchers.IO) {
+                        val stream =
+                            appContext.contentResolver.openOutputStream(uri)
+                                ?: throw IOException("Unable to open output stream")
+                        stream.use { it.write(text.toByteArray(Charsets.UTF_8)) }
+                    }
+                    true
+                } catch (ce: CancellationException) {
+                    throw ce
+                } catch (_: Exception) {
+                    false
+                }
+            _message.value =
+                localized.getString(
+                    if (ok) {
+                        if (isCsv) R.string.settings_msg_exported_csv else R.string.settings_msg_exported_json
+                    } else {
+                        R.string.settings_msg_export_failed
+                    },
+                )
+        }
+    }
+
+    fun importBackupFromUri(context: Context, uri: Uri) {
+        val appContext = context.applicationContext
+        viewModelScope.launch {
+            val localized = LocalizedStrings.localizedContext(appContext)
+            val text =
+                try {
+                    withContext(Dispatchers.IO) {
+                        val stream =
+                            appContext.contentResolver.openInputStream(uri)
+                                ?: throw IOException("Unable to open input stream")
+                        stream.use { input ->
+                            val out = ByteArrayOutputStream()
+                            val buffer = ByteArray(IO_BUFFER_BYTES)
+                            var total = 0
+                            while (true) {
+                                val read = input.read(buffer)
+                                if (read < 0) break
+                                total += read
+                                if (total > MAX_IMPORT_BYTES) throw IOException("Backup exceeds 8 MiB limit")
+                                out.write(buffer, 0, read)
+                            }
+                            out.toString(Charsets.UTF_8.name())
+                        }
+                    }
+                } catch (ce: CancellationException) {
+                    throw ce
+                } catch (_: Exception) {
+                    null
+                }
+            if (text == null) {
+                _message.value = localized.getString(R.string.settings_msg_read_backup_failed)
+            } else {
+                val isCsv =
+                    ExportCodec.isCsvContent(text) ||
+                        uri.lastPathSegment?.endsWith(".csv", ignoreCase = true) == true
+                _message.value = performBackupImport(container, text, isCsv)
+            }
+        }
+    }
+
+    private companion object {
+        const val IO_BUFFER_BYTES = 8_192
+        const val MAX_IMPORT_BYTES = 8 * 1024 * 1024
     }
 
     fun sendTestAlert() = viewModelScope.launch {

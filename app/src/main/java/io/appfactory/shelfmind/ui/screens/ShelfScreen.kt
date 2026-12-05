@@ -56,8 +56,6 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -96,9 +94,9 @@ fun ShelfScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackEvent by viewModel.snackEvent.collectAsStateWithLifecycle()
-    var editingItemId by rememberSaveable { mutableStateOf<Long?>(null) }
-    val editingItem = remember(editingItemId, state.items) {
-        editingItemId?.let { id -> state.items.firstOrNull { it.id == id } }
+    val editingDraft = state.editingDraft
+    val editingItem = remember(editingDraft?.itemId, state.items) {
+        editingDraft?.itemId?.let { id -> state.items.firstOrNull { it.id == id } }
     }
 
     val undoLabel = stringResource(R.string.action_undo)
@@ -120,30 +118,46 @@ fun ShelfScreen(
         today = today,
         viewModel = viewModel,
         onScan = onScan,
-        onEditItem = { editingItemId = it.id },
+        onEditItem = { viewModel.startEditing(it) },
         modifier = modifier,
     )
 
-    editingItem?.let { target ->
+    editingDraft?.let { draft ->
         val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-        ModalBottomSheet(onDismissRequest = { editingItemId = null }, sheetState = sheetState) {
+        ModalBottomSheet(onDismissRequest = { viewModel.updateEditorDraft(null) }, sheetState = sheetState) {
             ItemDetailSheet(
-                item = target,
+                draft = draft,
+                onDraftChange = { viewModel.updateEditorDraft(it) },
                 onSave = { updated ->
-                    viewModel.saveItemEdit(updated)
-                    editingItemId = null
+                    val base = editingItem ?: PantryItem(
+                        id = draft.itemId,
+                        name = updated.name,
+                        zone = updated.zone,
+                        quantity = updated.quantity,
+                        addedDay = today,
+                        expiresDay = updated.expiresDay,
+                    )
+                    viewModel.saveItemEdit(
+                        base.copy(
+                            name = updated.name.trim(),
+                            zone = updated.zone,
+                            quantity = updated.quantity,
+                            expiresDay = updated.expiresDay,
+                        ),
+                    )
+                    viewModel.updateEditorDraft(null)
                 },
                 onFreeze = {
-                    viewModel.moveToFreezer(target.id)
-                    editingItemId = null
+                    viewModel.moveToFreezer(draft.itemId)
+                    viewModel.updateEditorDraft(null)
                 },
                 onConsume = {
-                    viewModel.consume(target.id)
-                    editingItemId = null
+                    viewModel.consume(draft.itemId)
+                    viewModel.updateEditorDraft(null)
                 },
                 onDelete = {
-                    viewModel.performAction(target.id, ShelfItemAction.DELETE)
-                    editingItemId = null
+                    viewModel.performAction(draft.itemId, ShelfItemAction.DELETE)
+                    viewModel.updateEditorDraft(null)
                 },
             )
         }
@@ -519,18 +533,15 @@ private fun RecentlyConsumedSection(items: List<PantryItem>, onRestore: (Long) -
 
 @Composable
 private fun ItemDetailSheet(
-    item: PantryItem,
-    onSave: (PantryItem) -> Unit,
+    draft: ShelfEditorDraft,
+    onDraftChange: (ShelfEditorDraft) -> Unit,
+    onSave: (ShelfEditorDraft) -> Unit,
     onFreeze: () -> Unit,
     onConsume: () -> Unit,
     onDelete: () -> Unit,
 ) {
-    var name by rememberSaveable(item.id) { mutableStateOf(item.name) }
-    var showNameError by rememberSaveable(item.id) { mutableStateOf(false) }
-    var zone by rememberSaveable(item.id) { mutableStateOf(item.zone) }
-    var quantity by rememberSaveable(item.id) { mutableIntStateOf(item.quantity) }
-    var expiresDay by rememberSaveable(item.id) { mutableLongStateOf(item.expiresDay) }
-    val daysLeft = expiresDay - FreshnessCalculator.today()
+    var showNameError by rememberSaveable(draft.itemId) { mutableStateOf(false) }
+    val daysLeft = draft.expiresDay - FreshnessCalculator.today()
 
     Column(
         modifier =
@@ -544,9 +555,9 @@ private fun ItemDetailSheet(
     ) {
         Text(stringResource(R.string.shelf_edit_title), style = MaterialTheme.typography.headlineMedium)
         OutlinedTextField(
-            value = name,
+            value = draft.name,
             onValueChange = {
-                name = it
+                onDraftChange(draft.copy(name = it))
                 if (it.isNotBlank()) showNameError = false
             },
             modifier = Modifier.fillMaxWidth(),
@@ -555,19 +566,23 @@ private fun ItemDetailSheet(
             supportingText = if (showNameError) ({ Text(stringResource(R.string.shelf_field_name_error)) }) else null,
             singleLine = true,
         )
-        ZoneChips(selected = zone, onSelect = { it?.let { z -> zone = z } })
-        DetailExpirySection(expiresDay = expiresDay, daysLeft = daysLeft, onAdjust = { expiresDay += it })
+        ZoneChips(selected = draft.zone, onSelect = { it?.let { z -> onDraftChange(draft.copy(zone = z)) } })
+        DetailExpirySection(
+            expiresDay = draft.expiresDay,
+            daysLeft = daysLeft,
+            onAdjust = { delta -> onDraftChange(draft.copy(expiresDay = draft.expiresDay + delta)) },
+        )
         DetailQuantityRow(
-            quantity = quantity,
-            onDecrement = { quantity = (quantity - 1).coerceAtLeast(1) },
-            onIncrement = { quantity = (quantity + 1).coerceAtMost(99) },
+            quantity = draft.quantity,
+            onDecrement = { onDraftChange(draft.copy(quantity = (draft.quantity - 1).coerceAtLeast(1))) },
+            onIncrement = { onDraftChange(draft.copy(quantity = (draft.quantity + 1).coerceAtMost(99))) },
         )
         Button(
             onClick = {
-                if (name.isBlank()) {
+                if (draft.name.isBlank()) {
                     showNameError = true
                 } else {
-                    onSave(item.copy(name = name.trim(), zone = zone, quantity = quantity, expiresDay = expiresDay))
+                    onSave(draft)
                 }
             },
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),

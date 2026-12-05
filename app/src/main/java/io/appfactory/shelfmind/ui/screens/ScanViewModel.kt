@@ -18,6 +18,7 @@ import io.appfactory.shelfmind.domain.model.StapleEntry
 import io.appfactory.shelfmind.domain.model.StorageZone
 import io.appfactory.shelfmind.platform.ImageBitmapUtils
 import io.appfactory.shelfmind.platform.LocalizedStrings
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -166,7 +167,12 @@ class ScanViewModel(
     }
 
     fun setExpiryDay(epochDay: Long) = _state.updateDraft(savedStateHandle) { s ->
-        s.copy(draft = s.draft.copy(expiresDay = epochDay, expiryManual = true))
+        val safeDay =
+            epochDay.coerceIn(
+                FreshnessCalculator.MIN_SAFE_EPOCH_DAY,
+                FreshnessCalculator.MAX_SAFE_EPOCH_DAY,
+            )
+        s.copy(draft = s.draft.copy(expiresDay = safeDay, expiryManual = true))
     }
 
     fun setQuantity(quantity: Int) = _state.updateDraft(savedStateHandle) { s ->
@@ -202,8 +208,16 @@ class ScanViewModel(
         return true
     }
 
+    @Suppress("TooGenericExceptionCaught")
     suspend fun onFrame(bitmap: Bitmap, dualTarget: Boolean) {
-        val out = container.visionEngine.analyzeBitmap(bitmap, withText = dualTarget)
+        val out =
+            try {
+                container.visionEngine.analyzeBitmap(bitmap, withText = dualTarget)
+            } catch (ce: CancellationException) {
+                throw ce
+            } catch (_: Exception) {
+                return
+            }
         _state.update { s ->
             s.copy(
                 hud =
@@ -219,6 +233,7 @@ class ScanViewModel(
         if (dualTarget && out.rawText.isNotBlank()) applyExpiryText(out.rawText)
     }
 
+    @Suppress("TooGenericExceptionCaught")
     fun scanPhotoUri(uri: Uri, dualTarget: Boolean) {
         if (_state.value.isScanningPhoto) return
         _state.update { it.copy(isScanningPhoto = true) }
@@ -240,6 +255,11 @@ class ScanViewModel(
                         _state.update { it.copy(message = msg) }
                     }
                 }
+            } catch (ce: CancellationException) {
+                throw ce
+            } catch (_: Exception) {
+                val msg = LocalizedStrings.get(container.appContext, R.string.scan_msg_open_image_failed)
+                _state.update { it.copy(message = msg) }
             } finally {
                 if (bitmap != null && !bitmap.isRecycled) bitmap.recycle()
                 _state.update { it.copy(isScanningPhoto = false) }
@@ -247,6 +267,7 @@ class ScanViewModel(
         }
     }
 
+    @Suppress("TooGenericExceptionCaught")
     fun save() {
         val current = _state.value
         val d = current.draft
@@ -275,7 +296,7 @@ class ScanViewModel(
                         ),
                     )
                     d.barcode?.let { code ->
-                        val shelfDays = (d.expiresDay - today).toInt().coerceAtLeast(1)
+                        val shelfDays = (d.expiresDay - today).coerceIn(1L, MAX_LEARNED_SHELF_DAYS).toInt()
                         barcodeRepo.learn(BarcodeMemory(code, cleanName, d.zone, shelfDays, d.category))
                     }
                 }
@@ -297,6 +318,10 @@ class ScanViewModel(
                         savedCount = s.savedCount + 1,
                     )
                 }
+            } catch (ce: CancellationException) {
+                throw ce
+            } catch (err: Exception) {
+                _state.update { it.copy(message = err.message ?: "Unable to save item") }
             } finally {
                 _state.update { it.copy(isSaving = false) }
             }
@@ -308,6 +333,7 @@ class ScanViewModel(
     private companion object {
         const val MAX_QUANTITY = 99
         const val PREVIEW = 80
+        const val MAX_LEARNED_SHELF_DAYS = 3_650L
     }
 }
 

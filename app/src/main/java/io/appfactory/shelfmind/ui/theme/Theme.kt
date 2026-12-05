@@ -29,10 +29,10 @@ import io.appfactory.shelfmind.domain.model.Freshness
 val Sage = Color(0xFF2D6A4F)
 val Cream = Color(0xFFFBF8F1)
 val OliveCharcoal = Color(0xFF121613)
-val Terracotta = Color(0xFFC85A32)
+val Terracotta = Color(0xFFA93F1A)
 private val Moss = Color(0xFFDCEBDD)
 private val Bark = Color(0xFF1E2A22)
-private val Amber = Color(0xFF9A7418)
+private val Amber = Color(0xFF7D5B0C)
 
 @Immutable
 private data class FreshnessSemanticPalette(val fresh: Color, val soon: Color, val urgent: Color)

@@ -34,9 +34,9 @@ object ExportCodec {
                 .filter { it.name.isNotBlank() }
                 .map { item ->
                     item.copy(
-                        name = item.name.trim(),
-                        barcode = item.barcode?.trim()?.ifBlank { null },
-                        quantity = item.quantity.coerceAtLeast(1),
+                        name = item.name.trim().take(MAX_NAME_LEN),
+                        barcode = item.barcode?.trim()?.take(MAX_BARCODE_LEN)?.ifBlank { null },
+                        quantity = item.quantity.coerceIn(1, MAX_QUANTITY),
                         addedDay = item.addedDay.coerceIn(
                             FreshnessCalculator.MIN_SAFE_EPOCH_DAY,
                             FreshnessCalculator.MAX_SAFE_EPOCH_DAY,
@@ -45,22 +45,22 @@ object ExportCodec {
                             FreshnessCalculator.MIN_SAFE_EPOCH_DAY,
                             FreshnessCalculator.MAX_SAFE_EPOCH_DAY,
                         ),
-                        category = item.category.trim().ifBlank { "General" },
+                        category = item.category.trim().take(MAX_CATEGORY_LEN).ifBlank { "General" },
                     )
                 },
             grocery =
             raw.grocery
                 .filter { it.name.isNotBlank() }
-                .map { entry -> entry.copy(name = entry.name.trim()) },
+                .map { entry -> entry.copy(name = entry.name.trim().take(MAX_NAME_LEN)) },
             barcodes =
             raw.barcodes
                 .filter { it.barcode.isNotBlank() && it.name.isNotBlank() }
                 .map { mem ->
                     mem.copy(
-                        barcode = mem.barcode.trim(),
-                        name = mem.name.trim(),
-                        shelfLifeDays = mem.shelfLifeDays.coerceAtLeast(1),
-                        category = mem.category.trim().ifBlank { "General" },
+                        barcode = mem.barcode.trim().take(MAX_BARCODE_LEN),
+                        name = mem.name.trim().take(MAX_NAME_LEN),
+                        shelfLifeDays = mem.shelfLifeDays.coerceIn(1, MAX_SHELF_DAYS),
+                        category = mem.category.trim().take(MAX_CATEGORY_LEN).ifBlank { "General" },
                     )
                 },
         )
@@ -99,11 +99,13 @@ object ExportCodec {
     private fun parseCsvRow(fields: List<String>): PantryItem? {
         if (fields.size < MIN_FIELDS || fields[0].isBlank()) return null
         return runCatching {
+            val cleanName = fields[0].trim().take(MAX_NAME_LEN)
+            if (cleanName.isBlank()) return@runCatching null
             PantryItem(
-                name = fields[0].trim(),
-                barcode = fields[1].trim().ifBlank { null },
+                name = cleanName,
+                barcode = fields[1].trim().take(MAX_BARCODE_LEN).ifBlank { null },
                 zone = StorageZone.fromRaw(fields[2]),
-                quantity = fields[3].trim().toIntOrNull()?.coerceAtLeast(1) ?: 1,
+                quantity = fields[3].trim().toIntOrNull()?.coerceIn(1, MAX_QUANTITY) ?: 1,
                 addedDay = LocalDate.parse(fields[4].trim()).toEpochDay().coerceIn(
                     FreshnessCalculator.MIN_SAFE_EPOCH_DAY,
                     FreshnessCalculator.MAX_SAFE_EPOCH_DAY,
@@ -112,7 +114,7 @@ object ExportCodec {
                     FreshnessCalculator.MIN_SAFE_EPOCH_DAY,
                     FreshnessCalculator.MAX_SAFE_EPOCH_DAY,
                 ),
-                category = fields[6].trim().ifBlank { "General" },
+                category = fields[6].trim().take(MAX_CATEGORY_LEN).ifBlank { "General" },
                 consumedAt =
                 if (fields.getOrNull(CONSUMED_INDEX)?.trim()?.equals("yes", true) == true) {
                     System.currentTimeMillis()
@@ -168,6 +170,11 @@ object ExportCodec {
 
     private const val MIN_FIELDS = 7
     private const val CONSUMED_INDEX = 7
+    private const val MAX_NAME_LEN = 160
+    private const val MAX_BARCODE_LEN = 64
+    private const val MAX_CATEGORY_LEN = 64
+    private const val MAX_QUANTITY = 999
+    private const val MAX_SHELF_DAYS = 3_650
 }
 
 private val CSV_SPECIAL_CHARS = charArrayOf(',', '"', '\n', '\r')

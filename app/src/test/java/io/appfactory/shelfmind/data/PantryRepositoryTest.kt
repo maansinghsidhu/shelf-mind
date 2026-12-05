@@ -245,4 +245,25 @@ class PantryRepositoryTest {
             targetDb.close()
         }
     }
+
+    @Test
+    fun restockToShelf_and_consume_ignoreDuplicateDoubleTaps() = runBlocking {
+        val today = FreshnessCalculator.today()
+        val itemId =
+            repo.addItem(
+                PantryItem(
+                    name = "Yogurt",
+                    zone = StorageZone.FRIDGE,
+                    addedDay = today,
+                    expiresDay = today + 4,
+                ),
+            )
+        assertNotNull(repo.consume(itemId))
+        assertNull(repo.consume(itemId))
+
+        val entry = groceryRepo.entries.first().single()
+        groceryRepo.restockToShelf(entry.id, entry.name, StorageZone.FRIDGE)
+        groceryRepo.restockToShelf(entry.id, entry.name, StorageZone.FRIDGE)
+        assertEquals(1, repo.activeSnapshot().size)
+    }
 }
