@@ -10,7 +10,7 @@
     <string name="nav_add">Aggiungi</string>
     <string name="nav_chef">Chef</string>
     <string name="nav_restock">Spesa</string>
-    <string name="nav_settings">Impostaz.</string>
+    <string name="nav_settings">Opzioni</string>
 
     <!-- Common Actions & Labels -->
     <string name="action_back">Indietro</string>

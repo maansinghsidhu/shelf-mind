@@ -10,7 +10,7 @@
     <string name="nav_add">Neu</string>
     <string name="nav_chef">Koch</string>
     <string name="nav_restock">Einkauf</string>
-    <string name="nav_settings">Einstell.</string>
+    <string name="nav_settings">Optionen</string>
 
     <!-- Common Actions & Labels -->
     <string name="action_back">Zurück</string>
