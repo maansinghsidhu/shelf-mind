@@ -67,8 +67,8 @@ fun FreshnessArc(fraction: Float, freshness: Freshness, label: String, modifier:
     val track = MaterialTheme.colorScheme.outlineVariant
     val context = LocalContext.current
     val displayLabel = remember(label, context) { formatArcLabel(context, label) }
-    val semanticsLabel = remember(displayLabel, freshness, context) {
-        arcSemantics(context, displayLabel, freshness)
+    val semanticsLabel = remember(displayLabel, label, freshness, context) {
+        arcSemantics(context, displayLabel, label.endsWith("d"), freshness)
     }
     val arcSizeDp = maxOf(62.dp, (44f * LocalDensity.current.fontScale).dp)
     Box(
@@ -105,9 +105,14 @@ private fun formatArcLabel(context: android.content.Context, raw: String): Strin
     }
 }
 
-private fun arcSemantics(context: android.content.Context, displayLabel: String, freshness: Freshness): String = when {
+private fun arcSemantics(
+    context: android.content.Context,
+    displayLabel: String,
+    isRemainingDays: Boolean,
+    freshness: Freshness,
+): String = when {
     displayLabel == "!" || freshness == Freshness.EXPIRED -> context.getString(R.string.freshness_arc_cd_expired)
-    displayLabel.endsWith("d") -> context.getString(R.string.freshness_arc_cd_remaining_format, displayLabel)
+    isRemainingDays -> context.getString(R.string.freshness_arc_cd_remaining_format, displayLabel)
     else -> context.getString(R.string.freshness_arc_cd_format, displayLabel)
 }
 

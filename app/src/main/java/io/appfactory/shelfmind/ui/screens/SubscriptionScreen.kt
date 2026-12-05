@@ -102,39 +102,45 @@ fun SubscriptionScreen(
         }
     }
 
-    Column(
-        modifier =
-        modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp, vertical = 14.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        SubscriptionTopBar(onBack = onBack)
-        CurrentPlanHeroCard(tier = state.tier)
-        PlanComparisonCard()
-        if (!state.isFoss) {
-            PricingSelectorSection(
-                selectedPlan = state.selectedPlan,
-                onSelectPlan = viewModel::selectPlan,
-            )
-        }
-        SubscriptionActionButtons(
-            state = state,
-            onUpgrade = viewModel::requestUpgrade,
-            onRestore = viewModel::restorePurchases,
-            onManagePlay = { openPlaySubscriptions(context, onSnack) },
+    Column(modifier = modifier.fillMaxSize()) {
+        SubscriptionTopBar(
+            onBack = onBack,
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
         )
-        LegalFooterLinks(onOpenPrivacy = onOpenPrivacy, onOpenTerms = onOpenTerms)
-        Spacer(Modifier.size(16.dp))
+        Column(
+            modifier =
+            Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(start = 16.dp, end = 16.dp, bottom = 14.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            CurrentPlanHeroCard(tier = state.tier)
+            PlanComparisonCard()
+            if (!state.isFoss) {
+                PricingSelectorSection(
+                    selectedPlan = state.selectedPlan,
+                    onSelectPlan = viewModel::selectPlan,
+                )
+            }
+            SubscriptionActionButtons(
+                state = state,
+                onUpgrade = viewModel::requestUpgrade,
+                onRestore = viewModel::restorePurchases,
+                onManagePlay = { openPlaySubscriptions(context, onSnack) },
+            )
+            LegalFooterLinks(onOpenPrivacy = onOpenPrivacy, onOpenTerms = onOpenTerms)
+            Spacer(Modifier.size(16.dp))
+        }
     }
 }
 
 @Composable
-private fun SubscriptionTopBar(onBack: () -> Unit) {
+private fun SubscriptionTopBar(onBack: () -> Unit, modifier: Modifier = Modifier) {
     val backCd = stringResource(R.string.action_back)
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {

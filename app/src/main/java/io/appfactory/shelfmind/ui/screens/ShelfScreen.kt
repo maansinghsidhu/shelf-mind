@@ -64,6 +64,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -364,7 +365,10 @@ private fun EmptyShelf(firstRun: Boolean, onScan: () -> Unit, onLoadSample: () -
                     Button(onClick = onScan, modifier = Modifier.heightIn(min = 48.dp)) {
                         Text(stringResource(R.string.shelf_btn_add_food))
                     }
-                    OutlinedButton(onClick = onLoadSample, modifier = Modifier.heightIn(min = 48.dp)) {
+                    OutlinedButton(
+                        onClick = onLoadSample,
+                        modifier = Modifier.heightIn(min = 48.dp).testTag("btn_load_sample"),
+                    ) {
                         Text(stringResource(R.string.shelf_btn_load_sample))
                     }
                 } else {

@@ -45,9 +45,13 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -219,6 +223,7 @@ private fun AppRootScaffoldHost(
     }
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun AppRootLayout(
     modifier: Modifier,
@@ -228,7 +233,7 @@ private fun AppRootLayout(
     onSelectTab: (ShelfTab) -> Unit,
     content: @Composable () -> Unit,
 ) {
-    BoxWithConstraints(modifier.fillMaxSize()) {
+    BoxWithConstraints(modifier.fillMaxSize().semantics { testTagsAsResourceId = true }) {
         val wide = maxWidth >= 600.dp
         Scaffold(
             contentWindowInsets = WindowInsets.safeDrawing,
@@ -440,7 +445,7 @@ private fun ShelfBottomBar(selected: Int, onSelect: (Int) -> Unit) {
                 onClick = { onSelect(t.ordinal) },
                 icon = { Icon(t.icon, null) },
                 label = { Text(stringResource(t.labelRes), maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                modifier = Modifier.heightIn(min = 48.dp),
+                modifier = Modifier.heightIn(min = 48.dp).testTag("tab_${t.name.lowercase()}"),
             )
         }
     }
@@ -455,6 +460,7 @@ private fun ShelfNavRail(selected: Int, onSelect: (Int) -> Unit) {
                 onClick = { onSelect(t.ordinal) },
                 icon = { Icon(t.icon, null) },
                 label = { Text(stringResource(t.labelRes), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                modifier = Modifier.testTag("tab_${t.name.lowercase()}"),
             )
         }
     }

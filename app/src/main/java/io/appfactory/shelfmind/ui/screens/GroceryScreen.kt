@@ -42,6 +42,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -71,7 +72,7 @@ fun GroceryScreen(viewModel: GroceryViewModel, onSnack: (String) -> Unit, modifi
             GroceryHeaderRow(
                 hasEntries = entries.isNotEmpty(),
                 onShare = {
-                    val shareText = viewModel.formatShareText(entries)
+                    val shareText = viewModel.formatShareText(context, entries)
                     val send =
                         Intent(Intent.ACTION_SEND).apply {
                             type = "text/plain"
@@ -184,11 +185,14 @@ private fun GroceryAddRow(
             OutlinedTextField(
                 value = newName,
                 onValueChange = onNameChange,
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(1f).testTag("field_grocery_add"),
                 label = { Text(stringResource(R.string.grocery_field_add)) },
                 singleLine = true,
             )
-            Button(onClick = onAdd, modifier = Modifier.heightIn(min = 48.dp)) {
+            Button(
+                onClick = onAdd,
+                modifier = Modifier.heightIn(min = 48.dp).testTag("btn_grocery_add"),
+            ) {
                 Text(stringResource(R.string.grocery_btn_add))
             }
         }

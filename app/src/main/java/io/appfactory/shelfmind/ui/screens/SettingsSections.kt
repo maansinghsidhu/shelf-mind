@@ -2,7 +2,6 @@ package io.appfactory.shelfmind.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,7 +14,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -401,6 +399,7 @@ internal fun LanguageSectionCard(onOpenLanguagePicker: () -> Unit) {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun AppPreferencesCard(
     settings: AppSettings,
@@ -410,7 +409,10 @@ internal fun AppPreferencesCard(
 ) {
     SettingsCard(stringResource(R.string.settings_prefs_card_title)) {
         Text(stringResource(R.string.settings_theme_label), style = MaterialTheme.typography.titleSmall)
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
             AppThemeMode.entries.forEach { mode ->
                 FilterChip(
                     selected = settings.themeMode == mode,
@@ -421,7 +423,10 @@ internal fun AppPreferencesCard(
             }
         }
         Text(stringResource(R.string.settings_default_zone_label), style = MaterialTheme.typography.titleSmall)
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
             StorageZone.entries.forEach { zone ->
                 FilterChip(
                     selected = settings.defaultZone == zone,

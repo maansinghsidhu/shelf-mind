@@ -1,0 +1,80 @@
+appId: io.appfactory.shelfmind
+---
+- launchApp:
+    clearState: true
+- runFlow:
+    when:
+      visible: "System UI isn't responding"
+    commands:
+      - tapOn: "Wait"
+- extendedWaitUntil:
+    visible: "Your shelf"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Load sample kitchen"
+    direction: DOWN
+- tapOn: "Load sample kitchen"
+- extendedWaitUntil:
+    visible: "Baby Spinach"
+    timeout: 5000
+- tapOn:
+    id: "tab_chef"
+- assertVisible: "On-device AI Rescue Chef"
+- assertVisible: "Preview Pro"
+- takeScreenshot: 25_chef_locked_free
+- tapOn: "Preview Pro"
+- extendedWaitUntil:
+    visible: "Switch to Pro Preview"
+    timeout: 5000
+- tapOn: "Switch to Pro Preview"
+- extendedWaitUntil:
+    visible: "Compose rescue recipes"
+    timeout: 5000
+- tapOn: "Compose rescue recipes"
+- extendedWaitUntil:
+    visible: "Cooked! Mark rescued items consumed"
+    timeout: 5000
+- takeScreenshot: 26_chef_recipes_composed
+- tapOn: "Quick <=15m"
+- assertVisible: "Cooked! Mark rescued items consumed"
+- takeScreenshot: 27_chef_filter_quick
+- scrollUntilVisible:
+    element: "Cooked! Mark rescued items consumed"
+    direction: DOWN
+- tapOn: "Cooked! Mark rescued items consumed"
+- extendedWaitUntil:
+    visible: "Rescued .*"
+    timeout: 5000
+- takeScreenshot: 28_chef_cooked_consumed
+- tapOn:
+    id: "tab_grocery"
+- assertVisible: "Restock list"
+- takeScreenshot: 29_restock_from_consumed
+- tapOn:
+    id: "field_grocery_add"
+- inputText: "Espresso"
+- hideKeyboard
+- tapOn:
+    id: "btn_grocery_add"
+- extendedWaitUntil:
+    visible: "Espresso"
+    timeout: 5000
+- takeScreenshot: 30_restock_added_item
+- scrollUntilVisible:
+    element: "Restock Espresso"
+    direction: DOWN
+- tapOn: "Restock Espresso"
+- extendedWaitUntil:
+    visible: "Restocked Espresso into Fridge"
+    timeout: 5000
+- tapOn:
+    id: "tab_shelf"
+- scrollUntilVisible:
+    element: "Espresso"
+    direction: DOWN
+- assertVisible: "Espresso"
+- takeScreenshot: 31_restock_moved_to_shelf
+- tapOn:
+    id: "tab_grocery"
+- assertVisible: "Share restock list"
+- takeScreenshot: 32_restock_list_verified

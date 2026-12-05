@@ -3,6 +3,11 @@ package io.appfactory.shelfmind
 import android.content.Context
 import android.view.View
 import androidx.test.core.app.ApplicationProvider
+import io.appfactory.shelfmind.domain.DemoBench
+import io.appfactory.shelfmind.domain.ExportCodec
+import io.appfactory.shelfmind.domain.RescueChef
+import io.appfactory.shelfmind.domain.model.GroceryEntry
+import io.appfactory.shelfmind.domain.model.StorageZone
 import io.appfactory.shelfmind.platform.AppLocaleManager
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -65,6 +70,24 @@ class LocalizationTest {
             assertFalse("Blank settings_language_title for ${locale.languageTag}", langTitle.isBlank())
             assertTrue("Missing formatted count for ${locale.languageTag}", shelfSubtitle.contains(expectedFive))
             assertNotEquals("Untranslated nav_settings for ${locale.languageTag}", enSettings, settingsTitle)
+        }
+    }
+
+    @Test
+    fun rescueChefAndGroceryShare_localizeAcrossAllTwelveTargetLocales() {
+        val enCtx = AppLocaleManager.createLocalizedContext(appContext, "en")
+        val enPlans = RescueChef.suggestPlans(enCtx, DemoBench.sampleKitchen(enCtx))
+        val enTitle = enPlans.first().title
+        val sampleMilk = listOf(GroceryEntry(name = "Milk", zone = StorageZone.FRIDGE))
+        val enGrocery = ExportCodec.groceryToText(enCtx, sampleMilk)
+
+        for (locale in AppLocaleManager.supportedLocales.filter { it.languageTag != "en" }) {
+            val locCtx = AppLocaleManager.createLocalizedContext(appContext, locale.languageTag)
+            val plans = RescueChef.suggestPlans(locCtx, DemoBench.sampleKitchen(locCtx))
+            assertTrue("Expected plans for ${locale.languageTag}", plans.isNotEmpty())
+            assertNotEquals("Untranslated chef title for ${locale.languageTag}", enTitle, plans.first().title)
+            val grocery = ExportCodec.groceryToText(locCtx, sampleMilk)
+            assertNotEquals("Untranslated grocery zone for ${locale.languageTag}", enGrocery, grocery)
         }
     }
 }
