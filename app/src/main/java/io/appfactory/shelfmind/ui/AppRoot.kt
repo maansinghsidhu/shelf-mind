@@ -53,6 +53,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.appfactory.shelfmind.AppContainer
+import io.appfactory.shelfmind.BuildConfig
 import io.appfactory.shelfmind.LaunchDirective
 import io.appfactory.shelfmind.R
 import io.appfactory.shelfmind.data.AppSettings
@@ -483,8 +484,10 @@ private fun ProPreviewSheet(onEnable: () -> Unit, onComparePlans: () -> Unit, on
             style = MaterialTheme.typography.hintItalic,
             color = MaterialTheme.colorScheme.primary,
         )
-        Button(onClick = onEnable, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-            Text(stringResource(R.string.pro_sheet_btn_enable))
+        if (BuildConfig.DEBUG) {
+            Button(onClick = onEnable, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                Text(stringResource(R.string.pro_sheet_btn_enable))
+            }
         }
         OutlinedButton(onClick = onDismiss, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
             Text(stringResource(R.string.action_not_now))
