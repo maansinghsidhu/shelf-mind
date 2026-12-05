@@ -423,10 +423,11 @@ object RescueChef {
     }
 
     private fun buildPlan(planCtx: PlanContext): ChefPlan {
-        val (context, template, chosen, active, hasUrgent, windowDays) = planCtx
-        val names = chosen.map { it.name }
+        val context = planCtx.context
+        val template = planCtx.template
+        val names = planCtx.chosen.map { it.name }
         val joinedNames = names.joinToString(", ")
-        val pantryText = active.joinToString(" ") { it.name.lowercase() }
+        val pantryText = planCtx.active.joinToString(" ") { it.name.lowercase() }
         val neededSubs = template.needs.filter { need -> !pantryText.contains(need) }.mapNotNull { substitutions[it] }
         val tips =
             if (context != null) {
@@ -434,16 +435,17 @@ object RescueChef {
             } else {
                 neededSubs.map { it.text }
             }
+        val urgentHours = planCtx.windowDays * HOURS_PER_DAY
         val summary =
             if (context != null) {
-                if (hasUrgent) {
-                    context.getString(R.string.chef_summary_urgent_format, names.size, windowDays * HOURS_PER_DAY)
+                if (planCtx.hasUrgent) {
+                    context.getString(R.string.chef_summary_urgent_format, names.size, urgentHours)
                 } else {
                     context.getString(R.string.chef_summary_fifo)
                 }
             } else {
-                if (hasUrgent) {
-                    "Rescues ${names.size} item(s) expiring within ${windowDays * HOURS_PER_DAY}h"
+                if (planCtx.hasUrgent) {
+                    "Rescues ${names.size} item(s) expiring within ${urgentHours}h"
                 } else {
                     "Uses your oldest items first in FIFO order"
                 }
@@ -465,7 +467,7 @@ object RescueChef {
             summary = summary,
             prepMinutes = template.prepMinutes,
             tags = template.tags,
-            usedItemIds = chosen.map { it.id },
+            usedItemIds = planCtx.chosen.map { it.id },
             usedItems = names,
             steps = steps,
             substitutions = tips,
